@@ -127,14 +127,19 @@ describe('Tema 5 General (Poder Legislativo) bank integrity', () => {
     assert.ok(run.length <= 2, `run of ${run.length} at ${run.at}`);
   });
 
-  test('T9: every item is validated, anchored to a Tema 5 General cluster and appended last', () => {
+  test('T9: every item is validated, anchored to a Tema 5 General cluster and before Tema 17 General', () => {
     for (const item of tema5g) {
       assert.equal(item.topic_id, TOPIC, `${item.id} wrong topic`);
       assert.equal(item.status, 'validated', `${item.id} must be practice-eligible`);
       assert.ok(item.cluster_id?.startsWith('cluster_t5g_'), `${item.id} needs a Tema 5 General cluster`);
     }
-    const tail = seedItems.slice(-batch.length).map((item) => item.id);
-    assert.deepEqual(tail, batch.map((item) => item.id), 'Tema 5 General batch must be appended last');
+    const start = seedItems.findIndex((item) => item.id === batch[0].id);
+    const window = seedItems.slice(start, start + batch.length);
+    assert.deepEqual(
+      window.map((item) => item.id),
+      batch.map((item) => item.id),
+      'Tema 5 General batch must be contiguous before the Tema 17 General batch',
+    );
   });
 
   test('T10: the batch covers the eight clusters and the five confusion pairs', () => {

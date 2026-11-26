@@ -86,6 +86,14 @@ import {
   seedAtomsTema5General,
   seedItemsTema5General,
 } from './seedDataTema5General.ts';
+import {
+  seedTopicTema17General,
+  seedSourceChunksTema17General,
+  seedClustersTema17General,
+  seedConfusionPairsTema17General,
+  seedAtomsTema17General,
+  seedItemsTema17General,
+} from './seedDataTema17General.ts';
 
 export const seedTopic: Topic = {
   "id": "topic_seguridad_social_tema_7",
@@ -97,7 +105,7 @@ export const seedTopic: Topic = {
   "updated_at": "2026-03-01T10:00:00Z"
 };
 
-export const seedTopics: Topic[] = [seedTopic, seedTopicTema1, seedTopicTema3, seedTopicTema8, seedTopicTema8IP, seedTopicTema15, seedTopicTema16, seedTopicTema3General, seedTopicTema9, seedTopicTema4, seedTopicTema10, seedTopicTema4General, seedTopicTema5General];
+export const seedTopics: Topic[] = [seedTopic, seedTopicTema1, seedTopicTema3, seedTopicTema8, seedTopicTema8IP, seedTopicTema15, seedTopicTema16, seedTopicTema3General, seedTopicTema9, seedTopicTema4, seedTopicTema10, seedTopicTema4General, seedTopicTema5General, seedTopicTema17General];
 
 const seedSourceChunksTema7: SourceChunk[] = [
   {
@@ -158,6 +166,7 @@ export const seedSourceChunks: SourceChunk[] = [
   ...seedSourceChunksTema9,
   ...seedSourceChunksTema4General,
   ...seedSourceChunksTema5General,
+  ...seedSourceChunksTema17General,
 ];
 
 const seedClustersTema7: Cluster[] = [
@@ -268,7 +277,7 @@ const seedClustersTema7: Cluster[] = [
   }
 ];
 
-export const seedClusters: Cluster[] = [...seedClustersTema7, ...seedClustersTema1, ...seedClustersTema3, ...seedClustersTema8, ...seedClustersTema8IP, ...seedClustersTema3General, ...seedClustersTema9, ...seedClustersTema4, ...seedClustersTema10, ...seedClustersTema4General, ...seedClustersTema5General];
+export const seedClusters: Cluster[] = [...seedClustersTema7, ...seedClustersTema1, ...seedClustersTema3, ...seedClustersTema8, ...seedClustersTema8IP, ...seedClustersTema3General, ...seedClustersTema9, ...seedClustersTema4, ...seedClustersTema10, ...seedClustersTema4General, ...seedClustersTema5General, ...seedClustersTema17General];
 
 const seedConfusionPairsTema7: ConfusionPair[] = [
   {
@@ -529,6 +538,7 @@ export const seedConfusionPairs: ConfusionPair[] = [
   ...seedConfusionPairsTema10,
   ...seedConfusionPairsTema4General,
   ...seedConfusionPairsTema5General,
+  ...seedConfusionPairsTema17General,
 ];
 
 const seedAtomsTema7: Atom[] = [
@@ -1255,6 +1265,7 @@ export const seedAtoms: Atom[] = [
   ...seedAtomsTema3General,
   ...seedAtomsTema4General,
   ...seedAtomsTema5General,
+  ...seedAtomsTema17General,
 ];
 
 const seedItemsTema7: Item[] = [
@@ -6653,4 +6664,8 @@ export const seedItems: Item[] = rebalanceCanonicalMcqOptions([
   // Tema 5 General parte 1 — Poder Legislativo (2026-11-23 class transcript),
   // appended last for the same canonical-position reason as above.
   ...seedItemsTema5General,
+  // Tema 17 General lote 1 — fases del procedimiento común de la LPAC
+  // (clase hasta la diapositiva 22), appended last for the same
+  // canonical-position reason as above.
+  ...seedItemsTema17General,
 ]);

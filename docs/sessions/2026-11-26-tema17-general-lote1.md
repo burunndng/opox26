@@ -1,0 +1,7 @@
+# Session — 2026-11-26 Tema 17 General lote 1 (procedimiento común)
+
+- **Objetivo:** convertir el resumen integrado del Tema 17 (44 diapositivas + clase hasta la diapositiva 22) en un banco de MCQs nuevo, lote 1, con respaldo de clase.
+- **Hecho:** topic nuevo `topic_procedimiento_tema_17` con 8 chunks, 6 clústeres, 6 pares de confusión, 50 átomos y 50 MCQs validados (`item-t17g-1…50`) en `server/seedDataTema17General.ts`, registrados en `server/seedData.ts` y guardados por `tests/tema17g-bank.test.ts` (T1–T12). R1 743→793; `doc-freshness` X3 adaptado al nuevo tail; bookkeeping en README, ACCEPTANCE, CONTENT-COVERAGE y plan §1.23. El resumen integrado y el anexo de 81 fichas MCQ viven en `GENERAL/Tema  17 general/` (fuera del repo).
+- **Verificado:** `npm run lint` limpio; `tests/tema17g-bank.test.ts` 12/12; claves equilibradas, sin leaks ni solapes, traps distintos y longitud de clave ≤1,25 × media de distractores. Boqueo de rigor: art. 56.4, art. 64.3 y cifras 10–30 / 10–15 / 50.000 € con anclaje BOE-A-2015-10565. Ningún despiste de §8 se codificó como clave.
+- **Siguiente paso:** con la transcripción de la clase siguiente, añadir el lote 2 (arts. 84–104) al mismo topic; el anexo de fichas ya tiene las fichas C055–C081 preparadas.
+- **Notas:** alcance deliberadamente parcial documentado en §1.23, Tier B de CONTENT-COVERAGE y §9 del resumen integrado. En LPAC los plazos son hábiles por defecto (art. 30.2); no se importó la regla de días naturales del Tema 5.

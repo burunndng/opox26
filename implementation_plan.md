@@ -37,19 +37,19 @@ The app is a complete local-first implementation: P1–P6 are closed and the tab
 > **Próximos pasos:** latest session diary `docs/sessions/2026-11-25-tema5-general-handoff.md`
 > (next-up: smoke manual en navegador cuando el owner pueda; con el transcript del 30-11 añadir
 > la parte 2 de Tema 5 al mismo topic; «español de nacimiento» sigue diferido en
-> `docs/CONTENT-COVERAGE.md`. Código verificado con 406/406 en 53 suites, lint/build OK).
+> `docs/CONTENT-COVERAGE.md`. Código verificado con 418/418 en 54 suites, lint/build OK).
 > Diary entry = source of truth; update this pointer in the same commit as the next diary entry.
 
 | Area | Current status | Evidence / next focus |
 |---|---|---|
 | Stack | Vite 8 + React 19 + Express 4 + TypeScript, `npm run dev` = `tsx server.ts` | `package.json` |
 | Persistence | SQLite exists; restart behavior now covered by an isolated two-boot regression test | `server/db.ts`, `tests/persistence.test.ts` |
-| Tests | Full suite green — **406 tests / 53 suites** (2026-11-25; `npm run lint`, `npm test`, `npm run build` OK; smoke visual pendiente) | `npm test`, `tests/helpers/isolation.ts`, P2.3 regression guard |
+| Tests | Full suite green — **418 tests / 54 suites** (2026-11-26; `npm run lint`, `npm test`, `npm run build` OK; smoke visual pendiente) | `npm test`, `tests/helpers/isolation.ts`, P2.3 regression guard |
 | Data model | Core types and SQLite tables stable; seed relationships are guarded by the integrity/reconcile suites | `src/types.ts`, `server/sqlite/connection.ts`, `tests/seed-integrity.test.ts` F1–F12, `tests/seed-reconcile.test.ts` R1–R18 |
 | Activity surfaces | All required formats wired to production scorers; cognitive-state / near-miss / quadrant evaluation complete (P4) | `src/components/ActivityRunner.tsx`, `src/scoring/evaluateItem.ts`, `tests/non-mcq-evaluation.test.ts`, `tests/scorer-hardening.test.ts` |
 | Content pipeline | Text/PDF import, offline atom suggestions, eligibility filter, quality-gated promotion and atomic/idempotent full-set saving enforced (P3) | `server/pdfImport.ts`, `server/heuristics.ts`, `server/validationWarnings.ts`, `ContentStudio.tsx`, `server/db.ts:createContentSet`, `tests/content-set-save.test.ts` |
 | Scheduler | Due filter, daily new-item cap, graduation flags, maintenance and deterministic interleaving covered (P5) | `server/scheduler.ts`, `server/queueOrder.ts`, `tests/queue-order.test.ts` G1–G7, `tests/srs-graduation.test.ts`, `tests/interleaving-hardening.test.ts` |
-| Seed | 737 seeded items / 743 practice-eligible across 13 topics + retrieval/pretest; topic split and legacy re-homing guarded | `server/seedData*.ts`, `tests/seed-integrity.test.ts` F11–F12, `tests/seed-reconcile.test.ts` R1/R18 |
+| Seed | 787 seeded items / 793 practice-eligible across 14 topics + retrieval/pretest; topic split and legacy re-homing guarded | `server/seedData*.ts`, `tests/seed-integrity.test.ts` F11–F12, `tests/seed-reconcile.test.ts` R1/R18 |
 | Export/import | Anki/CSV/Quizlet/Markdown/backup plus validated JSON/CSV item import (P6) | `server/exporter.ts`, `server/importItems.ts`, `tests/oposilab.test.ts` 12, 15–15d |
 
 ### 1.19 Content — Tema 4 (cotización) new bank from class 16-11 (2026-11-19)
@@ -623,4 +623,27 @@ thresholds to media 10 % / 3 % from the XVI legislatura. Deferred per §7: D'Hon
 (illustrative), the unsourced "2 años" remark, teacher value judgements and all matter not
 yet taught. `npm run lint` clean; `tests/tema5g-bank.test.ts` 11/11; R1 693→743;
 tema4g-bank T9 and doc-freshness X3 adapted to the new tail; full suite 406/406 in 53 suites.
+
+### 1.23 Content — Tema 17 General lote 1 (procedimiento común) new bank from class 2026-11-26
+
+New topic `topic_procedimiento_tema_17` (visible name "Fases del procedimiento administrativo
+común y ejecución forzosa") + 8 source chunks + 6 clusters + 6 confusion pairs + 50 atoms
++ 50 validated MCQs (`item-t17g-1…50`) in `server/seedDataTema17General.ts`, authored from the
+integrated resumen `tema 17g resumen integrado (pdf + clase).md` (44-slide PDF + class
+transcript covering diapositivas 1-22, arts. 54-78), verified against the consolidated
+Ley 39/2015 (BOE-A-2015-10565, consultado 2026-11-26). Scope: arts. 54-83 with class
+backing for 54-78; the PDF-only garantías block (arts. 79-83) is marked as such, and
+arts. 84-104 (terminación y ejecución forzosa) are deferred to a second batch with the
+next transcript (`docs/CONTENT-COVERAGE.md` Tier B). Source gaps closed from the BOE:
+art. 56.4 (material limit on provisional measures), art. 64.3 (pliego de cargos, also
+explained in class and asked in the academy Test 1), art. 75 (actos de instrucción;
+out of scope for this batch) and the truncated art. 96.6 list (arts. 84-104, deferred).
+Teacher slips from §8 of the resumen are explicitly NOT encoded as keys: art. 66 for
+prescripción (es 67), art. 60 for declaración/comunicación (es 69), art. 77 for
+alegaciones (es 76), "máximo 15 días" for prueba (es 10-30), the "Ley de la
+Administración Electrónica" misnomer and the "18/2022" caption noise; the notaries/
+registrars aside and the "Dirección General" authority claim stay unverified. LPAC
+deadlines count as **hábiles** by default (art. 30.2), so the Tema 5 "días naturales"
+class rule is not imported. `npm run lint` clean; `tests/tema17g-bank.test.ts` 12/12;
+R1 743→793; doc-freshness X3 and tema5g-bank T9 adapted to the new tail; full suite 418/418 in 54 suites.
 
