@@ -33,7 +33,7 @@ Otros comandos:
 
 ```bash
 npm run lint     # tsc --noEmit (0 errores exigido)
-npm test         # 428 pruebas / 55 suites (node:test vía tsx)
+npm test         # 430 pruebas / 57 suites (node:test vía tsx)
 npm run build    # bundle de producción; npm start lo sirve
 ```
 
@@ -84,6 +84,8 @@ confianza (0–3). Se puede saltar y no vuelve a aparecer (`localStorage: oposil
 | **Plazos y cuantías** | Drill formativo de cifras, plazos y porcentajes (ítems numéricos/temporales, errores E6 propios primero). Sin penalización. |
 | **Duelo de conceptos** | Rondas contiguas de pares de confusión (A vs. B); la pista discriminante y la trampa común solo se revelan en el feedback. Sin penalización. |
 
+Los selectores de tema están agrupados en **General** y **Específico**; al cambiar de bloque se conserva el tema seleccionado aunque no figure en el bloque activo.
+
 ### Atajos de teclado
 
 `Espacio` revelar/seguir · `H` pedir pista · `1–4` elegir opción · `0–3` confianza · `Esc` salir/cerrar · `?` ayuda · `Alt+1/2/3` ir a Panel / Test / Reparación.
@@ -121,8 +123,8 @@ sesión y calidad del banco. Activa el **alto contraste** con el botón del Navb
   framework no aportaba nada pedagógicamente y el proyecto ya funcionaba).
 - **SQLite con `node:sqlite`** (sin dependencias nativas) en lugar de better-sqlite3: cero compilación,
   una promesa de "un comando" real.
-- **Sin Drizzle** y **sin Vitest**: repositorios tipados sobre `node:sqlite` y las 428 pruebas en
-  55 suites con `node:test` cubren lo necesario con menos machinery.
+- **Sin Drizzle** y **sin Vitest**: repositorios tipados sobre `node:sqlite` y las 430 pruebas en
+  57 suites con `node:test` cubren lo necesario con menos machinery.
 - **Módulos puros y testeados**: `server/scheduler.ts` (SRS + intercalado), `server/queueOrder.ts`
   (cola diaria), `server/validationWarnings.ts`, `server/importItems.ts`, `server/heuristics.ts`
   (sugerencias offline), `server/pdfImport.ts`, `src/scoring/evaluateItem.ts`,
@@ -143,7 +145,7 @@ src/components/         Dashboard, StudySetup, ActivityRunner, OnboardingModal, 
 src/utils/              analytics, retrievalMatch, learningDesignValidator, drillSelectors,
                         repairRouting, optionOrder, practicePools, useFocusTrap
 src/scoring/            evaluateItem (cloze, spot-error, two-tier, number-sort…)
-tests/                  428 pruebas en 55 suites (unit + integración)
+tests/                  430 pruebas en 57 suites (unit + integración)
 data/                   SQLite local (no versionado)
 examples/               exportaciones reales de ejemplo
 docs/                   ACCEPTANCE.md, AUDIT-UX-LEARNING.md, audit/, plans/

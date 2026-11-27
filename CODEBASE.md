@@ -23,7 +23,7 @@
 | Verificar | `npm run lint` (= `tsc --noEmit`), `npm test`, `npm run build`; `npm start` sirve `dist/` sin `NODE_ENV` |
 | Aislamiento | `OPOSILAB_DATA_DIR`, `OPOSILAB_OFFLINE=1`, `isolateDataDir()` en tests que tocan `server/db.ts` |
 
-**Verificado en HEAD `0b00063` (2026-11-27):** lint limpio; `npm test` **428/428 en 55 suites**, 39 ficheros `*.test.ts`; build OK con aviso no bloqueante de chunk >500 kB. Smoke aislado: PDF válido 200 y corrupto 422 con `fallback:'paste'`.
+**Verificado en HEAD `d1c0d2d` (Task 3, 2026-11-27):** lint limpio; `npm test` **430/430 en 57 suites**, 41 ficheros `*.test.ts`; build OK con aviso no bloqueante de chunk >500 kB. Smoke aislado: PDF válido 200 y corrupto 422 con `fallback:'paste'`.
 
 ## 3. Mapa de módulos
 
@@ -38,11 +38,12 @@
 ### Cliente
 - Entrada: `main.tsx`, `App.tsx`, `api.ts` (incluye `saveContentSet`), `types.ts`, `schemas/index.ts`, `index.css`.
 - Componentes: `ActivityRunner`, `StudySetup`, `Dashboard`, `ContentStudio`, `ItemBank`, `ErrorRepairStudio`, `MicroLessonRunner`, `ModeAStudyRunner`, `PretestDiagnosticMap`, `AnalyticsStrip`, `SessionHeatMap`, `Navbar`, `OnboardingModal` y modales. `CalibrationAnalytics.tsx` fue eliminado.
+- `src/components/TopicBlockSelect.tsx` + `src/utils/topicBlocks.ts`: General/Específico grouped topic pickers; classification is by stable topic ID.
 - Lógica pura: `scoring/evaluateItem.ts`; `utils/analytics.ts`, `retrievalMatch.ts`, `learningDesignValidator.ts`, `drillSelectors.ts`, `repairRouting.ts`, `optionOrder.ts`, `practicePools.ts`, `sniperFilter.ts`, `topicScope.ts`, `topicStats.ts`, `topicBadge.ts`, `trapLabels.ts`, `runnerRenderCoverage.ts`, `useFocusTrap.ts`.
 - Sync Firebase opcional y opt-in; SQLite local sigue siendo la fuente de verdad.
 
 ### Tests y tooling
-- 35 ficheros: `oposilab`, `sqlite`, `sqlite-migrations`, `pipeline` (smoke de producción), `content-set-save`, `srs-graduation`, `seed-*`, `topic-counts`, `doc-freshness`, `modal-a11y`, `form-labeling`, `renderer-coverage`, `tema*-bank`, etc.
+- 41 ficheros: `oposilab`, `sqlite`, `sqlite-migrations`, `pipeline` (smoke de producción), `content-set-save`, `srs-graduation`, `seed-*`, `topic-counts`, `topic-blocks`, `topic-block-selectors`, `doc-freshness`, `modal-a11y`, `form-labeling`, `renderer-coverage`, `tema*-bank`, etc.
 - `opencode.json` define `default_agent: oposilab-pm` y los agentes `oposilab-pm`, `oposilab-guardian` y `oposilab-editor`; plugin local `.opencode/plugins/oposilab-handoff` y comando `/handoff`.
 
 ## 4. Datos y persistencia
@@ -54,7 +55,7 @@
 ## 5. Estado funcional y de contenido
 
 - **Contenido:** 787 ítems sembrados / 793 elegibles en 14 temas + retrieval/pretest.
-- **Último diario:** `docs/sessions/2026-11-27-shadow-phase0-doc-hygiene.md`.
+- **Último diario:** `docs/sessions/2026-11-27-topic-block-selectors.md`.
 - **Pendiente inmediato:** smoke visual del owner; después Tier B (`docs/CONTENT-COVERAGE.md`) y verificación manual de los criterios 7–14.
 - **Reglas de producto:** sin mock exams; baremo +1/−0,25/0; confianza 0–3 antes del feedback; explicaciones solo en feedback; figuras con `figure_status`; intercalado ≤2 consecutivos por clúster; contenido generado siempre `draft` hasta validación humana.
 

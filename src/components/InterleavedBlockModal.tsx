@@ -87,7 +87,7 @@ export const InterleavedBlockModal: React.FC<InterleavedBlockModalProps> = ({
         {/* Topic Selector for Interleaved */}
         {topics.length > 0 && (
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-slate-300 flex items-center space-x-1.5">
+            <label htmlFor="interleaved-topic-scope" className="block text-xs font-semibold text-slate-300 flex items-center space-x-1.5">
               <BookOpen className="w-3.5 h-3.5 text-indigo-400" />
               <span>Alcance del Bloque (Tema / Set de Estudio)</span>
             </label>

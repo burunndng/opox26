@@ -66,7 +66,7 @@ From AGENTS.md and README.md — enforce these on the coding agent:
 - No full mock exams; do not add a mock-exam module.
 - AI is optional; everything works with no keys. AI/heuristic content always lands as `draft`; only human validation promotes to `active`.
 - data/oposilab.db is gitignored — never commit study data. Tests touching server/db.ts must call isolateDataDir() first.
-- Verification order: npm run lint → npm test → npm run build when runtime/server changes. Baseline: 428 tests / 55 suites, lint clean, build OK (with a non-blocking bundle-size warning).
+- Verification order: npm run lint → npm test → npm run build when runtime/server changes. Baseline: 430 tests / 57 suites, lint clean, build OK (with a non-blocking bundle-size warning).
 - Modals need role="dialog", aria-modal, aria-labelledby and focus trap; tests/modal-a11y.test.ts statically checks role, aria-modal and useFocusTrap but not aria-labelledby or runtime focus behavior. Every form control needs an accessible name (tests/form-labeling.test.ts); reuse indigo CTA / token colors; honor prefers-reduced-motion.
 - The DISABLE_HMR block in vite.config.ts and the `react-example` package name are AI Studio leftovers — do not "fix" them.
 </hard_constraints>
