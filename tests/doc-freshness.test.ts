@@ -1,12 +1,3 @@
-// Prepared in scratch (2026-11-10) — copy to tests/doc-freshness.test.ts ONCE the
-// concurrent Tema 15 general batch is committed (otherwise staging the count-sync
-// edits would sweep that batch's uncommitted WIP into this commit).
-// Adapted from docs/plans/2026-11-10-handoff-implementation.md:
-//  * R1 numbers are now 532 (not 481); counts 331/44 (not 318/43), 29 test files.
-//  * ACCEPTANCE says "532 elegibles" (no "ítems") — regex relaxed.
-//  * t15all = ids in seedDataTema15.ts (94) + seedDataTema15Extra.ts (51) = 145.
-//  * AFTER copying: run npm test, then sync all live claims to the measured
-//    totals (expected 334/45, 30 files) in the SAME commit.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -122,4 +113,55 @@ test('X3: matrix rows equal re-derived per-topic item counts (and sum to the see
 
   const seeded = firstNumber(/(\d+) ítems sembrados/, read('README.md'), 'README sembrados');
   assert.equal(t7 + t1 + t3 + t8 + t8ip + t15all + t3g + t9 + t4 + t10 + t4g + t5g + t17g, seeded, 'matrix topics sum != README seeded');
+});
+
+test('X4: live test and seed counts in CODEBASE and implementation_plan agree with README', () => {
+  const readme = read('README.md');
+  const codebase = read('CODEBASE.md');
+  const plan = read('implementation_plan.md');
+
+  const n = firstNumber(/(\d+) pruebas \/ \d+ suites/, readme, 'README pruebas');
+  const m = firstNumber(/\d+ pruebas \/ (\d+) suites/, readme, 'README suites');
+  const cbN = firstNumber(/`npm test` \*\*(\d+)\/\d+ en/, codebase, 'CODEBASE tests');
+  const cbM = firstNumber(/`npm test` \*\*\d+\/\d+ en (\d+) suites/, codebase, 'CODEBASE suites');
+  assert.equal(cbN, n, 'CODEBASE/README test counts disagree');
+  assert.equal(cbM, m, 'CODEBASE/README suite counts disagree');
+
+  const seeded = firstNumber(/(\d+) ítems sembrados/, readme, 'README sembrados');
+  const eligible = firstNumber(/(\d+) ítems elegibles/, readme, 'README elegibles');
+  const cbSeeded = firstNumber(/\*\*Contenido:\*\* (\d+) ítems sembrados/, codebase, 'CODEBASE sembrados');
+  const cbEligible = firstNumber(/\*\*Contenido:\*\* \d+ ítems sembrados \/ (\d+) elegibles/, codebase, 'CODEBASE elegibles');
+  assert.equal(cbSeeded, seeded, 'CODEBASE/README seeded counts disagree');
+  assert.equal(cbEligible, eligible, 'CODEBASE/README eligible counts disagree');
+
+  const planSection = plan.slice(
+    plan.indexOf('### 1.13 Verification Evidence'),
+    plan.indexOf('> **Nota histórica:**'),
+  );
+  const pN = firstNumber(/`npm test`: \*\*(\d+)\/\d+ en/, planSection, 'plan tests');
+  const pM = firstNumber(/`npm test`: \*\*\d+\/\d+ en (\d+) suites/, planSection, 'plan suites');
+  assert.equal(pN, n, 'plan/README test counts disagree');
+  assert.equal(pM, m, 'plan/README suite counts disagree');
+
+  const pSeeded = firstNumber(/confirma (\d+) sembrados \/ \d+ elegibles/, planSection, 'plan sembrados');
+  const pEligible = firstNumber(/confirma \d+ sembrados \/ (\d+) elegibles/, planSection, 'plan elegibles');
+  assert.equal(pSeeded, seeded, 'plan/README seeded counts disagree');
+  assert.equal(pEligible, eligible, 'plan/README eligible counts disagree');
+});
+
+test('X5: agent briefs agree with README on test counts', () => {
+  const n = firstNumber(/(\d+) pruebas \/ \d+ suites/, read('README.md'), 'README pruebas');
+  const m = firstNumber(/\d+ pruebas \/ (\d+) suites/, read('README.md'), 'README suites');
+
+  for (const [file, re] of [
+    ['AGENTS.md', /(\d+) tests \/ (\d+) suites/],
+    ['.opencode/agent/oposilab-guardian.md', /\*\*(\d+) tests \/ (\d+) suites\*\*/],
+    ['.opencode/agent/oposilab-pm.md', /Baseline: (\d+) tests \/ (\d+) suites/],
+  ] as const) {
+    const source = read(file);
+    const match = re.exec(source);
+    assert.ok(match, `doc-freshness: could not parse ${file} test counts`);
+    assert.equal(Number(match[1]), n, `${file}/README test counts disagree`);
+    assert.equal(Number(match[2]), m, `${file}/README suite counts disagree`);
+  }
 });

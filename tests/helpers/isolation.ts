@@ -19,5 +19,8 @@ export function isolateDataDir(): string {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'oposilab-test-'));
   process.env.OPOSILAB_DATA_DIR = dir;
   process.env.OPOSILAB_OFFLINE = '1';
+  // Phase 0 shadow mode is observational and on by default in dev; tests turn
+  // it off so existing scheduling tests exercise only the real decision path.
+  process.env.OPOSILAB_SHADOW = '0';
   return dir;
 }

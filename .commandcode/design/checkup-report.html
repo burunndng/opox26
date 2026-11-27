@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>OposiLab MCQ Trainer - Checkup Report</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<style>
+		body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+		.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+		.report-section { border: 1px solid #222226; background: #0a0a0b; position: relative; }
+		.corner-box { position: absolute; width: 20px; height: 20px; border: 1px solid #222226; background: #000; }
+		.report-table th, .report-table td { vertical-align: top; }
+	</style>
+</head>
+<body class="bg-black text-[#fafafa]">
+	<main class="mx-auto w-full max-w-6xl px-5 py-8 md:px-10 md:py-12">
+		<header class="report-section mb-8 p-6 md:p-8">
+			<div class="corner-box left-0 top-0 -translate-x-1/2 -translate-y-1/2"></div>
+			<div class="corner-box right-0 top-0 translate-x-1/2 -translate-y-1/2"></div>
+			<div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+				<div>
+					<div class="mono mb-2 text-xs tracking-widest text-[#666]">// CHECKUP</div>
+					<h1 class="text-3xl font-bold tracking-tight md:text-5xl">OposiLab MCQ Trainer</h1>
+					<p class="mt-3 max-w-2xl text-sm leading-6 text-[#a0a0a0]">Study interface audit: dashboard, study setup, activity runner, dialogs and content tools.</p>
+				</div>
+				<div class="mono text-left text-xs text-[#666] md:text-right">
+					<div>COMMANDCODE REPORT</div>
+					<div class="text-[#444]">2026-11-27</div>
+				</div>
+			</div>
+		</header>
+
+		<section class="report-section mb-8 p-6 md:p-8">
+			<div class="corner-box left-0 top-0 -translate-x-1/2 -translate-y-1/2"></div>
+			<div class="corner-box right-0 top-0 translate-x-1/2 -translate-y-1/2"></div>
+			<div class="grid gap-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+				<div>
+					<div class="mono mb-2 text-xs tracking-widest text-[#666]">// OVERALL</div>
+					<div class="text-6xl font-bold tracking-tight md:text-7xl">20</div>
+					<div class="mt-1 text-lg text-[#666]">/ 60</div>
+					<div class="mt-4 inline-flex border border-[#fbbf24]/30 bg-[#fbbf24]/10 px-3 py-1 text-sm text-[#fbbf24]">Needs changes after fixes</div>
+					<div class="mono mt-2 text-xs text-[#666]">Original verdict: Block</div>
+				</div>
+				<div>
+					<div class="mono mb-3 text-xs tracking-widest text-[#666]">// TL;DR</div>
+					<p class="text-sm leading-6 text-[#a0a0a0]">The product composition is sound: Temario, Estudiar and Mis fallos map to the real work, and the study screen has one dominant action. Default muted text fails AA contrast, focus is shown by hue alone, and the navbar declares an ARIA menu without its keyboard model.</p>
+					<p class="mt-4 text-sm leading-6 text-[#fbbf24]">Primary recommendation: run /design a11y for the three HIGH findings before visual polish.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="report-section mb-8 p-6 md:p-8">
+			<div class="mono mb-6 text-xs tracking-widest text-[#666]">// HEURISTIC SCORES</div>
+			<div class="overflow-x-auto">
+				<table class="report-table w-full min-w-[720px] border-collapse text-sm">
+					<thead>
+						<tr class="border-b border-[#222226] text-left mono text-xs text-[#666]">
+							<th class="py-3 pr-4 font-normal">VITAL</th>
+							<th class="py-3 pr-4 font-normal">STATUS</th>
+							<th class="py-3 pr-4 font-normal">SCORE</th>
+							<th class="py-3 font-normal">KEY FINDING</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr class="border-b border-[#1a1a1e]"><td class="py-4 pr-4 text-[#fafafa]">Intentionality</td><td class="py-4 pr-4 text-[#fbbf24]">Watch</td><td class="py-4 pr-4 mono text-[#fbbf24]">5 / 10</td><td class="py-4 text-[#a0a0a0]">Deliberate palette, but raw color literals bypass tokens and reflexes remain.</td></tr>
+						<tr class="border-b border-[#1a1a1e]"><td class="py-4 pr-4 text-[#fafafa]">Readability</td><td class="py-4 pr-4 text-[#f43f5e]">Critical</td><td class="py-4 pr-4 mono text-[#f43f5e]">0 / 10</td><td class="py-4 text-[#a0a0a0]">Muted 10-12 px text measures 3.77-4.03:1 on dark surfaces.</td></tr>
+						<tr class="border-b border-[#1a1a1e]"><td class="py-4 pr-4 text-[#fafafa]">Usability</td><td class="py-4 pr-4 text-[#fbbf24]">Watch</td><td class="py-4 pr-4 mono text-[#fbbf24]">5 / 10</td><td class="py-4 text-[#a0a0a0]">Core controls and shortcuts exist; focus and menu contracts weaken operation.</td></tr>
+						<tr class="border-b border-[#1a1a1e]"><td class="py-4 pr-4 text-[#fafafa]">Responsiveness</td><td class="py-4 pr-4 text-[#fbbf24]">Watch</td><td class="py-4 pr-4 mono text-[#fbbf24]">5 / 10</td><td class="py-4 text-[#a0a0a0]">Inputs at 12-14 px on phones trigger iOS Safari zoom.</td></tr>
+						<tr class="border-b border-[#1a1a1e]"><td class="py-4 pr-4 text-[#fafafa]">Speed</td><td class="py-4 pr-4 text-[#fbbf24]">Watch</td><td class="py-4 pr-4 mono text-[#fbbf24]">5 / 10</td><td class="py-4 text-[#a0a0a0]">Client bundle is 1.28 MB (360 kB gzip); runtime jank not measured.</td></tr>
+						<tr><td class="py-4 pr-4 text-[#fafafa]">Accessibility</td><td class="py-4 pr-4 text-[#f43f5e]">Critical</td><td class="py-4 pr-4 mono text-[#f43f5e]">0 / 10</td><td class="py-4 text-[#a0a0a0]">Contrast failure, color-only focus and undelivered ARIA menu.</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="report-section mb-8 p-6 md:p-8">
+			<div class="mono mb-6 text-xs tracking-widest text-[#666]">// COMPOSITION AND PROMPT FIDELITY</div>
+			<div class="grid gap-6 md:grid-cols-2">
+				<div>
+					<div class="mb-3 text-xl font-semibold">Pass</div>
+					<ul class="space-y-3 text-sm text-[#a0a0a0]">
+						<li><span class="mono mr-2 text-[#34d399]">PASS</span>Learn/operate/monitor composition fits the study loop.</li>
+						<li><span class="mono mr-2 text-[#34d399]">PASS</span>Name, Spanish category, MCQ artifacts and -0.25 evidence belong to this product.</li>
+						<li><span class="mono mr-2 text-[#34d399]">PASS</span>Skip link, focus trap and reduced-motion handling are present in source.</li>
+					</ul>
+				</div>
+				<div>
+					<div class="mono mb-3 text-xs tracking-widest text-[#666]">// NEXT MODES</div>
+					<div class="flex flex-wrap gap-2">
+						<span class="border border-[#333] px-3 py-1 text-sm text-[#a0a0a0]">/design a11y</span>
+						<span class="border border-[#333] px-3 py-1 text-sm text-[#a0a0a0]">/design reflow</span>
+						<span class="border border-[#333] px-3 py-1 text-sm text-[#a0a0a0]">/design deslop</span>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="report-section mb-8 p-6 md:p-8">
+			<div class="mono mb-6 text-xs tracking-widest text-[#666]">// PRIORITY FINDINGS</div>
+			<div class="space-y-5">
+				<article class="border border-[#2a1d22] bg-[#110b0d] p-5">
+					<div class="mono mb-2 text-xs text-[#f43f5e]">HIGH 1 - ACCESSIBILITY</div>
+					<h2 class="mb-2 text-lg font-semibold">Default muted text fails AA contrast</h2>
+					<p class="mb-4 text-sm leading-6 text-[#a0a0a0]">Locations: StudySetup.tsx:127, ActivityRunner.tsx:3134-3164, OnboardingModal.tsx:102, SessionHeatMap.tsx:90,109. <span class="mono">text-slate-500</span> at 10-12 px measures 4.03:1 on #0c0f17 and 3.77:1 on #121722. High-contrast mode fixes it, but the default theme does not.</p>
+					<div class="border-l border-[#fbbf24] pl-4 text-sm leading-6 text-[#fbbf24]">AFTER: use text-slate-400 (#94a3b8, measured 7.47:1 / 6.99:1) or a verified muted token for these labels; keep the default above 4.5:1.</div>
+				</article>
+				<article class="border border-[#2a1d22] bg-[#110b0d] p-5">
+					<div class="mono mb-2 text-xs text-[#f43f5e]">HIGH 2 - ACCESSIBILITY</div>
+					<h2 class="mb-2 text-lg font-semibold">Focus is shown by hue alone</h2>
+					<p class="mb-4 text-sm leading-6 text-[#a0a0a0]">Locations: StudySetup.tsx:140, ItemBank.tsx:176, ActivityRunner.tsx:2223, AiChatbot.tsx:1115. <span class="mono">focus:outline-none</span> overrides the global ring; only a border color change remains.</p>
+					<div class="border-l border-[#fbbf24] pl-4 text-sm leading-6 text-[#fbbf24]">AFTER: remove the override or add focus-visible:outline-2 and outline-offset-2 from one shared token; keep the border as secondary feedback.</div>
+				</article>
+				<article class="border border-[#2a1d22] bg-[#110b0d] p-5">
+					<div class="mono mb-2 text-xs text-[#f43f5e]">HIGH 3 - ACCESSIBILITY</div>
+					<h2 class="mb-2 text-lg font-semibold">ARIA menu without the menu keyboard model</h2>
+					<p class="mb-4 text-sm leading-6 text-[#a0a0a0]">Navbar.tsx:235-320 declares role="menu" and four role="menuitem" buttons, but the handler at :74-85 covers only Escape and Alt+1/2/3.</p>
+					<div class="border-l border-[#fbbf24] pl-4 text-sm leading-6 text-[#fbbf24]">AFTER: use plain buttons in a labeled nav list, or implement ArrowDown/ArrowUp/Home/End with roving tabindex.</div>
+				</article>
+				<article class="border border-[#2a1d22] bg-[#110b0d] p-5">
+					<div class="mono mb-2 text-xs text-[#fbbf24]">MEDIUM 4 - RESPONSIVENESS</div>
+					<h2 class="mb-2 text-lg font-semibold">Form controls stay under 16 px on phones</h2>
+					<p class="mb-4 text-sm leading-6 text-[#a0a0a0]">StudySetup.tsx:140, ActivityRunner.tsx:2076, ItemBank.tsx:176 and AiChatbot.tsx:1115 use text-sm or text-xs on editable controls.</p>
+					<div class="border-l border-[#fbbf24] pl-4 text-sm leading-6 text-[#fbbf24]">AFTER: use text-base sm:text-sm, or text-base sm:text-xs, on every editable control below 640 px.</div>
+				</article>
+				<article class="border border-[#2a1d22] bg-[#110b0d] p-5">
+					<div class="mono mb-2 text-xs text-[#fbbf24]">MEDIUM 5 - SURFACE / SPEED</div>
+					<h2 class="mb-2 text-lg font-semibold">Every tool ships in the first client bundle</h2>
+					<p class="mb-4 text-sm leading-6 text-[#a0a0a0]">npm run build reports a 1.28 MB client bundle (360 kB gzip) and a 1.9 MB server bundle. No runtime jank was measured.</p>
+					<div class="border-l border-[#fbbf24] pl-4 text-sm leading-6 text-[#fbbf24]">AFTER: code-split authoring, chat, Jev and chart surfaces behind route-level dynamic imports; measure before changing the warning threshold.</div>
+				</article>
+				<article class="border border-[#2a1d22] bg-[#110b0d] p-5">
+					<div class="mono mb-2 text-xs text-[#fbbf24]">MEDIUM 6 - REFLEX</div>
+					<h2 class="mb-2 text-lg font-semibold">Generated-design tells remain in authored UI</h2>
+					<p class="mb-4 text-sm leading-6 text-[#a0a0a0]">JevLabModal.tsx:236 and ContentStudio.tsx:657 use indigo/emerald gradients. StudySetup.tsx:170-270 repeats icon-heading-sentence tiles. Dashboard.tsx:204 and other headings use uppercase mono eyebrows.</p>
+					<div class="border-l border-[#fbbf24] pl-4 text-sm leading-6 text-[#fbbf24]">AFTER: solid surface tokens with one accent border; a compact named list for modes; remove decorative eyebrow labels.</div>
+				</article>
+				<article class="border border-[#2a1d22] bg-[#110b0d] p-5">
+					<div class="mono mb-2 text-xs text-[#a0a0a0]">LOW 7 - REFLEX / CHECK WARN</div>
+					<h2 class="mb-2 text-lg font-semibold">Focus ring uses the generic indigo tech hue</h2>
+					<p class="mb-4 text-sm leading-6 text-[#a0a0a0]">src/index.css:59 sets :focus-visible outline to #818cf8. The check script emitted exactly one WARN for this line; contrast itself passes.</p>
+					<div class="border-l border-[#fbbf24] pl-4 text-sm leading-6 text-[#fbbf24]">AFTER: record indigo as a deliberate extension of the CTA token in a focus-ring token, or move focus to the amber/yellow system used for high contrast.</div>
+				</article>
+			</div>
+		</section>
+
+		<section class="report-section mb-8 p-6 md:p-8">
+			<div class="mono mb-6 text-xs tracking-widest text-[#666]">// CONSIDERED BUT REJECTED</div>
+			<div class="overflow-x-auto">
+				<table class="report-table w-full min-w-[720px] border-collapse text-sm">
+					<thead>
+						<tr class="border-b border-[#222226] text-left mono text-xs text-[#666]">
+							<th class="py-3 pr-4 font-normal">LOCATION</th>
+							<th class="py-3 pr-4 font-normal">CANDIDATE</th>
+							<th class="py-3 font-normal">REJECTED BECAUSE</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr class="border-b border-[#1a1a1e]"><td class="py-4 pr-4 mono text-[#a0a0a0]">src/index.css:4-12</td><td class="py-4 pr-4 text-[#fafafa]">Dark canvas / indigo CTA palette</td><td class="py-4 text-[#a0a0a0]">Documented project tokens; primary text and focus contrast pass. The issue is muted text and token bypass.</td></tr>
+						<tr class="border-b border-[#1a1a1e]"><td class="py-4 pr-4 mono text-[#a0a0a0]">Navbar.tsx:145, dialogs</td><td class="py-4 pr-4 text-[#fafafa]">Glassmorphism</td><td class="py-4 text-[#a0a0a0]">backdrop-blur is used on a sticky nav and modal scrims, not frosted cards floating on a color field.</td></tr>
+						<tr class="border-b border-[#1a1a1e]"><td class="py-4 pr-4 mono text-[#a0a0a0]">ActivityRunner.tsx:856-907</td><td class="py-4 pr-4 text-[#fafafa]">Missing keyboard shortcuts</td><td class="py-4 text-[#a0a0a0]">Space, H, 1-4, 0-3 and Space-to-advance are implemented in source.</td></tr>
+						<tr class="border-b border-[#1a1a1e]"><td class="py-4 pr-4 mono text-[#a0a0a0]">src/index.css:25-55</td><td class="py-4 pr-4 text-[#fafafa]">High-contrast mode as sufficient fix</td><td class="py-4 text-[#a0a0a0]">It raises muted text, but the default theme still fails; it is opt-in.</td></tr>
+						<tr><td class="py-4 pr-4 mono text-[#a0a0a0]">SessionHeatMap.tsx:79-114</td><td class="py-4 pr-4 text-[#fafafa]">Emoji copy</td><td class="py-4 text-[#a0a0a0]">Heat-map indicators are CSS classes; stars in the runner are a difficulty glyph.</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="report-section mb-8 p-6 md:p-8">
+			<div class="mono mb-6 text-xs tracking-widest text-[#666]">// VERIFICATION</div>
+			<div class="grid gap-6 md:grid-cols-2">
+				<div>
+					<div class="mb-3 text-lg font-semibold text-[#34d399]">Passed</div>
+					<ul class="space-y-3 text-sm text-[#a0a0a0]">
+						<li><span class="mono mr-2 text-[#34d399]">PASS</span>check.mjs: 0 FAIL, 1 WARN across 2 files.</li>
+						<li><span class="mono mr-2 text-[#34d399]">PASS</span>Manual WCAG contrast calculation from actual class colors.</li>
+						<li><span class="mono mr-2 text-[#34d399]">PASS</span>npm run build succeeded with the >500 kB warning.</li>
+						<li><span class="mono mr-2 text-[#34d399]">PASS</span>Source review of the runner, dialogs, navbar and form controls.</li>
+					</ul>
+				</div>
+				<div>
+					<div class="mb-3 text-lg font-semibold text-[#fbbf24]">Not verified</div>
+					<ul class="space-y-3 text-sm text-[#a0a0a0]">
+						<li><span class="mono mr-2 text-[#fbbf24]">GAP</span>23 component files were not read by check.mjs.</li>
+						<li><span class="mono mr-2 text-[#fbbf24]">GAP</span>No rendered screenshots: agent-browser is not installed.</li>
+						<li><span class="mono mr-2 text-[#fbbf24]">GAP</span>No 320 px, 200% zoom, RTL or keyboard-walk interaction test.</li>
+						<li><span class="mono mr-2 text-[#fbbf24]">GAP</span>No runtime speed or jank measurement.</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="report-section mb-8 p-6 md:p-8">
+			<div class="mono mb-6 text-xs tracking-widest text-[#666]">// POST-FIX RESOLUTION</div>
+			<div class="grid gap-4 md:grid-cols-3">
+				<article class="border border-[#1f1f24] p-4">
+					<h2 class="mb-2 text-sm font-semibold">Fixed HIGH findings</h2>
+					<p class="text-sm leading-6 text-[#a0a0a0]">Unlayered CSS raises muted text to #94a3b8, restores a yellow focus ring, and sets form controls to 16 px below 640 px. Navbar menu roles were replaced with plain disclosure buttons.</p>
+				</article>
+				<article class="border border-[#1f1f24] p-4">
+					<h2 class="mb-2 text-sm font-semibold">Still open</h2>
+					<p class="text-sm leading-6 text-[#a0a0a0]">The 500 kB bundle warning and repeated gradients, mode tiles and eyebrow labels remain. Rendered verification is still missing.</p>
+				</article>
+				<article class="border border-[#1f1f24] p-4">
+					<h2 class="mb-2 text-sm font-semibold">Verified</h2>
+					<p class="text-sm leading-6 text-[#a0a0a0]">lint clean, 428/428 tests, build OK, design check 0 FAIL / 0 WARN. The check script still does not read 23 component files.</p>
+				</article>
+			</div>
+		</section>
+
+		<footer class="mono py-8 text-center text-xs tracking-widest text-[#444]">
+			Generated with CommandCode - 2026-11-27
+		</footer>
+	</main>
+</body>
+</html>

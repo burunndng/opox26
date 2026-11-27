@@ -122,6 +122,8 @@ export interface DatabaseSchema {
   reviewSchedules: ReviewSchedule[];
   errorLogs: ErrorLog[];
   sessions: Session[];
+  /** Phase 0 shadow-mode telemetry. Optional for legacy backups. */
+  shadowDecisions?: ShadowDecision[];
   savedSessionState?: any;
 }
 
@@ -494,6 +496,24 @@ export interface ReviewSchedule {
   priority_score: number;
   graduated_at?: string;
   suspended_reason?: string;
+}
+
+/**
+ * Phase 0 shadow mode: a would-be scheduling decision computed alongside the
+ * real one. Purely observational — never used to drive the queue.
+ */
+export interface ShadowDecision {
+  id: string;
+  item_id: string;
+  attempt_id: string;
+  would_interval_days: number;
+  would_state: ReviewSchedule['state'];
+  /** R in 0-100, computed with fractional elapsed days. */
+  would_retrievability: number;
+  would_graduation: 'standard' | 'single_format' | null;
+  actual_interval_days: number;
+  actual_state: ReviewSchedule['state'];
+  created_at: string;
 }
 
 export interface ErrorLog {

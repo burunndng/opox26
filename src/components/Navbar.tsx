@@ -219,7 +219,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 onClick={() => setShowMoreMenu(!showMoreMenu)}
                 aria-expanded={showMoreMenu}
-                aria-haspopup="menu"
+                aria-controls={showMoreMenu ? 'more-tools-drawer' : undefined}
                 className={`flex items-center space-x-1.5 px-3 py-1.5 text-xs font-medium transition-colors border-b-2 ${
                   isMoreActive
                     ? 'border-blue-500 text-white font-semibold'
@@ -232,7 +232,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
 
               {showMoreMenu && (
-                <div role="menu" className="absolute left-0 mt-1.5 w-64 rounded-md bg-[#121722] border border-[#20293a] shadow-xl py-1.5 z-50 animate-fadeIn">
+                <div id="more-tools-drawer" className="absolute left-0 mt-1.5 w-64 rounded-md bg-[#121722] border border-[#20293a] shadow-xl py-1.5 z-50 animate-fadeIn">
                   {/* Gestión de contenido (admin/authoring) */}
                   <div className="px-3 py-1 text-[10px] uppercase font-mono tracking-wider text-slate-500 border-b border-[#20293a] mb-1">
                     Gestión de contenido
@@ -245,7 +245,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                       return (
                         <button
                           key={item.id}
-                          role="menuitem"
                           onClick={() => {
                             setActiveTab(item.id);
                             setShowMoreMenu(false);
@@ -266,7 +265,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                     })}
                   {onOpenJevLab && jevEnabled && (
                     <button
-                      role="menuitem"
                       onClick={() => {
                         onOpenJevLab();
                         setShowMoreMenu(false);
@@ -293,7 +291,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                       return (
                         <button
                           key={item.id}
-                          role="menuitem"
                           onClick={() => {
                             setActiveTab(item.id);
                             setShowMoreMenu(false);
@@ -313,7 +310,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                       );
                     })}
                   <button
-                    role="menuitem"
                     onClick={() => {
                       setActiveTab('export');
                       setShowMoreMenu(false);
@@ -465,6 +461,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <button
           onClick={() => setShowMobileMore(!showMobileMore)}
           aria-expanded={showMobileMore}
+          aria-controls={showMobileMore ? 'more-tools-drawer-mobile' : undefined}
           className={`flex items-center space-x-1 px-2.5 py-1 rounded text-xs whitespace-nowrap font-medium transition-colors ${
             isMoreActive ? 'bg-[#182030] text-blue-400 font-semibold' : 'text-slate-400 hover:text-white'
           }`}
@@ -475,7 +472,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </button>
       </nav>
       {showMobileMore && (
-        <div className="md:hidden px-4 pb-3 bg-[#0c0f17] border-b border-[#20293a] space-y-0.5">
+        <div id="more-tools-drawer-mobile" className="md:hidden px-4 pb-3 bg-[#0c0f17] border-b border-[#20293a] space-y-0.5">
           <div className="px-2 py-1 text-[10px] uppercase font-mono tracking-wider text-slate-500">Gestión de contenido</div>
           {drawerTabItems
             .filter((item) => item.id === 'content' || item.id === 'items')

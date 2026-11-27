@@ -1,6 +1,6 @@
 # CODEBASE.md — OposiLab MCQ Trainer
 
-> Resumen de descubrimiento actualizado el 2026-11-23 desde HEAD `97f3143`. Fuentes: `README.md`, `AGENTS.md`, `package.json`, `opencode.json`, `.opencode/agent/*`, `server.ts`, `implementation_plan.md`, `docs/SPEC.md`, `docs/ACCEPTANCE.md`, `docs/CONTENT-COVERAGE.md`, `docs/sessions/`, árbol de `src/`, `server/`, `tests/`, `scripts/`, `docs/design/` y `git log`.
+> Resumen de descubrimiento actualizado el 2026-11-27 desde HEAD `0b00063` (+ WIP de shadow phase 0). Fuentes: `README.md`, `AGENTS.md`, `package.json`, `opencode.json`, `.opencode/agent/*`, `server.ts`, `implementation_plan.md`, `docs/SPEC.md`, `docs/ACCEPTANCE.md`, `docs/CONTENT-COVERAGE.md`, `docs/sessions/`, árbol de `src/`, `server/`, `tests/`, `scripts/`, `docs/design/` y `git log`.
 >
 > No sustituye a `docs/SPEC.md` (comportamiento), `docs/ACCEPTANCE.md` (evidencia) ni `docs/CONTENT-COVERAGE.md` (cobertura). Ante contradicción de stack, manda el código y `AGENTS.md`.
 
@@ -23,7 +23,7 @@
 | Verificar | `npm run lint` (= `tsc --noEmit`), `npm test`, `npm run build`; `npm start` sirve `dist/` sin `NODE_ENV` |
 | Aislamiento | `OPOSILAB_DATA_DIR`, `OPOSILAB_OFFLINE=1`, `isolateDataDir()` en tests que tocan `server/db.ts` |
 
-**Verificado en HEAD `97f3143`:** lint limpio; `npm test` **384/384 en 51 suites**, 35 ficheros `*.test.ts`; build OK con aviso no bloqueante de chunk >500 kB. Smoke aislado: PDF válido 200 y corrupto 422 con `fallback:'paste'`.
+**Verificado en HEAD `0b00063` (2026-11-27):** lint limpio; `npm test` **428/428 en 55 suites**, 39 ficheros `*.test.ts`; build OK con aviso no bloqueante de chunk >500 kB. Smoke aislado: PDF válido 200 y corrupto 422 con `fallback:'paste'`.
 
 ## 3. Mapa de módulos
 
@@ -32,6 +32,7 @@
 - `server/db.ts`: repositorios, `recordAttempt` idempotente con rollback ante fallo SQLite, `createContentSet`, reconciliación de semillas, init perezoso vía Proxy.
 - `server/sqlite/`: `connection.ts` (WAL y migraciones aditivas), `persist.ts` (transacción y registro de operaciones de set), `defaults.ts`.
 - `server/scheduler.ts`, `server/queueOrder.ts`, `server/validationWarnings.ts`, `server/importItems.ts`, `server/heuristics.ts`, `server/pdfImport.ts`, `server/exporter.ts`, `server/ai.ts`, `server/jev.ts`.
+- `server/schedulerShadow.ts` (WIP phase 0, uncommitted): pure, observational would-be decision computed beside the real one in `db.recordAttempt`; opt out with `OPOSILAB_SHADOW=0` (tests do this in `tests/helpers/isolation.ts`). Rows persist in the `shadow_decisions` table; they never drive the queue.
 - Semillas: `seedData.ts` y los bancos Tema 1, 3, 3 General, 4, 8, 8 IP, 9, 10, 15/16 y retrieval/pretest.
 
 ### Cliente
@@ -52,8 +53,8 @@
 
 ## 5. Estado funcional y de contenido
 
-- **Contenido:** 640 ítems sembrados / 646 elegibles en 11 temas + retrieval/pretest.
-- **Último diario:** `docs/sessions/2026-11-20-cierre-fiabilidad.md`.
+- **Contenido:** 787 ítems sembrados / 793 elegibles en 14 temas + retrieval/pretest.
+- **Último diario:** `docs/sessions/2026-11-27-shadow-phase0-doc-hygiene.md`.
 - **Pendiente inmediato:** smoke visual del owner; después Tier B (`docs/CONTENT-COVERAGE.md`) y verificación manual de los criterios 7–14.
 - **Reglas de producto:** sin mock exams; baremo +1/−0,25/0; confianza 0–3 antes del feedback; explicaciones solo en feedback; figuras con `figure_status`; intercalado ≤2 consecutivos por clúster; contenido generado siempre `draft` hasta validación humana.
 

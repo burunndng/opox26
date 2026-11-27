@@ -99,6 +99,12 @@ CREATE TABLE IF NOT EXISTS content_set_operations (
   operation_id TEXT PRIMARY KEY, payload_hash TEXT NOT NULL,
   response_json TEXT NOT NULL, created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS shadow_decisions (
+  id TEXT PRIMARY KEY, item_id TEXT NOT NULL, attempt_id TEXT NOT NULL,
+  would_interval_days REAL, would_state TEXT, would_retrievability REAL,
+  would_graduation TEXT, actual_interval_days REAL, actual_state TEXT,
+  created_at TEXT NOT NULL
+);
 `;
 
 /**
@@ -112,6 +118,7 @@ CREATE INDEX IF NOT EXISTS idx_items_cluster ON items(cluster_id);
 CREATE INDEX IF NOT EXISTS idx_attempts_item ON activity_attempts(item_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_sched_due ON review_schedules(due_date, state);
 CREATE INDEX IF NOT EXISTS idx_errors_status ON error_logs(status, error_type_code);
+CREATE INDEX IF NOT EXISTS idx_shadow_attempt ON shadow_decisions(attempt_id);
 `;
 
 /** Full schema: tables + indexes concatenated (kept for tooling/tests). */

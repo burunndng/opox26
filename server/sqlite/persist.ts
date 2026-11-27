@@ -12,6 +12,7 @@ import type {
   ReviewSchedule,
   ErrorLog,
   Session,
+  ShadowDecision,
 } from '../../src/types.ts';
 import { defaultSettings } from './defaults.ts';
 
@@ -256,9 +257,30 @@ const sessionMapper: TableMapper<Session> = {
 // `any` here is deliberate: mappers are heterogeneous concrete types
 // (TableMapper<Topic> etc.); a shared array can't be covariant in T.
 /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
+const shadowDecisionMapper: TableMapper<ShadowDecision> = {
+  name: 'shadow_decisions',
+  columns: ['id', 'item_id', 'attempt_id', 'would_interval_days', 'would_state', 'would_retrievability', 'would_graduation', 'actual_interval_days', 'actual_state', 'created_at'],
+  toRow: (s) => [
+    s.id, s.item_id, s.attempt_id, nul(s.would_interval_days), s.would_state ?? 'new',
+    nul(s.would_retrievability), nul(s.would_graduation), nul(s.actual_interval_days),
+    s.actual_state ?? 'new', s.created_at,
+  ],
+  fromRow: (r) => ({
+    id: String(r.id), item_id: String(r.item_id), attempt_id: String(r.attempt_id),
+    would_interval_days: num(r.would_interval_days) ?? 0,
+    would_state: (str(r.would_state) ?? 'new') as ShadowDecision['would_state'],
+    would_retrievability: num(r.would_retrievability) ?? 0,
+    would_graduation: (str(r.would_graduation) ?? null) as ShadowDecision['would_graduation'],
+    actual_interval_days: num(r.actual_interval_days) ?? 0,
+    actual_state: (str(r.actual_state) ?? 'new') as ShadowDecision['actual_state'],
+    created_at: String(r.created_at),
+  }),
+  list: (d) => d.shadowDecisions ?? [],
+};
+
 const MAPPERS: TableMapper<any>[] = [
   topicMapper, chunkMapper, clusterMapper, pairMapper, atomMapper, itemMapper,
-  attemptMapper, scheduleMapper, errorLogMapper, sessionMapper,
+  attemptMapper, scheduleMapper, errorLogMapper, sessionMapper, shadowDecisionMapper,
 ];
 
 /** Syncs the whole in-memory state into SQLite in one transaction (delete-stale + upsert-current). */
@@ -353,6 +375,7 @@ export function loadAll(conn: DatabaseSync): DatabaseSchema | null {
     reviewSchedules: load(scheduleMapper),
     errorLogs: load(errorLogMapper),
     sessions: load(sessionMapper),
+    shadowDecisions: load(shadowDecisionMapper),
     savedSessionState: savedRow ? pj(savedRow.payload) : undefined,
   };
 }

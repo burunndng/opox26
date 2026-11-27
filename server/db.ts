@@ -34,6 +34,7 @@ import { seedItemsRetrieval } from './seedDataRetrieval.ts';
 import { defaultDbPath, legacyJsonPath, openDatabase } from './sqlite/connection.ts';
 import { loadAll, migrateJsonToSqlite, persistAll } from './sqlite/persist.ts';
 import { defaultSettings } from './sqlite/defaults.ts';
+import { computeShadowDecision, shadowEnabled } from './schedulerShadow.ts';
 import { DatabaseSync } from 'node:sqlite';
 
 // Resolved lazily (at init/connect time, NOT at import time) so that tests can
@@ -81,6 +82,7 @@ class LocalDatabase {
       reviewSchedules: [],
       errorLogs: [],
       sessions: [],
+      shadowDecisions: [],
     };
   }
 
@@ -134,6 +136,7 @@ class LocalDatabase {
     if (!this.data.reviewSchedules) this.data.reviewSchedules = [];
     if (!this.data.errorLogs) this.data.errorLogs = [];
     if (!this.data.sessions) this.data.sessions = [];
+    if (!this.data.shadowDecisions) this.data.shadowDecisions = [];
 
     // Idempotent, non-destructive boot seeding (restart data-loss fix):
     // a full seed runs ONLY when the database is genuinely empty (fresh
@@ -320,6 +323,7 @@ class LocalDatabase {
     this.data.activityAttempts = [];
     this.data.errorLogs = [];
     this.data.sessions = [];
+    this.data.shadowDecisions = [];
     this.data.settings = { ...defaultSettings };
 
     // Initialize ReviewSchedule for each seed item
@@ -912,6 +916,44 @@ class LocalDatabase {
         if (openErr) {
           openErr.status = sched.consecutive_correct_sessions >= 2 ? 'repaired' : 'repairing';
           openErr.updated_at = new Date().toISOString();
+        }
+      }
+
+      // Phase 0 shadow mode: compute the candidate decision alongside the real
+      // one. Failures here must never break the real attempt path.
+      if (shadowEnabled()) {
+        try {
+          const before = previousSchedules.find((s) => s.item_id === attempt.item_id);
+          if (before) {
+            const outcome = computeShadowDecision(before, {
+              correct: attempt.correct,
+              confidence: attempt.confidence,
+              usedHint: !!attempt.used_hint,
+              formatsCompletedAfter: [...sched.formats_completed],
+              hadInterleavedSuccess: this.data.activityAttempts.some(
+                (a) => a.item_id === attempt.item_id && a.correct && a.was_interleaved
+              ),
+              hasOpenCriticalErrors: this.data.errorLogs.some(
+                (e) => e.item_id === attempt.item_id && isBlockedFromGraduation(e)
+              ),
+              settings: this.getSettings(),
+              now: new Date(),
+            });
+            this.data.shadowDecisions!.push({
+              id: `shadow-${newAttempt.id}`,
+              item_id: attempt.item_id,
+              attempt_id: newAttempt.id,
+              would_interval_days: outcome.intervalDays,
+              would_state: outcome.state,
+              would_retrievability: outcome.retrievability,
+              would_graduation: outcome.graduation,
+              actual_interval_days: sched.interval_days,
+              actual_state: sched.state,
+              created_at: new Date().toISOString(),
+            });
+          }
+        } catch (err) {
+          console.warn('[shadow] could not record shadow decision:', err);
         }
       }
 

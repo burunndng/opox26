@@ -9,6 +9,8 @@
     --card-surface: #121722;
     --card-elevated: #182030;
     --border-subtle: #20293a;
+    --muted-foreground: #94a3b8;
+    --focus-ring: #facc15;
   }
 
   body {
@@ -50,13 +52,7 @@
   }
 
   [data-contrast='high'] :focus-visible {
-    outline: 3px solid #facc15;
-    outline-offset: 2px;
-  }
-
-  /* Default keyboard focus ring (the high-contrast theme reinforces it) */
-  :focus-visible {
-    outline: 2px solid #818cf8;
+    outline: 3px solid var(--focus-ring);
     outline-offset: 2px;
   }
 
@@ -104,6 +100,29 @@
     line-height: 1.4;
     font-weight: 600;
     letter-spacing: -0.01em;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+[data-contrast='high'] :focus-visible {
+  outline: 3px solid var(--focus-ring);
+}
+
+.text-slate-500,
+.placeholder-slate-500::placeholder,
+.placeholder-slate-600::placeholder {
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 639px) {
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
   }
 }
 

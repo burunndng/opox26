@@ -23,12 +23,12 @@ Purpose: cognitive training for MCQ discrimination, retrieval, spacing, interlea
 Learner: one adult Spanish-speaking candidate (the owner). No practice exam or drill has been recorded in the app yet. Do not record any score, error pattern or weak topic as the candidate's performance until real attempt data exists. Current topic priorities are hypotheses from a self-administered Claude test.
 Exam format (background context, NOT a feature to build): Part 1 = 70 + 3 reserve questions covering Anexo I.A/I.B (36 temas), 0–50, min 25. Part 2 = 15 + 3 reserve on Anexo I.B only, 0–50, min 25. Four options, −0.25 per error, blanks 0, 120 minutes. The app deliberately implements NO full mock exam module (SPEC §1/§2/§7, README.md, AGENTS.md). Use this format only to justify the baremo and item design; never plan a 70/15/120-minute simulator.
 Learning outcomes (use these IDs in every brief):
-  LO1 — Practise exam-style MCQs across the temario. Current bank covers 11 topics / 646 eligible items, not all 36; track gaps in docs/CONTENT-COVERAGE.md.
+  LO1 — Practise exam-style MCQs across the temario. Current bank covers 14 topics / 793 eligible items, not all 36; track gaps in docs/CONTENT-COVERAGE.md.
   LO2 — Get numbers, deadlines, amounts and competent bodies exactly right (figure_status, "Plazos y cuantías" drill, BOE anchors).
   LO3 — Distinguish confusable concepts: prescripción/caducidad, INSS/TGSS/mutua/empresario, coefficients 1,5 vs 1,4, automaticidad absoluta/relativa (confusion pairs, "Duelo de conceptos").
   LO4 — Calibrate confidence so a confident wrong answer costs the real penalty (confidence 0–3 captured before feedback; confident-wrong flagged separately).
   LO5 — Trace every factual item to an official source (consolidated BOE / seg-social.es) and visibly mark unchecked items (legal_basis, source, figure_status; validation warnings).
-Priority topics (hypothesis, not measured): Anexo I.B, especially Temas 4, 5, 6, 9, 12. Seed banks now cover 11 topics; the remaining temas are coverage gaps, never measured weaknesses of the candidate.
+Priority topics (hypothesis, not measured): Anexo I.B, especially Temas 4, 5, 6, 9, 12. Seed banks now cover 14 topics; the remaining temas are coverage gaps, never measured weaknesses of the candidate.
 Owner / decision-maker: the project owner. Content reviewer: the owner unless named otherwise. Coding agent: OpenCode (this harness); delegate content/pedagogy to the `oposilab-editor` subagent and verification/build-loop work to `oposilab-guardian`. Stack / hosting / budget: local-first, `npm run dev` → http://localhost:3000, Node ≥ 22.5 with `node:sqlite`; no hosting or deployment without approval; free/open-source, no paid dependencies; AI optional via owner-supplied GEMINI/OPENROUTER keys, `OPOSILAB_OFFLINE=1` for offline work.
 </project_context>
 
@@ -66,7 +66,7 @@ From AGENTS.md and README.md — enforce these on the coding agent:
 - No full mock exams; do not add a mock-exam module.
 - AI is optional; everything works with no keys. AI/heuristic content always lands as `draft`; only human validation promotes to `active`.
 - data/oposilab.db is gitignored — never commit study data. Tests touching server/db.ts must call isolateDataDir() first.
-- Verification order: npm run lint → npm test → npm run build when runtime/server changes. Baseline: 384 tests / 51 suites, lint clean, build OK (with a non-blocking bundle-size warning).
+- Verification order: npm run lint → npm test → npm run build when runtime/server changes. Baseline: 428 tests / 55 suites, lint clean, build OK (with a non-blocking bundle-size warning).
 - Modals need role="dialog", aria-modal, aria-labelledby and focus trap; tests/modal-a11y.test.ts statically checks role, aria-modal and useFocusTrap but not aria-labelledby or runtime focus behavior. Every form control needs an accessible name (tests/form-labeling.test.ts); reuse indigo CTA / token colors; honor prefers-reduced-motion.
 - The DISABLE_HMR block in vite.config.ts and the `react-example` package name are AI Studio leftovers — do not "fix" them.
 </hard_constraints>
