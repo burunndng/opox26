@@ -1,6 +1,6 @@
 # CODEBASE.md — OposiLab MCQ Trainer
 
-> Resumen de descubrimiento actualizado el 2026-11-27 desde HEAD `0b00063` (+ WIP de shadow phase 0). Fuentes: `README.md`, `AGENTS.md`, `package.json`, `opencode.json`, `.opencode/agent/*`, `server.ts`, `implementation_plan.md`, `docs/SPEC.md`, `docs/ACCEPTANCE.md`, `docs/CONTENT-COVERAGE.md`, `docs/sessions/`, árbol de `src/`, `server/`, `tests/`, `scripts/`, `docs/design/` y `git log`.
+> Resumen de descubrimiento actualizado el 2026-11-27 desde HEAD `879859f`. Fuentes: `README.md`, `AGENTS.md`, `package.json`, `opencode.json`, `.opencode/agent/*`, `server.ts`, `implementation_plan.md`, `docs/SPEC.md`, `docs/ACCEPTANCE.md`, `docs/CONTENT-COVERAGE.md`, `docs/sessions/`, árbol de `src/`, `server/`, `tests/`, `scripts/`, `docs/design/` y `git log`.
 >
 > No sustituye a `docs/SPEC.md` (comportamiento), `docs/ACCEPTANCE.md` (evidencia) ni `docs/CONTENT-COVERAGE.md` (cobertura). Ante contradicción de stack, manda el código y `AGENTS.md`.
 
@@ -32,7 +32,7 @@
 - `server/db.ts`: repositorios, `recordAttempt` idempotente con rollback ante fallo SQLite, `createContentSet`, reconciliación de semillas, init perezoso vía Proxy.
 - `server/sqlite/`: `connection.ts` (WAL y migraciones aditivas), `persist.ts` (transacción y registro de operaciones de set), `defaults.ts`.
 - `server/scheduler.ts`, `server/queueOrder.ts`, `server/validationWarnings.ts`, `server/importItems.ts`, `server/heuristics.ts`, `server/pdfImport.ts`, `server/exporter.ts`, `server/ai.ts`, `server/jev.ts`.
-- `server/schedulerShadow.ts` (WIP phase 0, uncommitted): pure, observational would-be decision computed beside the real one in `db.recordAttempt`; opt out with `OPOSILAB_SHADOW=0` (tests do this in `tests/helpers/isolation.ts`). Rows persist in the `shadow_decisions` table; they never drive the queue.
+- `server/schedulerShadow.ts` (phase 0, committed in `879859f`): pure, observational would-be decision computed beside the real one in `db.recordAttempt`; opt out with `OPOSILAB_SHADOW=0` (tests do this in `tests/helpers/isolation.ts`). Rows persist in the `shadow_decisions` table; they never drive the queue.
 - Semillas: `seedData.ts` y los bancos Tema 1, 3, 3 General, 4, 8, 8 IP, 9, 10, 15/16 y retrieval/pretest.
 
 ### Cliente

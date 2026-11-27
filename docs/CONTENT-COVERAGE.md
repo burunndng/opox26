@@ -2,7 +2,7 @@
 
 Tracks, per topic, which class summaries have been gap-audited against the seed bank and which
 content decisions are still deferred. Companion to `docs/ACCEPTANCE.md` (acceptance evidence)
-and `implementation_plan.md` §1.3–§1.15 (audit diary). Counts below are from the committed
+and `implementation_plan.md` §1.3–§1.23 (audit diary). Counts below are from the committed
 baseline; after each content batch, refresh the affected row here in the same commit.
 
 ## Matrix

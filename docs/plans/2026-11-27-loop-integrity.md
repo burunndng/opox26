@@ -1,10 +1,10 @@
 # Plan — Loop integrity: make the cognitive machinery true
 
 **Date:** 2026-11-27
-**Freeze revision:** `0b00063` (main, clean tree, ahead 1)
+**Baseline revision:** `879859f` (phase 0 shadow instrumentation committed)
 **Scope:** repair defects that make the SRS / error / analytics loop *claim* something it does not
 do. No new product surface, no framework changes, no mock exams.
-**Status:** proposal — awaiting go-ahead. **No source file has been modified.**
+**Status:** phase 0 (shadow decisions) committed in `879859f`; batches B1–B6 remain proposals pending owner go-ahead.
 
 ---
 
@@ -27,7 +27,7 @@ exactly E15–E20. The taxonomy was never unimplementable; the UI step was simpl
 | Check | Result |
 |---|---|
 | `npm run lint` | clean, exit 0 |
-| `npm test` | **418 / 418, 54 suites**, 0 fail, ~12 s |
+| `npm test` | **428 / 428, 55 suites**, 0 fail, ~11 s |
 | `npm run build` | OK (bundle 1.28 MB; non-blocking chunk warning) |
 | Seed bank | 787 items / **793 eligible**, 14 topics, 101 chunks, 98 clusters, 85 pairs, 239 atoms, 0 duplicate ids |
 | Live `data/oposilab.db` | **648 items** — 139 behind the seed bank |
@@ -133,12 +133,12 @@ selected wrong) is collapsed into E3 at `evaluateItem.ts:218`.
 
 | File | Says | Reality |
 |---|---|---|
-| `README.md:25` | "los trece temas" | **14** topics |
-| `CODEBASE.md:26,55` | 384/51, 35 files, 640/646, HEAD `97f3143` | 418/54, 38 files, 787/793, `0b00063` |
-| `implementation_plan.md:154` | 358/358 en 48 suites, 542/548 | 418/54, 793 |
+| `README.md:25` | "los trece temas" | catorce temas (fixed) |
+| `CODEBASE.md:26,55` | 384/51, 35 files, 640/646, HEAD `97f3143` | 428/55, 39 files, 787/793, `879859f` (fixed) |
+| `implementation_plan.md:154` | 358/358 en 48 suites, 542/548 | 428/55, 787/793 (fixed) |
 
-`doc-freshness` X1–X3 guard README + ACCEPTANCE + R1 only; `CODEBASE.md` and plan §1.13 are
-unguarded.
+`doc-freshness` X1–X3 guarded README + ACCEPTANCE + R1 only; X4 now guards `CODEBASE.md` and
+plan §1.13, X5 guards the agent briefs.
 
 ---
 
