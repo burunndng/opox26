@@ -20,6 +20,7 @@ import { Item, Cluster, ConfusionPair, ItemType, QualityWarning, JevItemAuditRes
 import { api } from '../api.ts';
 import { trapLabelEs } from '../utils/trapLabels.ts';
 import { useFocusTrap } from '../utils/useFocusTrap.ts';
+import { TopicBlockSelect } from './TopicBlockSelect.tsx';
 import { ConfirmDialog } from './ConfirmDialog.tsx';
 
 interface ItemBankProps {
@@ -177,22 +178,20 @@ export const ItemBank: React.FC<ItemBankProps> = ({
             />
           </div>
 
-          <select
+          <TopicBlockSelect
+            id="item-topic-filter"
+            topics={topics}
             value={selectedTopicId}
-            onChange={(e) => {
-              setSelectedTopicId(e.target.value);
-              setSelectedCluster('all'); // clusters are scoped per topic
+            onChange={(value) => {
+              setSelectedTopicId(value);
+              setSelectedCluster('all');
             }}
-            aria-label="Filtrar por tema"
-            className="bg-[#0c0f17] border border-[#20293a] rounded-md px-3 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-amber-500"
-          >
-            <option value="all">-- Todos los Temas --</option>
-            {topics.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.name} ({items.filter((i) => i.topic_id === t.id).length})
-              </option>
-            ))}
-          </select>
+            label="Filtrar por tema"
+            allLabel="-- Todos los Temas --"
+            formatTopicLabel={(topic) =>
+              `${topic.name} (${items.filter((item) => item.topic_id === topic.id).length})`
+            }
+          />
 
           <select
             aria-label="Filtrar por tipo"

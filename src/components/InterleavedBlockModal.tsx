@@ -3,6 +3,7 @@ import { Shuffle, CheckCircle, Sliders, X, Sparkles, Layers, BookOpen } from 'lu
 import { api } from '../api.ts';
 import { Item, Topic } from '../types.ts';
 import { useFocusTrap } from '../utils/useFocusTrap.ts';
+import { TopicBlockSelect } from './TopicBlockSelect.tsx';
 
 interface InterleavedBlockModalProps {
   isOpen: boolean;
@@ -90,19 +91,14 @@ export const InterleavedBlockModal: React.FC<InterleavedBlockModalProps> = ({
               <BookOpen className="w-3.5 h-3.5 text-indigo-400" />
               <span>Alcance del Bloque (Tema / Set de Estudio)</span>
             </label>
-            <select
-              aria-label="Alcance del bloque"
+            <TopicBlockSelect
+              id="interleaved-topic-scope"
+              topics={topics}
               value={targetTopicId}
-              onChange={(e) => setTargetTopicId(e.target.value)}
-              className="w-full px-3 py-2 bg-[#0c0f17] border border-[#20293a] rounded-xl text-xs text-slate-200 focus:outline-none focus:border-indigo-500 cursor-pointer"
-            >
-              <option value="all">🌐 Todos los Temas (Entrenamiento Global Cruzado)</option>
-              {topics.map((t) => (
-                <option key={t.id} value={t.id}>
-                  📚 {t.name}
-                </option>
-              ))}
-            </select>
+              onChange={setTargetTopicId}
+              label="Alcance del bloque"
+              allLabel="Todos los temas (entrenamiento global cruzado)"
+            />
           </div>
         )}
 

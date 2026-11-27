@@ -20,6 +20,7 @@ import { ErrorLog, Item, Topic } from '../types.ts';
 import { api } from '../api.ts';
 import { trapLabelEs } from '../utils/trapLabels.ts';
 import { useFocusTrap } from '../utils/useFocusTrap.ts';
+import { TopicBlockSelect } from './TopicBlockSelect.tsx';
 import { ConfirmDialog } from './ConfirmDialog.tsx';
 
 interface ErrorRepairStudioProps {
@@ -266,19 +267,15 @@ export const ErrorRepairStudio: React.FC<ErrorRepairStudioProps> = ({
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
-          <select
+          <TopicBlockSelect
+            id="error-topic-filter"
+            topics={topics}
             value={selectedTopicId}
-            onChange={(e) => setSelectedTopicId(e.target.value)}
-            aria-label="Filtrar fallos por tema"
-            className="flex-1 sm:flex-none bg-[#121722] border border-[#20293a] rounded-md px-3 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-amber-500 cursor-pointer"
-          >
-            <option value="all">Todos los temas</option>
-            {topics.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.name} ({errorsByTopic.get(t.id) ?? 0})
-              </option>
-            ))}
-          </select>
+            onChange={setSelectedTopicId}
+            label="Filtrar fallos por tema"
+            allLabel="Todos los temas"
+            formatTopicLabel={(topic) => `${topic.name} (${errorsByTopic.get(topic.id) ?? 0})`}
+          />
 
           <div className="relative flex-1 sm:flex-none sm:w-64">
             <Search className="w-4 h-4 text-slate-500 absolute left-3 top-2.5" />

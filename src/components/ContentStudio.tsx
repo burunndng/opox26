@@ -29,6 +29,7 @@ import {
 import { Atom, Cluster, ConfusionPair, AtomType, Topic, Item } from '../types.ts';
 import { api } from '../api.ts';
 import { ConfirmDialog } from './ConfirmDialog.tsx';
+import { TopicBlockSelect } from './TopicBlockSelect.tsx';
 import {
   auditItemPedagogicalQuality,
   PedagogicalDiagnostic,
@@ -69,9 +70,7 @@ export const ContentStudio: React.FC<ContentStudioProps> = ({
   const [isSuggestingOffline, setIsSuggestingOffline] = useState(false);
   const [isCreatingChunks, setIsCreatingChunks] = useState(false);
   const [chunkStatus, setChunkStatus] = useState<string | null>(null);
-  const [selectedSetTopicId, setSelectedSetTopicId] = useState<string>(
-    topics[0]?.id || 'tema_7_seguridad_social'
-  );
+  const [selectedSetTopicId, setSelectedSetTopicId] = useState<string>(topics[0]?.id || '');
   const [isCreatingNewTopic, setIsCreatingNewTopic] = useState(false);
   const [newTopicName, setNewTopicName] = useState('');
   const [newTopicDesc, setNewTopicDesc] = useState('');
@@ -1341,25 +1340,21 @@ export const ContentStudio: React.FC<ContentStudioProps> = ({
                 <span className="text-xs text-slate-400 font-medium">Tema destino:</span>
                 {!isCreatingNewTopic ? (
                   <div className="flex items-center space-x-1.5">
-                    <select
-                      aria-label="Tema destino del set"
+                    <TopicBlockSelect
+                      id="content-set-topic"
+                      topics={topics}
                       value={selectedSetTopicId}
-                      onChange={(e) => {
-                        if (e.target.value === '__new__') {
+                      onChange={(value) => {
+                        if (value === '__new__') {
                           setIsCreatingNewTopic(true);
                         } else {
-                          setSelectedSetTopicId(e.target.value);
+                          setSelectedSetTopicId(value);
                         }
                       }}
-                      className="bg-[#0c0f17] border border-[#20293a] rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-amber-500 max-w-[200px] truncate"
-                    >
-                      {topics.map((t) => (
-                        <option key={t.id} value={t.id}>
-                          {t.name}
-                        </option>
-                      ))}
-                      <option value="__new__">+ Crear Nuevo Tema...</option>
-                    </select>
+                      label="Tema destino del set"
+                      allowAll={false}
+                      extraOption={{ value: '__new__', label: '+ Crear Nuevo Tema...' }}
+                    />
                   </div>
                 ) : (
                   <div className="flex items-center space-x-1.5 bg-[#0c0f17] p-1.5 rounded-lg border border-amber-500/40">

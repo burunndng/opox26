@@ -13,6 +13,7 @@ import {
   Swords,
 } from 'lucide-react';
 import type { Topic } from '../types.ts';
+import { TopicBlockSelect } from './TopicBlockSelect.tsx';
 import { OnboardingModal } from './OnboardingModal.tsx';
 
 interface StudySetupProps {
@@ -129,23 +130,15 @@ export const StudySetup: React.FC<StudySetupProps> = ({
         </p>
 
         {/* Scope: which syllabus slice — secondary choice, revealed under the CTA */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2 mt-4 pt-4 border-t border-[#20293a]/60">
-          <label htmlFor="study-scope" className="text-xs text-slate-400 font-medium shrink-0">
-            Ámbito del test:
-          </label>
-          <select
+        <div className="mt-4 pt-4 border-t border-[#20293a]/60">
+          <TopicBlockSelect
             id="study-scope"
+            topics={topics}
             value={selectedTopicId}
-            onChange={(e) => onSelectTopic(e.target.value)}
-            className="bg-[#0c0f17] border border-[#20293a] rounded-md px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-blue-500 cursor-pointer w-full sm:max-w-md min-h-[44px]"
-          >
-            <option value="all">Todo el temario</option>
-            {topics.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.name}
-              </option>
-            ))}
-          </select>
+            onChange={onSelectTopic}
+            label="Ámbito del test"
+            allLabel="Todo el temario"
+          />
         </div>
       </div>
 
