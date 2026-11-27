@@ -111,7 +111,8 @@ No route or schema changes. `TopicBlockSelect` receives the same `topics` array 
 ## 7. Error handling and edge cases
 
 - No topics: render the block buttons and a disabled select with "Sin temas disponibles"; do not crash.
-- Invalid or unknown `value`: show the all option where allowed; otherwise show the first topic. The caller's existing state remains authoritative.
+- Invalid `value` (not present in `topics` and not `all`/an extra option): render a disabled `Selección actual: <value>` option so the control does not silently display a different topic. The caller's existing state remains authoritative.
+- Unknown/custom topic ID that is present in `topics`: classify as General and render its normal topic option.
 - Value in hidden block: pinned current-selection option as described above.
 - Newly created custom topics appear in General until their ID is changed; no metadata migration.
 
