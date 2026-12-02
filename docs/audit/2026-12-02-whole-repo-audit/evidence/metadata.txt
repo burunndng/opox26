@@ -1,0 +1,16 @@
+Audit: OposiLab MCQ Trainer whole-repo strategic audit
+Date: 2026-12-02T20:23:45+01:00
+HEAD: b0d9c593f24fdcbe8a51e1148e361db0fa3ab66e
+Branch: main
+Node: v24.22.1
+npm: 11.19.1
+OS: Linux ANUX 7.1.5-201.fc44.x86_64 (Fedora 44)
+Dirty/untracked (excluded from audit changes):
+?? .commandcode/settings.json
+?? .commandcode/taste/
+?? .superpowers/
+?? command-code-session-01a899e0.html
+Baseline commands:
+- npm run lint: exit 0 (evidence/lint.txt)
+- npm test: exit 0, 430/430 pass, 57 suites (evidence/test.txt)
+- npm run build: exit 0, chunk warning 1,283.26 kB JS, Vite __dirname warning (evidence/build.txt)

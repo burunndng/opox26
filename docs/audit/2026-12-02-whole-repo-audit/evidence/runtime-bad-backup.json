@@ -1,0 +1,1 @@
+{"error":"Validación fallida","issues":[{"path":"","code":"invalid_type","message":"Invalid input: expected object, received array"}]}

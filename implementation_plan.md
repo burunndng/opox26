@@ -34,10 +34,7 @@
 
 The app is a complete local-first implementation: P1–P6 are closed and the table below records verified behavior with its evidence. Historical phase notes are audit trail, not acceptance evidence.
 
-> **Próximos pasos:** latest session diary `docs/sessions/2026-12-02-tema17g-lote2.md` — smoke visual pendiente de los 5 selectores; parte 2 de Tema 5 y lote 2/arts. 84-104 de Tema 17 en `docs/CONTENT-COVERAGE.md` §Tier B; «español de nacimiento» sigue diferido.
-> (next-up: smoke manual en navegador cuando el owner pueda; con el transcript del 30-11 añadir
-> la parte 2 de Tema 5 al mismo topic; «español de nacimiento» sigue diferido en
-> `docs/CONTENT-COVERAGE.md`. Código verificado con 430/430 en 57 suites, lint/build OK).
+> **Próximos pasos:** latest session diary `docs/sessions/2026-12-02-whole-repo-audit.md` — auditoría estratégica completa (`docs/audit/2026-12-02-whole-repo-audit/REPORT.md`): priorizar trust & integrity antes de contenido nuevo: N1 endurecer backup import/restore (FIND-001 S1) + tests HTTP; N2 completar repair routing E10–E20 (FIND-002 S1); N3 unificar validación legacy/moderna (FIND-004); N4 CI mínimo lint/test/build (FIND-005). Después: descomponer ActivityRunner/ContentStudio y smoke Playwright. Pendientes previos: smoke visual UI, Tema 5 parte 2, Tema 17 arts. 84–104 (`docs/CONTENT-COVERAGE.md` §Tier B).
 > Diary entry = source of truth; update this pointer in the same commit as the next diary entry.
 
 | Area | Current status | Evidence / next focus |

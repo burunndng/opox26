@@ -1,0 +1,9 @@
+Probe 1: restoreData({topics:[],items:[]}) in isolated tmp DB
+Result: ok true, settings false, schedules false
+Side effect: persistAll threw "Cannot read properties of undefined (reading 'map')" but restoreData returned true.
+Log: Failed to persist database (SQLite): TypeError: Cannot read properties of undefined (reading 'map') at server/sqlite/persist.ts:296 via db.saveSync/db.restoreData
+
+Probe 2: restoreData({topics:[],items:[],settings:null,reviewSchedules:"bad"})
+Result: ok true, persistAll threw same TypeError.
+
+Implication: backup restore accepts structurally partial payloads and may leave in-memory state inconsistent with persistence contract; restoreData returns success even when persistence fails in the observed case. Needs confirmation against intended backup contract.
