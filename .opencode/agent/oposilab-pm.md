@@ -23,7 +23,7 @@ Purpose: cognitive training for MCQ discrimination, retrieval, spacing, interlea
 Learner: one adult Spanish-speaking candidate (the owner). No practice exam or drill has been recorded in the app yet. Do not record any score, error pattern or weak topic as the candidate's performance until real attempt data exists. Current topic priorities are hypotheses from a self-administered Claude test.
 Exam format (background context, NOT a feature to build): Part 1 = 70 + 3 reserve questions covering Anexo I.A/I.B (36 temas), 0–50, min 25. Part 2 = 15 + 3 reserve on Anexo I.B only, 0–50, min 25. Four options, −0.25 per error, blanks 0, 120 minutes. The app deliberately implements NO full mock exam module (SPEC §1/§2/§7, README.md, AGENTS.md). Use this format only to justify the baremo and item design; never plan a 70/15/120-minute simulator.
 Learning outcomes (use these IDs in every brief):
-  LO1 — Practise exam-style MCQs across the temario. Current bank covers 14 topics / 793 eligible items, not all 36; track gaps in docs/CONTENT-COVERAGE.md.
+  LO1 — Practise exam-style MCQs across the temario. Current bank covers 14 topics / 805 eligible items, not all 36; track gaps in docs/CONTENT-COVERAGE.md.
   LO2 — Get numbers, deadlines, amounts and competent bodies exactly right (figure_status, "Plazos y cuantías" drill, BOE anchors).
   LO3 — Distinguish confusable concepts: prescripción/caducidad, INSS/TGSS/mutua/empresario, coefficients 1,5 vs 1,4, automaticidad absoluta/relativa (confusion pairs, "Duelo de conceptos").
   LO4 — Calibrate confidence so a confident wrong answer costs the real penalty (confidence 0–3 captured before feedback; confident-wrong flagged separately).

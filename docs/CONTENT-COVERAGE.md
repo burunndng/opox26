@@ -22,7 +22,7 @@ baseline; after each content batch, refresh the affected row here in the same co
 | Tema 10 específico (jubilación) | clase 18-11 — transcript + `Diaposiivas tema 10ss.pdf` (resumen en `ESPECIFICO/T10/`) | 50 | 2026-11-20 | auditado (49–50 vs digest Tipos jubilación.md) |
 | Tema 4 General (La Corona) | clase 23-11 — resumen de clase + `Resumen T4g (resumen SOLO del pdf).txt` (CE arts. 56–65, RD 1368/1987, RD 434/1988) | 47 | 2026-11-25 (§1.21) | auditado (new bank) |
 | Tema 5 General (Poder Legislativo y Defensor del Pueblo, parte 1) | clase 23-11 — transcript + resumen de clase + `t5g resumen (SOLO del pdf).txt` (CE arts. 66–80 y 134, LOREG, Reforma 2026) | 50 | 2026-11-25 (§1.22) | auditado (new bank, parcial) |
-| Tema 17 General (procedimiento común, lote 1) | clase 26-11 — `tema17 general esson transcript .txt` (diapositivas 1-22, arts. 54-78) + `tema 17g resumen integrado (pdf + clase).md` (44 diapositivas + BOE-A-2015-10565) | 50 | 2026-11-26 (§1.23) | auditado (new bank, parcial) |
+| Tema 17 General (procedimiento común, lotes 1-2) | clases 26-11 y 25-11 — `tema17 general esson transcript .txt` (diapositivas 1-22, arts. 54-78) + Test 1 comentado de la clase 2 (`transcript T17g lesson 2.txt`, arts. 54-73 y adelanto art. 85) + `tema 17g resumen integrado (pdf + clase + test).md` (BOE-A-2015-10565) | 62 | 2026-12-02 (§1.25) | auditado (new bank, parcial) |
 | retrieval/pretest | — | 6 | — | n/a |
 
 ## Tier B (deferred follow-up batches)

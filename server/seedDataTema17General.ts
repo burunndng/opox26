@@ -1,20 +1,22 @@
 /**
  * Seed data for Temario General - Tema 17:
  * "Iniciación, ordenación, instrucción y terminación del procedimiento administrativo
- * común y ejecución forzosa" — LOTE 1 (diapositivas 1-22, arts. 54-83).
+ * común y ejecución forzosa" — LOTE 1 (diapositivas 1-22, arts. 54-83) +
+ * LOTE 2 (test comentado de la clase 2, 25-11-2026; arts. 54-73 y adelanto del 85).
  *
  * FUENTE DE VERDAD:
  *  - Ley 39/2015, arts. 54 a 104, texto consolidado BOE-A-2015-10565
- *    (consultado el 26-11-2026).
+ *    (consultado el 26-11-2026; verificación adicional 01-12-2026).
  *  - `Diapositivas tema 17 g ss.pdf` (44 pp.) y `tema 17g resumen integrado
- *    (pdf + clase).md` (capa legal verificada y capa de clase).
+ *    (pdf + clase + test).md` (capa legal verificada + clase 1 + test de clase 2).
  *  - `tema17 general esson transcript .txt` (13.847 palabras; cubre solo las
  *    diapositivas 1 a 22, arts. 54 a 78).
+ *  - `transcript T17g lesson 2.txt` (15.991 palabras; corrección del Test 1).
  *
  * ALCANCE: lote 1 con respaldo de clase para los arts. 54-78; los ítems de
- * garantías (arts. 79-83) son solo PDF+BOE y están marcados como tales en el
- * resumen. Los arts. 84-104 quedan para el lote 2, cuando llegue la
- * transcripción de la clase siguiente.
+ * garantías (arts. 79-83) son solo PDF+BOE. El lote 2 añade 12 MCQs del test
+ * comentado y enriquece las explicaciones de 12 ítems del lote 1. Los arts.
+ * 84-104 siguen pendientes de la transcripción de la sesión de continuación.
  *
  * AVISOS DE RIGOR (§8 del resumen), NO codificados como clave:
  *  - «artículo 66» para la prescripción (es el 67) y «artículo 60» al cerrar
@@ -27,7 +29,7 @@
  *  - En LPAC los plazos son HÁBILES por defecto (art. 30.2); no importar la
  *    regla de «días naturales» del bloque del Tema 5.
  *
- * Autoría: 50 ítems MCQ estándar, añadidos al final de `seedItems` para que
+ * Autoría: 62 ítems MCQ estándar, añadidos al final de `seedItems` para que
  * `rebalanceCanonicalMcqOptions` asigne la posición canónica sin alterar los
  * bancos anteriores. Todas las claves se escriben en A; el rebalanceo
  * distribuye las posiciones de muestra.
@@ -52,8 +54,8 @@ export const seedTopicTema17General: Topic = {
   id: TOPIC,
   name: 'Procedimiento Administrativo - Tema 17: Fases del procedimiento común y ejecución forzosa',
   description:
-    "TEMARIO GENERAL, lote 1: iniciación (arts. 54-69), ordenación (70-75), instrucción (76-83) y garantías de audiencia. Los arts. 84-104 se incorporarán con la transcripción de la clase siguiente.",
-  source_file: 'tema 17g resumen integrado (pdf + clase).md',
+    "TEMARIO GENERAL, lotes 1 y 2: iniciación (arts. 54-69), ordenación (70-75), instrucción (76-83) y garantías de audiencia, con el test comentado de la clase 2 (25-11-2026; arts. 54-73 y adelanto del art. 85). Los arts. 84-104 siguen pendientes de la transcripción de la sesión de continuación.",
+  source_file: 'tema 17g resumen integrado (pdf + clase + test).md',
   status: 'active',
   created_at: now,
   updated_at: now,
@@ -831,11 +833,11 @@ const questionBank: Question[] = [
   // 1
   {
     stem: '¿Qué formas de iniciación reconoce la Ley 39/2015 para los procedimientos administrativos?',
-    prompt: 'Atiende al art. 54 y a la distinción entre la decisión de la Administración y la petición del particular.',
+    prompt: 'Distingue el régimen general del art. 54 de las cuatro vías de promover el inicio de oficio.',
     key: 'A',
     correct: {
       text: 'De oficio o a solicitud del interesado.',
-      rule: 'El art. 54 LPAC dispone que los procedimientosadministrativos podrán iniciarse de oficio o a solicitud del interesado. Es la distinción básica que organiza todo el tema.',
+      rule: 'El art. 54 LPAC dispone que los procedimientos administrativos podrán iniciarse de oficio o a solicitud del interesado. Es la distinción básica que organiza todo el tema. En el Test 1 el profesor advirtió del doble nivel: propia iniciativa, orden superior, petición razonada de otros órganos y denuncia son formas de promover el inicio de oficio (arts. 58-62), no una tercera o cuarta forma general del art. 54.',
     },
     distractors: [
       {
@@ -922,11 +924,11 @@ const questionBank: Question[] = [
   // 4
   {
     stem: 'Una vez iniciado el procedimiento, ¿qué órgano es competente para adoptar las medidas provisionales conforme al artículo 56 LPAC?',
-    prompt: 'Piensa en el cambio de órgano competente según el momento en que se adoptan.',
+    prompt: 'Fíjate en el momento: antes de incoar y después de incoar no interviene el mismo órgano.',
     key: 'A',
     correct: {
       text: 'El órgano administrativo competente para resolver.',
-      rule: 'El art. 56.1 LPAC atribuye al órgano competente para resolver la adopción de medidas provisionales una vez iniciado el procedimiento, de oficio o a instancia de parte y de forma motivada.',
+      rule: 'El art. 56.1 LPAC atribuye al órgano competente para resolver la adopción de medidas provisionales una vez iniciado el procedimiento, de oficio o a instancia de parte y de forma motivada. En el Test 1 el profesor situó esta regla en una tríada: qué actuación se realiza, quién es el órgano competente y en qué momento; antes del inicio interviene el órgano que inicia o instruye, y después el que resuelve.',
     },
     distractors: [
       {
@@ -953,11 +955,11 @@ const questionBank: Question[] = [
   // 5
   {
     stem: '¿Qué requisito distingue las medidas provisionales adoptadas antes del inicio del procedimiento de las adoptadas una vez iniciado?',
-    prompt: 'El profesor lo calificó como fundamental para una pregunta de examen.',
+    prompt: 'Cada momento tiene su causa: antes del inicio se exige un plus de rigor.',
     key: 'A',
     correct: {
-      text: 'La urgencia inaplazable solo se exige cuando se adoptan antes del inicio.',
-      rule: 'El art. 56.2 LPAC exige casos de urgencia inaplazable y protección provisional de los intereses implicados solo para las medidas adoptadas antes de la iniciación. Iniciado el procedimiento, el art. 56.1 no exige ese presupuesto.',
+      text: 'La urgencia inaplazable y la protección provisional de los intereses implicados.',
+      rule: 'El art. 56.2 LPAC exige casos de urgencia inaplazable y protección provisional de los intereses implicados solo para las medidas adoptadas antes de la iniciación. Iniciado el procedimiento, el art. 56.1 no exige ese presupuesto y basta la motivación. En el Test 1 el profesor contrastó además las causas de cada fase: urgencia y protección para adoptar antes; circunstancias sobrevenidas o no tenidas en cuenta para alzar o modificar después.',
     },
     distractors: [
       {
@@ -984,11 +986,11 @@ const questionBank: Question[] = [
   // 6
   {
     stem: '¿En qué plazo debe efectuarse el acuerdo de iniciación que confirma, modifica o levanta unas medidas provisionalísimas, y qué ocurre si no se pronuncia sobre ellas?',
-    prompt: 'Recuerda los tres escenarios que el profesor describió en clase.',
+    prompt: 'Quince días hábiles, con dos fallos posibles y un acuerdo de inicio recurrible.',
     key: 'A',
     correct: {
-      text: 'Dentro de los 15 días siguientes; si el acuerdo omite pronunciamiento, las medidas quedan sin efecto.',
-      rule: 'El art. 56.2 LPAC dispone que las medidas deberán ser confirmadas, modificadas o levantadas en el acuerdo de iniciación, que debe efectuarse dentro de los quince días siguientes a su adopción. Quedan sin efecto si no se inicia en plazo o si el acuerdo no contiene pronunciamiento expreso.',
+      text: 'Quince días; quedan sin efecto si no hay pronunciamiento expreso.',
+      rule: 'El art. 56.2 LPAC dispone que las medidas deberán ser confirmadas, modificadas o levantadas en el acuerdo de iniciación, que debe efectuarse dentro de los quince días hábiles siguientes a su adopción. Quedan sin efecto si no se inicia en plazo o si el acuerdo no contiene pronunciamiento expreso. En el Test 1 el profesor insistió en los dos incumplimientos: no dictar el acuerdo en plazo o dictarlo sin pronunciarse sobre las medidas; además, el acuerdo de iniciación podrá ser objeto del recurso que proceda.',
     },
     distractors: [
       {
@@ -1014,11 +1016,11 @@ const questionBank: Question[] = [
   // 7
   {
     stem: '¿Cabe algún recurso contra la decisión sobre unas provisionalísimas que se adopta al incoar el expediente?',
-    prompt: 'Contrasta este acuerdo con el de acumulación, que el profesor presentó como contraste.',
+    prompt: 'Contrasta acto de trámite cualificado con la irrecurribilidad del acuerdo de acumulación.',
     key: 'A',
     correct: {
       text: 'Sí, el acuerdo de iniciación podrá ser objeto del recurso que proceda.',
-      rule: 'El art. 56.2 LPAC termina señalando que el acuerdo de iniciación «podrá ser objeto del recurso que proceda». No se confunda con el acuerdo de acumulación del art. 57, contra el que no procede recurso alguno.',
+      rule: 'El art. 56.2 LPAC termina señalando que el acuerdo de iniciación «podrá ser objeto del recurso que proceda». No se confunda con el acuerdo de acumulación del art. 57, contra el que no procede recurso alguno. El profesor lo explicó como acto de trámite cualificado: mantener una medida como el cierre de una planta puede causar daño irreparable o indefensión si luego no se sanciona; esa calificación es didáctica, la regla literal es la recurribilidad del acuerdo.',
     },
     distractors: [
       {
@@ -1167,11 +1169,11 @@ const questionBank: Question[] = [
   // 12
   {
     stem: '¿Cuáles son las cuatro formas de iniciación de oficio de un procedimiento administrativo?',
-    prompt: 'El profesor las recorrió una por una con ejemplos de inspección y medio ambiente.',
+    prompt: 'Son las cuatro vías de promover el inicio de oficio, no las formas generales del art. 54.',
     key: 'A',
     correct: {
-      text: 'Propia iniciativa, orden superior, petición razonada de otros órganos y denuncia.',
-      rule: 'El art. 58 LPAC enumera cuatro formas de promover la iniciación de oficio: propia iniciativa del órgano competente, orden superior, petición razonada de otros órganos y denuncia. La solicitud del interesado no es una forma de inicio de oficio.',
+      text: 'Propia iniciativa, orden superior, petición razonada y denuncia.',
+      rule: 'El art. 58 LPAC enumera cuatro formas de promover la iniciación de oficio: propia iniciativa del órgano competente, orden superior, petición razonada de otros órganos y denuncia. La solicitud del interesado no es una forma de inicio de oficio. En el Test 1 el profesor insistió en que meter la petición razonada o la denuncia en la respuesta del art. 54 mezcla dos niveles de pregunta y repite indebidamente el inicio de oficio.',
     },
     distractors: [
       {
@@ -1410,11 +1412,11 @@ const questionBank: Question[] = [
   // 20
   {
     stem: '¿Qué ocurre si el instructor no ha podido calificar los hechos al dictar el acuerdo de iniciación por falta de elementos suficientes?',
-    prompt: 'Es un precepto ausente de las diapositivas pero explicado en clase y preguntado en el Test 1.',
+    prompt: 'La excepcionalidad forma parte de la regla y el pliego de cargos va antes de la propuesta.',
     key: 'A',
     correct: {
       text: 'Puede realizarse excepcionalmente una calificación posterior mediante pliego de cargos.',
-      rule: 'El art. 64.3 LPAC permite excepcionalmente, cuando no existan elementos suficientes para la calificación inicial, realizarla en fase posterior mediante pliego de cargos notificado a los interesados. No es un modo habitual de actuar.',
+      rule: 'El art. 64.3 LPAC permite excepcionalmente, cuando no existan elementos suficientes para la calificación inicial, realizarla en fase posterior mediante pliego de cargos notificado a los interesados. No es un modo habitual de actuar. En el Test 1 el profesor subrayó que sin la palabra «excepcionalmente» la pregunta sería falsa, que sirve para dictar el acuerdo de inicio antes de la prescripción y que no cabe sustituirlo por un acuerdo de inicio complementario ni dejar que la propuesta de resolución sea el primer momento en que el inculpado conozca la acusación.',
     },
     distractors: [
       {
@@ -1440,11 +1442,11 @@ const questionBank: Question[] = [
   // 21
   {
     stem: 'Si se inicia de oficio un procedimiento de responsabilidad patrimonial, ¿qué plazo tienen los particulares presuntamente lesionados para aportar alegaciones y pruebas y qué ocurre si no se personan?',
-    prompt: 'El profesor insistió en que son diez días exactos, no un plazo no superior a diez.',
+    prompt: 'Diez días exactos, sin archivo por incomparecencia y con prescripción igual en ambas vías.',
     key: 'A',
     correct: {
       text: 'Diez días; el procedimiento se instruye aunque no se personen.',
-      rule: 'El art. 65.2 LPAC concede diez días a los presuntos lesionados para aportar alegaciones, documentos o información y proponer pruebas. El procedimiento se instruirá aunque no se personen en el plazo establecido.',
+      rule: 'El art. 65.2 LPAC concede diez días a los presuntos lesionados para aportar alegaciones, documentos o información y proponer pruebas. El procedimiento se instruirá aunque no se personen en el plazo establecido. El Test 1 corrigió la opción que decía quince días y la que proponía archivar por incomparecencia; el profesor añadió que el plazo de prescripción de un año se cuenta igual si el procedimiento se inicia de oficio o a solicitud del interesado.',
     },
     distractors: [
       {
@@ -1500,11 +1502,11 @@ const questionBank: Question[] = [
   // 23
   {
     stem: '¿Cómo se formula correctamente la regla del artículo 66.2 LPAC sobre las solicitudes de una pluralidad de personas con pretensiones idénticas?',
-    prompt: 'Trampa del Test 1: cambiar el verbo de la norma.',
+    prompt: 'Subraya el verbo: «podrán» es facultad; «serán» convertiría la agrupación en obligación.',
     key: 'A',
     correct: {
       text: 'Podrán formularse en una única solicitud, salvo que la norma reguladora disponga otra cosa.',
-      rule: 'El art. 66.2 LPAC dice «podrán formularse en una única solicitud», no «serán». Por tanto es una facultad, no una obligación, y la norma reguladora del procedimiento específico puede disponer otra cosa.',
+      rule: 'El art. 66.2 LPAC dice «podrán formularse en una única solicitud», no «serán». Por tanto es una facultad, no una obligación, y la norma reguladora del procedimiento específico puede disponer otra cosa. En el Test 1 esta era la respuesta incorrecta buscada: el profesor puso el ejemplo de varios damnificados por un mismo daño, que pueden unificar pretensiones con una resolución común e indemnización individualizada, pero a quienes no se les puede obligar.',
     },
     distractors: [
       {
@@ -1531,11 +1533,11 @@ const questionBank: Question[] = [
   // 24
   {
     stem: '¿Desde qué momento se computa el plazo de un año para reclamar responsabilidad patrimonial en los daños de carácter físico o psíquico?',
-    prompt: 'El profesor lo ilustró con el accidente por obras de carretera.',
+    prompt: 'No mezcles el inicio del año de reclamación con la fecha de referencia para valorar la cuantía.',
     key: 'A',
     correct: {
       text: 'Desde la curación o la determinación del alcance de las secuelas.',
-      rule: 'El art. 67.1 LPAC fija el plazo de un año desde que se produjo el hecho o se manifestó el efecto lesivo, y en daños físicos o psíquicos desde la curación o la determinación del alcance de las secuelas. El momento del daño debe indicarse igualmente porque la indemnización se actualiza desde que se produjo.',
+      rule: 'El art. 67.1 LPAC fija el plazo de un año desde que se produjo el hecho o se manifestó el efecto lesivo, y en daños físicos o psíquicos desde la curación o la determinación del alcance de las secuelas. El momento del daño debe indicarse igualmente porque la indemnización se calcula con referencia al día de la lesión y se actualiza conforme al Índice de Garantía de la Competitividad, más los intereses de demora que procedan (art. 34 LRJSP): una fecha sirve para computar el año y otra para valorar la cuantía.',
     },
     distractors: [
       {
@@ -1561,11 +1563,11 @@ const questionBank: Question[] = [
   // 25
   {
     stem: '¿Qué plazo tiene el interesado para subsanar una solicitud incompleta y qué consecuencia tiene no hacerlo?',
-    prompt: 'El profesor lo calificó como superimportante y superpreguntado.',
+    prompt: 'Art. 68 para la solicitud inicial: diez días hábiles, con desistimiento previa resolución.',
     key: 'A',
     correct: {
-      text: 'Diez días; si no subsana, se le tiene por desistido previa resolución.',
-      rule: 'El art. 68.1 LPAC concede diez días para subsanar o acompañar los documentos preceptivos, con indicación de que, de no hacerlo, se tendrá por desistido de la petición previa resolución dictada en los términos del art. 21.',
+      text: 'Diez días; si no subsana se le tendrá por desistido previa resolución.',
+      rule: 'El art. 68.1 LPAC concede diez días hábiles para subsanar o acompañar los documentos preceptivos, con indicación de que, de no hacerlo, se tendrá por desistido de la petición previa resolución dictada en los términos del art. 21. En el Test 1 el profesor lo llamó una de las preguntas más repetidas y distinguió este trámite inicial del art. 73, que rige los trámites posteriores durante la instrucción.',
     },
     distractors: [
       {
@@ -1591,12 +1593,12 @@ const questionBank: Question[] = [
   },
   // 26
   {
-    stem: '¿En qué procedimientos no cabe ampliar el plazo de subsanación de diez días y cuál es el plazo máximo de ampliación en los demás?',
-    prompt: 'Oposiciones y subvenciones son los ejemplos de clase.',
+    stem: '¿En qué procedimientos queda excluida la ampliación del plazo de subsanación de diez días y cuál es el máximo de ampliación en los demás?',
+    prompt: 'Selectivos y concurrencia competitiva quedan fuera de la ampliación; en los BOE no se prorroga.',
     key: 'A',
     correct: {
-      text: 'No cabe en selectivos ni de concurrencia competitiva; en los demás, hasta cinco días.',
-      rule: 'El art. 68.1 LPAC permiteampliar prudencialmente el plazo hasta cinco días cuando la aportación de documentos presente dificultades especiales, pero excluye los procedimientos selectivos y los de concurrencia competitiva.',
+      text: 'No cabe ampliar en procedimientos selectivos o de concurrencia competitiva; en los demás, hasta cinco días.',
+      rule: 'El art. 68.2 LPAC permite ampliar prudencialmente el plazo hasta cinco días cuando la aportación de documentos presente dificultades especiales, pero excluye los procedimientos selectivos y los de concurrencia competitiva. En el Test 1 el profesor recordó que, una vez publicada la convocatoria, la relación de admitidos y excluidos se publica en el BOE con un plazo de subsanación de diez días que no puede prorrogarse de ninguna manera.',
     },
     distractors: [
       {
@@ -1623,11 +1625,11 @@ const questionBank: Question[] = [
   // 27
   {
     stem: 'Un sujeto obligado a relacionarse electrónicamente presenta su solicitud en papel el 20 de marzo y la subsana electrónicamente el 28 de marzo. ¿Qué fecha se considera de presentación?',
-    prompt: 'El ejemplo del calendario que el profesor puso en clase.',
+    prompt: 'El art. 68.4 no admite retrotraer la fecha: manda la de la subsanación electrónica.',
     key: 'A',
     correct: {
-      text: 'La de la subsanación electrónica, no la de la presentación en papel.',
-      rule: 'El art. 68.5 LPAC dispone que, si los obligados a relacionarse electrónicamente presentan la solicitud presencialmente, se les requerirá su subsanación y se considerará fecha de presentación aquella en que se haya realizado la subsanación electrónica.',
+      text: 'La fecha de la subsanación electrónica.',
+      rule: 'El art. 68.4 LPAC dispone que, si los obligados a relacionarse electrónicamente presentan la solicitud presencialmente, se les requerirá su subsanación y se considerará fecha de presentación aquella en que se haya realizado la subsanación electrónica. El art. 14.1 del Real Decreto 203/2021 da diez días para esa subsanación y mantiene la misma regla de fecha. El profesor criticó el resultado por posible indefensión cuando el plazo original vence antes, pero el Test 1 exige aplicar la regla literal sin excepciones.',
     },
     distractors: [
       {
@@ -1643,21 +1645,21 @@ const questionBank: Question[] = [
       {
         text: 'El 28 de marzo solo si la subsanación se presenta antes de que transcurran diez días desde el requerimiento.',
         trap: 'exception_ignored',
-        why: 'La regla del art. 68.5 no se condiciona a ese plazo adicional.',
+        why: 'La regla del art. 68.4 no se condiciona a ese plazo adicional.',
       },
     ],
-    legal: 'Art. 68.5 LPAC',
+    legal: 'Art. 68.4 LPAC',
     cluster: 'cluster_t17g_solicitud',
     difficulty: 2,
   },
   // 28
   {
     stem: '¿Puede una declaración responsable presentarse con posterioridad al inicio de la actividad?',
-    prompt: 'Contrasta la declaración responsable con la comunicación.',
+    prompt: 'La diferencia sustantiva es el compromiso de cumplir requisitos; solo la comunicación puede ir después si la ley lo prevé.',
     key: 'A',
     correct: {
-      text: 'No: solo la comunicación puede presentarse después si la legislación lo prevé expresamente.',
-      rule: 'El art. 69 LPAC permite el reconocimiento o ejercicio del derecho o el inicio de la actividad desde el día de la presentación y añade que, excepcionalmente y solo respecto de las comunicaciones, puede comunicarse después si la legislación lo prevé expresamente. Las declaraciones responsables se presentan siempre antes.',
+      text: 'No, esa posibilidad excepcional solo se reconoce a la comunicación.',
+      rule: 'El art. 69 LPAC permite el reconocimiento o ejercicio del derecho o el inicio de la actividad desde el día de la presentación y añade que, excepcionalmente y solo respecto de las comunicaciones, puede comunicarse después si la legislación lo prevé expresamente. Las declaraciones responsables se presentan siempre antes. En el Test 1 el profesor marcó la diferencia esencial: la declaración responsable manifiesta bajo responsabilidad que se cumplen requisitos previstos en la normativa; la comunicación solo pone en conocimiento datos identificativos o relevantes.',
     },
     distractors: [
       {
@@ -1684,11 +1686,11 @@ const questionBank: Question[] = [
   // 29
   {
     stem: '¿Qué consecuencias se derivan de la inexactitud, falsedad u omisión esencial en una declaración responsable?',
-    prompt: 'Separa la consecuencia automática de la potestativa.',
+    prompt: 'La paralización es automática; la restitución y la prohibición temporal son potestativas.',
     key: 'A',
     correct: {
-      text: 'La imposibilidad de continuar la actividad; además, la resolución puede impedir instar un nuevo procedimiento.',
-      rule: 'El art. 69 LPAC determina la imposibilidad de continuar con el ejercicio del derecho o actividad desde que se tenga constancia de los hechos, sin perjuicio de responsabilidades. La resolución puede además disponer la restitución de la situación jurídica y la imposibilidad de instar un nuevo procedimiento durante un tiempo.',
+      text: 'Imposibilidad de continuar; la resolución puede añadir restitución y prohibición temporal.',
+      rule: 'El art. 69 LPAC determina la imposibilidad de continuar con el ejercicio del derecho o actividad desde que se tenga constancia de los hechos, sin perjuicio de responsabilidades. La resolución puede además disponer la restitución de la situación jurídica y la imposibilidad de instar un nuevo procedimiento durante un tiempo. El profesor lo resumió en clase: la paralización es «sí o sí», mientras que las otras dos consecuencias dependen de lo que acuerde la resolución; rige tanto para la declaración responsable como para la comunicación.',
     },
     distractors: [
       {
@@ -1805,11 +1807,11 @@ const questionBank: Question[] = [
   // 33
   {
     stem: '¿Qué se entiende por impulso de oficio en el procedimiento administrativo y con qué principios debe respetarse?',
-    prompt: 'No confundir impulso de oficio con inicio de oficio.',
+    prompt: 'Impulso de oficio ≠ inicio de oficio; principios exactos: celeridad, transparencia y publicidad.',
     key: 'A',
     correct: {
-      text: 'El avance del procedimiento ya iniciado, por impulso de la Administración, con celeridad, transparencia y publicidad.',
-      rule: 'El art. 71 LPAC somete la tramitación al principio de celeridad y dispone que se impulsará de oficio en todos sus trámites, respetando transparencia y publicidad. El impulso es distinto del inicio de oficio, que es una forma de comenzar el procedimiento.',
+      text: 'La Administración impulsa de oficio todos los trámites, con celeridad, transparencia y publicidad.',
+      rule: 'El art. 71 LPAC somete la tramitación al principio de celeridad y dispone que se impulsará de oficio en todos sus trámites, respetando transparencia y publicidad. El impulso es distinto del inicio de oficio, que es una forma de comenzar el procedimiento. En el Test 1 el profesor advirtió de que las preguntas de principios se confunden con facilidad y pidió memorizar el par literal del art. 71: transparencia y publicidad, no eficacia ni oportunidad.',
     },
     distractors: [
       {
@@ -1865,11 +1867,11 @@ const questionBank: Question[] = [
   // 35
   {
     stem: 'Cumplido el plazo de diez días para un trámite, ¿hasta cuándo se admite la actuación del interesado aunque la Administración ya haya declarado el transcurso del plazo?',
-    prompt: 'La clave está en la expresión «antes o dentro del día».',
+    prompt: 'Decaimiento facultativo («podrá»), con admisión hasta el mismo día de la notificación inclusive.',
     key: 'A',
     correct: {
-      text: 'Hasta el mismo día en que se notifique la resolución de decaimiento.',
-      rule: 'El art. 73.3 LPAC declara la posibilidad de declarar el decaimiento, pero admite la actuación del interesado si se produce antes o dentro del día en que se notifique la resolución en que se tenga por transcurrido el plazo.',
+      text: 'Hasta o dentro del día en que se notifique la resolución de decaimiento.',
+      rule: 'El art. 73.3 LPAC declara la posibilidad de declarar el decaimiento, pero admite la actuación del interesado si se produce antes o dentro del día en que se notifique la resolución en que se tenga por transcurrido el plazo. En el Test 1 el profesor corrigió en directo su propia frase «está obligada»: la resolución es facultativa («se les podrá declarar decaídos»), y si se dicta y se notifica el día 30, la documentación se admite también durante ese mismo día 30, pero ya no el día 1.',
     },
     distractors: [
       {
@@ -2345,6 +2347,373 @@ const questionBank: Question[] = [
     legal: 'Art. 81.2 LPAC',
     cluster: 'cluster_t17g_garantias',
     difficulty: 2,
+  },
+  // 51
+  {
+    stem: 'Durante la tramitación de un expediente con medidas provisionales ya adoptadas, ¿qué permite modificarlas o dejarlas sin efecto?',
+    prompt: 'Separa la causa de adopción de la causa de alzamiento o modificación.',
+    key: 'A',
+    correct: {
+      text: 'De oficio o a instancia de parte, por circunstancias sobrevenidas.',
+      rule: 'El art. 56.5 LPAC permite alzar o modificar las medidas provisionales durante la tramitación, de oficio o a instancia de parte, en virtud de circunstancias sobrevenidas o que no pudieron ser tenidas en cuenta en el momento de su adopción. La protección provisional de los intereses implicados es la causa de las medidas previas al inicio, no la que justifica su alzamiento posterior.',
+    },
+    distractors: [
+      {
+        text: 'Solo de oficio, porque la Administración conserva la titularidad exclusiva de las medidas cautelares ya acordadas.',
+        trap: 'exception_ignored',
+        why: 'La ley admite expresamente también la instancia de parte; limitarlo a la actuación de oficio deja la regla incompleta.',
+      },
+      {
+        text: 'La protección provisional de los intereses implicados, que es la causa exigida para adoptar medidas antes de la incoación.',
+        trap: 'factual_misapplication',
+        why: 'Esa causa pertenece al art. 56.2, no al alzamiento o modificación del art. 56.5; el profesor advirtió de este cruce de causas.',
+      },
+      {
+        text: 'El transcurso de quince días sin acuerdo de iniciación, que mantiene automáticamente las medidas hasta la resolución final.',
+        trap: 'temporal_confusion',
+        why: 'Ese escenario corresponde a las medidas provisionalísimas: si no se dicta acuerdo en plazo, quedan sin efecto, no se consolidan.',
+      },
+    ],
+    legal: 'Art. 56.5 LPAC',
+    cluster: 'cluster_t17g_previas',
+    pair: 'pair_t17g_medidas_antes_despues',
+    difficulty: 2,
+  },
+  // 52
+  {
+    stem: 'Cuando una Administración aprueba modelos específicos para un procedimiento concreto, ¿qué régimen de uso tienen?',
+    prompt: 'Distingue modelos específicos de los sistemas de presentación masiva.',
+    key: 'A',
+    correct: {
+      text: 'Son de uso obligatorio para los interesados.',
+      rule: 'El art. 66.6 LPAC dispone que, cuando la Administración establece expresamente modelos específicos de presentación de solicitudes en un procedimiento concreto, estos serán de uso obligatorio. Los modelos y sistemas de presentación masiva del art. 66.4 son, en cambio, voluntarios. El profesor puso los ejemplos de los modelos normalizados del INSS y del impreso o formato electrónico del SEPE.',
+    },
+    distractors: [
+      {
+        text: 'Son voluntarios; solo los modelos de presentación masiva pueden imponerse con carácter general a todos los solicitantes.',
+        trap: 'rule_exception_swap',
+        why: 'Invierte el régimen: los modelos específicos son obligatorios y los de presentación masiva son de uso voluntario.',
+      },
+      {
+        text: 'Solo obligan si la solicitud se presenta en papel, pero no cuando se tramita a través de la sede electrónica.',
+        trap: 'hyper_narrow_statement',
+        why: 'El precepto no distingue por canal de presentación; el modelo específico obliga en el procedimiento para el que se establece.',
+      },
+      {
+        text: 'Pueden sustituirse por cualquier escrito del interesado siempre que contenga los datos esenciales de la petición.',
+        trap: 'overbroad_statement',
+        why: 'La obligatoriedad del modelo específico impide sustituirlo por un escrito libre, aunque incluya los datos esenciales.',
+      },
+    ],
+    legal: 'Art. 66.6 LPAC',
+    cluster: 'cluster_t17g_solicitud',
+    difficulty: 1,
+  },
+  // 53
+  {
+    stem: 'Un interesado desconoce el código de identificación del órgano al que dirige su solicitud. ¿Qué obligaciones existen al respecto?',
+    prompt: 'El deber es doble: asistencia presencial y publicación electrónica.',
+    key: 'A',
+    correct: {
+      text: 'Facilitarlo en la oficina de asistencia y publicarlo en la sede electrónica.',
+      rule: 'El art. 66.1.f LPAC exige consignar el órgano, centro o unidad y su código de identificación. Las oficinas de asistencia en materia de registros están obligadas a facilitar ese código si el interesado lo desconoce, y las Administraciones Públicas deben mantener y actualizar en su sede electrónica el listado de códigos vigentes. No hay exención para quien presenta por vía electrónica.',
+    },
+    distractors: [
+      {
+        text: 'El solicitante debe averiguarlo por sus propios medios; la Administración solo lo comprueba al registrar el escrito.',
+        trap: 'factual_misapplication',
+        why: 'La ley impone a las oficinas de asistencia la obligación activa de comunicar el código cuando el interesado lo desconoce.',
+      },
+      {
+        text: 'Basta con que el funcionario del registro lo busque; no hay deber de mantener una relación pública de códigos vigentes.',
+        trap: 'exception_ignored',
+        why: 'La práctica descrita en clase no elimina el deber legal de publicar y actualizar el listado en la sede electrónica.',
+      },
+      {
+        text: 'Solo existe ese deber cuando la solicitud se presenta presencialmente; las electrónicas quedan exentas del código.',
+        trap: 'hyper_narrow_statement',
+        why: 'El art. 66.1.f no condiciona el código al canal; toda solicitud debe indicar órgano, centro o unidad y su código.',
+      },
+    ],
+    legal: 'Art. 66.1.f LPAC',
+    cluster: 'cluster_t17g_solicitud',
+    difficulty: 2,
+  },
+  // 54
+  {
+    stem: 'Un requerimiento para aportar documentación se notifica hoy a un interesado dentro de un procedimiento administrativo. ¿Cómo se cuenta el plazo de diez días?',
+    prompt: 'El día de la notificación no cuenta y los plazos por días son hábiles por defecto.',
+    key: 'A',
+    correct: {
+      text: 'Desde el día siguiente a la notificación y en días hábiles.',
+      rule: 'El art. 73.1 LPAC fija diez días a partir del siguiente al de la notificación del acto, salvo que la norma correspondiente fije otro plazo distinto. El art. 30.2 LPAC añade que, cuando los plazos se señalen por días, se entienden hábiles: no computan sábados, domingos ni festivos. El profesor lo resumió como regla de lectura: si el interesado actúa porque le han notificado algo, empieza el día siguiente.',
+    },
+    distractors: [
+      {
+        text: 'Desde el mismo día en que se dicta el acto, porque así lo conoce la Administración desde el primer momento.',
+        trap: 'wrong_start_date',
+        why: 'Computar desde que se dicta recortaría el plazo del interesado, que aún no conoce el acto hasta su notificación.',
+      },
+      {
+        text: 'Desde el día de la notificación, incluyendo sábados, domingos y festivos salvo norma sectorial expresa.',
+        trap: 'numeric_precision',
+        why: 'El art. 30.2 LPAC hace hábiles los plazos por días salvo que la ley o el Derecho de la UE dispongan otro cómputo.',
+      },
+      {
+        text: 'Desde la fecha de publicación en el diario oficial, que sustituye a la notificación cuando hay varios interesados.',
+        trap: 'factual_misapplication',
+        why: 'La publicación no sustituye aquí a la notificación; el art. 73.1 se refiere expresamente al día siguiente al de la notificación.',
+      },
+    ],
+    legal: 'Arts. 73.1 y 30.2 LPAC',
+    cluster: 'cluster_t17g_ordenacion',
+    pair: 'pair_t17g_subsanacion_vs_tramites',
+    difficulty: 2,
+  },
+  // 55
+  {
+    stem: 'Si una norma sectorial fija para un trámite un plazo distinto del general del artículo 73.1, ¿qué alcance tiene esa salvedad?',
+    prompt: '«distinto» no es lo mismo que «superior».',
+    key: 'A',
+    correct: {
+      text: 'Admite un plazo inferior o superior al general.',
+      rule: 'El art. 73.1 LPAC concede diez días salvo que la norma correspondiente fije un plazo distinto. «Distinto» autoriza tanto un plazo inferior como uno superior. En el Test 1 el profesor advirtió de que cambiar esa palabra por «superior» altera por completo el sentido de la pregunta: una respuesta que dijera «plazo superior» impediría los plazos menores.',
+    },
+    distractors: [
+      {
+        text: 'Solo permite ampliar el plazo, porque una reducción recortaría la defensa del interesado de forma injustificada.',
+        trap: 'familiar_wording_trap',
+        why: 'Suena protector, pero convierte «distinto» en «superior» y excluye los plazos inferiores que la ley admite.',
+      },
+      {
+        text: 'Solo permite reducirlo, ya que el plazo general opera como techo y no como mínimo en materia de trámites.',
+        trap: 'hyper_narrow_statement',
+        why: 'El precepto no limita la salvedad a la reducción; el plazo distinto puede ser mayor o menor.',
+      },
+      {
+        text: 'No altera el plazo de diez días; únicamente cambia el órgano competente para conceder ampliaciones.',
+        trap: 'overbroad_statement',
+        why: 'La salvedad del art. 73.1 se refiere precisamente al plazo aplicable, no a una competencia administrativa distinta.',
+      },
+    ],
+    legal: 'Art. 73.1 LPAC',
+    cluster: 'cluster_t17g_ordenacion',
+    pair: 'pair_t17g_subsanacion_vs_tramites',
+    difficulty: 3,
+  },
+  // 56
+  {
+    stem: 'Durante la instrucción, un interesado ha presentado un escrito incompleto. ¿Qué apartado del artículo 73 regula ese requerimiento y qué régimen temporal le corresponde?',
+    prompt: 'No es lo mismo un trámite pendiente que un acto ya realizado y defectuoso.',
+    key: 'A',
+    correct: {
+      text: 'El 73.2: diez días, sin salvedad de otro plazo.',
+      rule: 'El art. 73.1 LPAC regula los trámites que el interesado debe cumplir: diez días desde el siguiente a la notificación, salvo que la norma fije otro plazo distinto. El art. 73.2 regula el acto del interesado que no reúne los requisitos necesarios: la Administración se lo comunica y concede diez días para cumplimentarlo, sin la salvedad de otro plazo. El art. 68 queda reservado a la solicitud de inicio.',
+    },
+    distractors: [
+      {
+        text: 'El 73.1: diez días, con la misma salvedad de plazo distinto que para los trámites pendientes de cumplir.',
+        trap: 'rule_exception_swap',
+        why: 'El 73.1 admite otro plazo distinto; el 73.2 no. Asignar el escrito incompleto al 73.1 intercambia los regímenes.',
+      },
+      {
+        text: 'El art. 68: igual que la solicitud inicial, con ampliación prudencial de hasta cinco días.',
+        trap: 'conceptual_merger',
+        why: 'El art. 68 se aplica solo a la subsanación de la solicitud de inicio, no a un acto realizado durante la instrucción.',
+      },
+      {
+        text: 'El 73.3: se declara decaído de oficio y ya no cabe aportar el documento en ningún momento.',
+        trap: 'factual_misapplication',
+        why: 'El 73.3 regula el decaimiento, es facultativo y admite la actuación hasta el día de notificación de esa resolución.',
+      },
+    ],
+    legal: 'Arts. 73.1 y 73.2 LPAC',
+    cluster: 'cluster_t17g_ordenacion',
+    pair: 'pair_t17g_subsanacion_vs_tramites',
+    difficulty: 3,
+  },
+  // 57
+  {
+    stem: 'En un procedimiento sancionador con sanción únicamente pecuniaria, el infractor reconoce su responsabilidad. ¿Qué reducción debe aplicar el órgano competente?',
+    prompt: 'No memorices solo la cifra: mira el mínimo y la posibilidad de incremento reglamentario.',
+    key: 'A',
+    correct: {
+      text: 'Al menos el 20 %, acumulable y ampliable por reglamento.',
+      rule: 'El art. 85.3 LPAC obliga a aplicar reducciones de, al menos, el 20 % sobre el importe de la sanción propuesta cuando la sanción tenga únicamente carácter pecuniario, tanto por reconocimiento de responsabilidad como por pago voluntario. Son acumulables entre sí y el porcentaje puede incrementarse reglamentariamente; el profesor puso el ejemplo del 50 % por pronto pago en sanciones de tráfico.',
+    },
+    distractors: [
+      {
+        text: 'Exactamente el 20 %, porque la ley fija un porcentaje cerrado que no puede incrementarse por vía reglamentaria.',
+        trap: 'numeric_precision',
+        why: 'La ley fija un suelo mínimo, no un porcentaje cerrado; además prevé expresamente el incremento reglamentario.',
+      },
+      {
+        text: 'Un 20 % solo si además se impone otra sanción no pecuniaria accesoria a la principal.',
+        trap: 'rule_exception_swap',
+        why: 'Las reducciones se aplican cuando la sanción tiene únicamente carácter pecuniario; añadir una sanción no pecuniaria invierte el supuesto.',
+      },
+      {
+        text: 'Un máximo del 20 %, de modo que la Administración puede elegir libremente un porcentaje inferior.',
+        trap: 'absolute_relative_confusion',
+        why: 'El 20 % es un mínimo garantizado, no un techo discrecional; la Administración no puede rebajarlo por debajo de esa cifra.',
+      },
+    ],
+    legal: 'Art. 85.3 LPAC',
+    cluster: 'cluster_t17g_oficio',
+    difficulty: 2,
+  },
+  // 58
+  {
+    stem: 'Para conservar la reducción del artículo 85.3 LPAC, ¿qué conducta se exige al infractor respecto de la vía administrativa?',
+    prompt: 'No mezcles la condición del art. 85 con la clemencia del denunciante del art. 62.',
+    key: 'A',
+    correct: {
+      text: 'Desistir o renunciar a cualquier acción o recurso.',
+      rule: 'El art. 85.3 LPAC condiciona la efectividad de las reducciones al desistimiento o renuncia de cualquier acción o recurso en vía administrativa contra la sanción. Si se aplica la reducción y luego se interpone recurso administrativo, se pierde y debe abonarse el 100 %. El art. 62.4 LPAC, en cambio, exige al denunciante infractor cesar en la participación y no haber destruido pruebas; la reparación del perjuicio se añade en la exención.',
+    },
+    distractors: [
+      {
+        text: 'Cesar en la infracción y no destruir pruebas, como exige la clemencia del denunciante del art. 62.4.',
+        trap: 'conceptual_merger',
+        why: 'Esas condiciones pertenecen al art. 62; el profesor corrigió expresamente esta confusión en el Test 1.',
+      },
+      {
+        text: 'No interponer recurso contencioso-administrativo, porque la vía administrativa ya quedó agotada al pagar.',
+        trap: 'wrong_legal_object',
+        why: 'La condición legal se refiere a la vía administrativa; el pago voluntario no agota por sí solo esa vía.',
+      },
+      {
+        text: 'Abonar la sanción completa antes de la resolución, sin necesidad de renunciar a acciones posteriores.',
+        trap: 'true_but_irrelevant',
+        why: 'El pago voluntario es el desencadenante del beneficio, pero no sustituye la condición de no recurrir en vía administrativa.',
+      },
+    ],
+    legal: 'Art. 85.3 LPAC; art. 62.4 LPAC',
+    cluster: 'cluster_t17g_oficio',
+    difficulty: 3,
+  },
+  // 59
+  {
+    stem: '¿Cómo se denomina el documento mediante el que se ponen en conocimiento de la Administración datos identificativos o relevantes para iniciar una actividad?',
+    prompt: 'La diferencia con la declaración responsable está en el compromiso de cumplir requisitos.',
+    key: 'A',
+    correct: {
+      text: 'Comunicación.',
+      rule: 'El art. 69.2 LPAC define la comunicación como el documento mediante el que los interesados ponen en conocimiento de la Administración Pública competente sus datos identificativos o cualquier otro dato relevante para el inicio de una actividad o el ejercicio de un derecho. A diferencia de la declaración responsable del art. 69.1, no manifiesta bajo responsabilidad el cumplimiento de requisitos normativos previos.',
+    },
+    distractors: [
+      {
+        text: 'Declaración responsable, porque exige manifestar bajo responsabilidad el cumplimiento de requisitos previos.',
+        trap: 'conceptual_merger',
+        why: 'Esa es precisamente la figura que sí compromete el cumplimiento de requisitos; no es el simple traslado de datos.',
+      },
+      {
+        text: 'Declaración previa, figura equivalente a la declaración responsable pero de menor rango normativo.',
+        trap: 'familiar_wording_trap',
+        why: 'El art. 69 LPAC no regula una «declaración previa»; el nombre se parece, pero no es la definición legal.',
+      },
+      {
+        text: 'Declaración jurada, que acredita por sí misma los datos comunicados sin comprobación posterior.',
+        trap: 'wrong_legal_object',
+        why: 'La ley no denomina así a esta figura y siempre quedan a salvo las facultades de comprobación, control e inspección.',
+      },
+    ],
+    legal: 'Art. 69.2 LPAC',
+    cluster: 'cluster_t17g_solicitud',
+    pair: 'pair_t17g_declaracion_vs_comunicacion',
+    difficulty: 2,
+  },
+  // 60
+  {
+    stem: 'En un accidente con curación meses después, ¿qué fecha se toma para calcular la indemnización y cuál para iniciar el año de reclamación?',
+    prompt: 'Una fecha sirve para valorar el daño y otra para computar la prescripción.',
+    key: 'A',
+    correct: {
+      text: 'La del hecho para la cuantía; la de curación para el año.',
+      rule: 'El art. 67.1 LPAC fija el año de reclamación desde la curación o la determinación del alcance de las secuelas en los daños físicos o psíquicos. El art. 34 LRJSP calcula la cuantía con referencia al día en que la lesión se produjo, sin perjuicio de su actualización al fin del procedimiento conforme al Índice de Garantía de la Competitividad y de los intereses de demora que procedan. La fecha del hecho no inicia el año cuando la curación es posterior.',
+    },
+    distractors: [
+      {
+        text: 'La de curación para la cuantía y la del accidente para el plazo, porque ambas fechas se intercambian.',
+        trap: 'temporal_confusion',
+        why: 'Invierte las funciones: la curación inicia el plazo y el hecho fija la referencia de valoración.',
+      },
+      {
+        text: 'La de resolución para la cuantía y la de notificación para el plazo, sin actualización intermedia.',
+        trap: 'wrong_start_date',
+        why: 'Ni la resolución ni su notificación son el dies a quo del año ni la referencia de la indemnización.',
+      },
+      {
+        text: 'La del hecho para todo, sin actualizar conforme al índice de garantía de la competitividad.',
+        trap: 'factual_misapplication',
+        why: 'El art. 34 LRJSP ordena actualizar la cuantía referida al día de la lesión hasta que se ponga fin al procedimiento.',
+      },
+    ],
+    legal: 'Arts. 67.1 LPAC y 34 LRJSP',
+    cluster: 'cluster_t17g_solicitud',
+    difficulty: 3,
+  },
+  // 61
+  {
+    stem: 'Antes de incoar un expediente sancionador por vertidos, una asociación interesada pide suspender la actividad. ¿Qué presupuesto y legitimación exige el artículo 56.2?',
+    prompt: 'Antes del inicio hay un plus de rigor y cabe la instancia de parte.',
+    key: 'A',
+    correct: {
+      text: 'Urgencia inaplazable, protección de intereses y de oficio o a instancia de parte.',
+      rule: 'El art. 56.2 LPAC permite adoptar medidas provisionales antes del inicio del procedimiento, de oficio o a instancia de parte, de forma motivada, en casos de urgencia inaplazable y para la protección provisional de los intereses implicados. El profesor puso el ejemplo de una organización ecologista personada que pide suspender los vertidos de una empresa; una vez iniciado el procedimiento, en cambio, basta la motivación.',
+    },
+    distractors: [
+      {
+        text: 'Basta una resolución motivada; la urgencia solo se exige cuando el procedimiento ya está iniciado.',
+        trap: 'rule_exception_swap',
+        why: 'Invierte los momentos: la urgencia inaplazable se exige precisamente antes del inicio, no después.',
+      },
+      {
+        text: 'Solo de oficio: los particulares carecen de legitimación para instar medidas antes de la incoación.',
+        trap: 'exception_ignored',
+        why: 'El art. 56.2 admite de oficio o a instancia de parte; la asociación interesada del ejemplo puede instarlas.',
+      },
+      {
+        text: 'Cualquier riesgo para la actividad económica, aunque no haya urgencia ni intereses implicados que proteger.',
+        trap: 'overbroad_statement',
+        why: 'La ley exige urgencia inaplazable y protección provisional de intereses, no un riesgo económico cualquiera.',
+      },
+    ],
+    legal: 'Art. 56.2 LPAC',
+    cluster: 'cluster_t17g_previas',
+    pair: 'pair_t17g_medidas_antes_despues',
+    difficulty: 3,
+  },
+  // 62
+  {
+    stem: 'Al responder a una pregunta sobre las formas generales de iniciación del artículo 54, ¿qué opción introduce indebidamente una subcategoría del inicio de oficio?',
+    prompt: 'El art. 54 tiene dos formas; el art. 58 desarrolla cuatro vías de promoción.',
+    key: 'A',
+    correct: {
+      text: 'La vía promovida por otro órgano sin competencia para incoar.',
+      rule: 'El art. 54 LPAC solo distingue de oficio o a solicitud del interesado. La petición razonada de otros órganos es una de las cuatro formas de promover el inicio de oficio del art. 58 (junto a propia iniciativa, orden superior y denuncia), no una tercera forma general. En el Test 1 el profesor explicó que incluir esa vía en la respuesta del art. 54 repite indebidamente una subcategoría del inicio de oficio.',
+    },
+    distractors: [
+      {
+        text: 'La solicitud del interesado, porque el artículo 54 solo reconoce la iniciación de oficio.',
+        trap: 'overbroad_statement',
+        why: 'El art. 54 reconoce expresamente la solicitud del interesado como una de las dos formas generales de iniciación.',
+      },
+      {
+        text: 'La resolución judicial firme, que la ley equipara a la denuncia en el artículo 58.',
+        trap: 'factual_misapplication',
+        why: 'Ni el art. 54 ni el art. 58 incluyen la resolución judicial como forma de iniciación; es un distractor inventado.',
+      },
+      {
+        text: 'La propia iniciativa del órgano competente, que pertenece al artículo 55 y no al 58.',
+        trap: 'conceptual_merger',
+        why: 'La propia iniciativa es una de las cuatro vías del art. 58; el art. 55 regula las actuaciones previas, no las formas de inicio.',
+      },
+    ],
+    legal: 'Arts. 54 y 58 LPAC',
+    cluster: 'cluster_t17g_previas',
+    pair: 'pair_t17g_peticion_vs_denuncia',
+    difficulty: 3,
   },
 ];
 

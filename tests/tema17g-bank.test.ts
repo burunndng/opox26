@@ -6,11 +6,12 @@ import { detectAnswerInStem } from '../src/utils/learningDesignValidator.ts';
 import type { Item } from '../src/types.ts';
 
 /**
- * Tema 17 General lote 1 ("Fases del procedimiento administrativo común")
- * bank integrity. Batch authored from the 2026-11-26 integrated resumen:
+ * Tema 17 General lotes 1 y 2 ("Fases del procedimiento administrativo común")
+ * bank integrity. Lote 1 authored from the 2026-11-26 integrated resumen:
  * 44-slide PDF + class transcript covering diapositivas 1-22 (arts. 54-78),
  * verified against the consolidated Ley 39/2015 (BOE-A-2015-10565).
- * 50 standard MCQs; no item encodes a teacher slip from §8 of the resumen.
+ * Lote 2 adds 12 MCQs from the 2026-11-25 Test 1 correction session and
+ * enriches lote 1 explanations. 62 standard MCQs; no item encodes a teacher slip.
  */
 const TOPIC = 'topic_procedimiento_tema_17';
 const tema17g = seedItems.filter((item) => item.topic_id === TOPIC);
@@ -43,17 +44,17 @@ function longestPositionRun(items: Item[]): { position: number; length: number; 
 }
 
 describe('Tema 17 General (procedimiento administrativo) bank integrity', () => {
-  test('T1: the bank holds the audited 50 items', () => {
-    assert.equal(tema17g.length, 50, 'Tema 17 General must hold 50 items');
-    assert.equal(batch.length, 50, 'seedItemsTema17General must export 50 items');
+  test('T1: the bank holds the audited 62 items', () => {
+    assert.equal(tema17g.length, 62, 'Tema 17 General must hold 62 items');
+    assert.equal(batch.length, 62, 'seedItemsTema17General must export 62 items');
   });
 
-  test('T2: unique contiguous id series item-t17g-1..50', () => {
+  test('T2: unique contiguous id series item-t17g-1..62', () => {
     const ids = tema17g.map((item) => item.id);
     assert.equal(new Set(ids).size, ids.length, 'duplicate ids');
     const numbers = ids.map((id) => Number(id.split('-').pop())).sort((a, b) => a - b);
     assert.equal(numbers[0], 1);
-    assert.equal(numbers[numbers.length - 1], 50);
+    assert.equal(numbers[numbers.length - 1], 62);
     numbers.forEach((value, i) => assert.equal(value, i + 1, `gap at ${i + 1}`));
   });
 
@@ -175,6 +176,30 @@ describe('Tema 17 General (procedimiento administrativo) bank integrity', () => 
     const consejo = byId.get('item-t17g-50')!;
     assert.match(consejo.legal_basis ?? '', /81\.2 LPAC/, 'Consejo de Estado must anchor art. 81.2');
     assert.match(consejo.rule_statement ?? '', /50\.000/, 'the key must keep the 50.000 euro threshold');
+
+    const medidasAlzamiento = byId.get('item-t17g-51')!;
+    assert.match(medidasAlzamiento.legal_basis ?? '', /56\.5 LPAC/, 'lote 2 must anchor art. 56.5 for alzamiento/modificación');
+    assert.match(medidasAlzamiento.rule_statement ?? '', /circunstancias sobrevenidas/, '56.5 must keep sobrevenidas cause');
+
+    const distinto = byId.get('item-t17g-55')!;
+    assert.match(distinto.legal_basis ?? '', /73\.1 LPAC/, 'distinto plazo must anchor art. 73.1');
+    assert.match(distinto.rule_statement ?? '', /inferior o superior/, 'art. 73.1 must keep distinto = inferior or superior');
+
+    const reduccion = byId.get('item-t17g-57')!;
+    assert.match(reduccion.legal_basis ?? '', /85\.3 LPAC/, 'sanción pecuniaria reduction must anchor art. 85.3');
+    assert.match(reduccion.why_correct ?? '', /al menos,? el 20 %/, 'art. 85.3 must keep the 20% minimum in the rule');
+
+    const indemnizacion = byId.get('item-t17g-60')!;
+    assert.match(indemnizacion.legal_basis ?? '', /67\.1 LPAC/, 'indemnización timing must anchor art. 67.1');
+    assert.match(indemnizacion.legal_basis ?? '', /34 LRJSP/, 'indemnización cuantía must anchor art. 34 LRJSP');
+
+    // Enrichment of lote-1 explanations from the class-2 test commentary.
+    assert.match(byId.get('item-t17g-6')!.why_correct ?? '', /hábiles/, 'item 6 must keep the hábiles 15-day window');
+    assert.match(byId.get('item-t17g-20')!.why_correct ?? '', /excepcionalmente/, 'item 20 must keep the excepcional qualifier');
+    assert.match(byId.get('item-t17g-23')!.why_correct ?? '', /podrán/, 'item 23 must keep "podrán"');
+    assert.match(byId.get('item-t17g-27')!.legal_basis ?? '', /68\.4 LPAC/, 'item 27 must anchor art. 68.4');
+    assert.match(byId.get('item-t17g-33')!.why_correct ?? '', /transparencia y publicidad/, 'item 33 must keep the art. 71 principles');
+    assert.match(byId.get('item-t17g-35')!.why_correct ?? '', /podrá/, 'item 35 must keep the facultative decaimiento');
   });
 
   test('T12: no item encodes a teacher slip from §8 of the integrated resumen', () => {
@@ -183,6 +208,9 @@ describe('Tema 17 General (procedimiento administrativo) bank integrity', () => 
       /articulo 77.*alegaciones/i,
       /Ley de la Administración Electrónica/,
       /18\/2022/,
+      /reponer la situación alterada/,
+      /único acto de trámite/,
+      /podrá aplicar reducciones/,
     ];
     for (const item of tema17g) {
       const text = [item.stem, item.rule_statement, item.why_correct, item.corrective_rule].join(' ');

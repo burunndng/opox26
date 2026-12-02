@@ -54,7 +54,7 @@
 
 ## 5. Estado funcional y de contenido
 
-- **Contenido:** 787 ítems sembrados / 793 elegibles en 14 temas + retrieval/pretest.
+- **Contenido:** 799 ítems sembrados / 805 elegibles en 14 temas + retrieval/pretest.
 - **Último diario:** `docs/sessions/2026-11-27-topic-block-selectors.md`.
 - **Pendiente inmediato:** smoke visual del owner; después Tier B (`docs/CONTENT-COVERAGE.md`) y verificación manual de los criterios 7–14.
 - **Reglas de producto:** sin mock exams; baremo +1/−0,25/0; confianza 0–3 antes del feedback; explicaciones solo en feedback; figuras con `figure_status`; intercalado ≤2 consecutivos por clúster; contenido generado siempre `draft` hasta validación humana.

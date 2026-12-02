@@ -1,0 +1,8 @@
+# Session — 2026-12-02 Tema 17 General lote 2 (test comentado clase 2)
+
+- **Objetivo:** incorporar al banco `topic_procedimiento_tema_17` los matices de la clase 2 (corrección del Test 1, 25-11-2026) a partir del resumen integrado final `tema 17g resumen integrado (pdf + clase + test).md`.
+- **Hecho:** 12 MCQs nuevos (`item-t17g-51…62`) en `server/seedDataTema17General.ts` + enriquecimiento de explicaciones/prompts de 12 ítems del lote 1 (arts. 54, 56, 58, 64, 65, 66, 67, 68, 69, 71, 73) sin tocar stems, claves ni textos de opción. Mismo topic, 6 clústeres y 6 pares; `tests/tema17g-bank.test.ts` T1/T2 50→62 y T11/T12 ampliados; R1 793→805. Bookkeeping en README, ACCEPTANCE, CONTENT-COVERAGE, CODEBASE, plan §1.25 y brief pm.
+- **Cobertura del Test 1:** Q1→62, Q2→61, Q3→6, Q4→51, Q5→23/52/53, Q6→24/60, Q7→25/26, Q8→33, Q9→54/55/56, Q10→57/58, Q11→20, Q12→21/24, Q13→27, Q14→59, Q15→35.
+- **Diferidos:** asides no verificados (movilidad 2 años, notas de corte, ranking, RDL/IMV/20 semanas, CAISS) y la capa de clase de los arts. 84–104, pendiente de la transcripción de la sesión de continuación.
+- **Verificado:** `npm run lint` limpio; `tests/tema17g-bank.test.ts` 12/12; R1 805; `npm test` 430/430 en 57 suites; `npm run build` OK; smoke webapp aislado con 62 ítems T17.
+- **Siguiente paso:** con la transcripción de la clase de continuación (arts. 79–104), añadir el lote 3 y cerrar el Tier B del Tema 17.

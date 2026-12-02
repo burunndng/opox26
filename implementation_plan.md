@@ -34,7 +34,7 @@
 
 The app is a complete local-first implementation: P1–P6 are closed and the table below records verified behavior with its evidence. Historical phase notes are audit trail, not acceptance evidence.
 
-> **Próximos pasos:** latest session diary `docs/sessions/2026-11-27-topic-block-selectors.md`
+> **Próximos pasos:** latest session diary `docs/sessions/2026-12-02-tema17g-lote2.md` — smoke visual pendiente de los 5 selectores; parte 2 de Tema 5 y lote 2/arts. 84-104 de Tema 17 en `docs/CONTENT-COVERAGE.md` §Tier B; «español de nacimiento» sigue diferido.
 > (next-up: smoke manual en navegador cuando el owner pueda; con el transcript del 30-11 añadir
 > la parte 2 de Tema 5 al mismo topic; «español de nacimiento» sigue diferido en
 > `docs/CONTENT-COVERAGE.md`. Código verificado con 430/430 en 57 suites, lint/build OK).
@@ -49,7 +49,7 @@ The app is a complete local-first implementation: P1–P6 are closed and the tab
 | Activity surfaces | All required formats wired to production scorers; cognitive-state / near-miss / quadrant evaluation complete (P4) | `src/components/ActivityRunner.tsx`, `src/scoring/evaluateItem.ts`, `tests/non-mcq-evaluation.test.ts`, `tests/scorer-hardening.test.ts` |
 | Content pipeline | Text/PDF import, offline atom suggestions, eligibility filter, quality-gated promotion and atomic/idempotent full-set saving enforced (P3) | `server/pdfImport.ts`, `server/heuristics.ts`, `server/validationWarnings.ts`, `ContentStudio.tsx`, `server/db.ts:createContentSet`, `tests/content-set-save.test.ts` |
 | Scheduler | Due filter, daily new-item cap, graduation flags, maintenance and deterministic interleaving covered (P5) | `server/scheduler.ts`, `server/queueOrder.ts`, `tests/queue-order.test.ts` G1–G7, `tests/srs-graduation.test.ts`, `tests/interleaving-hardening.test.ts` |
-| Seed | 787 seeded items / 793 practice-eligible across 14 topics + retrieval/pretest; topic split and legacy re-homing guarded | `server/seedData*.ts`, `tests/seed-integrity.test.ts` F11–F12, `tests/seed-reconcile.test.ts` R1/R18 |
+| Seed | 799 seeded items / 805 practice-eligible across 14 topics + retrieval/pretest; topic split and legacy re-homing guarded | `server/seedData*.ts`, `tests/seed-integrity.test.ts` F11–F12, `tests/seed-reconcile.test.ts` R1/R18 |
 | Export/import | Anki/CSV/Quizlet/Markdown/backup plus validated JSON/CSV item import (P6) | `server/exporter.ts`, `server/importItems.ts`, `tests/oposilab.test.ts` 12, 15–15d |
 
 ### 1.19 Content — Tema 4 (cotización) new bank from class 16-11 (2026-11-19)
@@ -151,7 +151,7 @@ Micro-lote (Tier B) para cerrar la fila «Ámbito subjetivo de la Ley 39/2015 (a
 - `npm run lint`: `tsc --noEmit` limpio (2026-11-27).
 - `npm test`: **430/430 en 57 suites** (41 ficheros `tests/*.test.ts`, 0 fallos, ~11 s, 2026-11-27).
 - `npm run build`: OK (2026-11-27, `vite build` + `esbuild server.ts` → `dist/server.cjs`; aviso no bloqueante de chunk >500 kB).
-- Contenido: `tests/seed-reconcile.test.ts` R1 confirma 787 sembrados / 793 elegibles; `tests/doc-freshness.test.ts` X1–X5 verdes (conteos y matriz alineados). Integridad de bancos/semillas y puertas de validación/a11y verdes en la suite completa.
+- Contenido: `tests/seed-reconcile.test.ts` R1 confirma 799 sembrados / 805 elegibles; `tests/doc-freshness.test.ts` X1–X5 verdes (conteos y matriz alineados). Integridad de bancos/semillas y puertas de validación/a11y verdes en la suite completa.
 
 > **Nota histórica:** las verificaciones registradas en §1.3–§1.12, §1.14–§1.15 corresponden a sus fechas/lotes respectivos (p.ej. §1.15: 347/347 en 45 suites el 2026-11-11). Este apartado refleja la línea base verificada más reciente.
 
@@ -666,4 +666,26 @@ records with the measured baseline.
 focales `npx tsx --test tests/doc-freshness.test.ts tests/topic-blocks.test.ts
 tests/topic-block-selectors.test.ts` 11/11 en 2 suites, 0 fallos. `tests/doc-freshness.test.ts`
 X1–X5 verdes con 430/57/41.
+
+### 1.25 Content — Tema 17 General lote 2 (test comentado, clase 2) (2026-12-02)
+
+Continuation of Tema 17 General (`topic_procedimiento_tema_17`) from the interrupted Command Code
+session `e120f70a`. Added 12 MCQs (`item-t17g-51…62`) covering the Test 1 correction session
+(`transcript T17g lesson 2.txt`, 25-11-2026; arts. 54-73 and advance of art. 85), and enriched
+explanations/prompts for lote 1 items where the class correction added rigor (arts. 54, 56, 58, 64,
+69, 71, 73). The batch keeps the same topic/clusters/pairs; no teacher slips from §8 are encoded.
+Scope remains partial: arts. 84-104 (terminación y ejecución forzosa) stay deferred to the next
+transcript (`docs/CONTENT-COVERAGE.md` Tier B).
+
+**Files:** `server/seedDataTema17General.ts` (62 items, header/source updated to lotes 1 y 2 + test
+resumen), `tests/tema17g-bank.test.ts` (T1/T2 50→62, T11 extended with lote 2 anchors: 56.5,
+73.1 distinto, 85.3 ≥20 %, 67.1+34 LRJSP), `tests/seed-reconcile.test.ts` R1 793→805.
+
+**Bookkeeping:** README, docs/ACCEPTANCE.md, docs/CONTENT-COVERAGE.md, CODEBASE.md,
+implementation_plan.md §1/§1.13, .opencode/agent/oposilab-pm.md counts updated 793→805 eligible
+(799 seeded); matrix row Tema 17 General 50→62.
+
+**Verificación:** `npm run lint` limpio; `npm test` **430/430 en 57 suites** (41 ficheros, 0 fallos,
+~11 s); `npm run build` OK (aviso no bloqueante de chunk >500 kB). Focales verdes:
+`tests/tema17g-bank.test.ts`, `tests/seed-reconcile.test.ts`, `tests/doc-freshness.test.ts`.
 
