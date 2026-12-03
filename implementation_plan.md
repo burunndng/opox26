@@ -34,14 +34,14 @@
 
 The app is a complete local-first implementation: P1–P6 are closed and the table below records verified behavior with its evidence. Historical phase notes are audit trail, not acceptance evidence.
 
-> **Próximos pasos:** latest handover `docs/sessions/2026-12-03-handover-next-assistant.md` (audit master externo: `/var/home/ansimistrator/.gemini/antigravity/brain/65cb9c34-f2a9-4085-9b8b-70c81dae2777/oposilab_comprehensive_audit.md`); diario de ejecución `docs/sessions/2026-12-03-audit-remediation-batch.md` — lote de remediación de la auditoría multidisciplinar 2026-12-03 commiteado (§1.27): seguridad 127.0.0.1, SRS acotado ≤90 días + graduación single-format, persistencia por entidad, calibración, Supuesto Práctico. BD en vivo ya purgada, verificada y **ratificada por el owner 2026-12-03** (805 ítems / 9 intentos / 0 errores; backup `data/oposilab.db.audit-backup-2026-12-03` retenido y gitignored; decisión y alternativas en el handover). **Abiertos:** N1 restoreData + test HTTP, N2 repair routing E10–E20, Fase 3 WCAG/light mode, Fase 4 contenido. Auditoría whole-repo 2026-12-02 en `docs/audit/2026-12-02-whole-repo-audit/REPORT.md`. Pendientes previos: Tema 5 parte 2, Tema 17 arts. 84–104 (`docs/CONTENT-COVERAGE.md` §Tier B). Contenido cerrado hoy: Tema 10 lesson 2, 12 ítems `item-t10-51…62` (§1.26).
+> **Próximos pasos:** latest handover `docs/sessions/2026-12-03-handover-next-assistant.md` (audit master externo: `/var/home/ansimistrator/.gemini/antigravity/brain/65cb9c34-f2a9-4085-9b8b-70c81dae2777/oposilab_comprehensive_audit.md`); diario de ejecución `docs/sessions/2026-12-03-audit-remediation-batch.md` — lote de remediación de la auditoría multidisciplinar 2026-12-03 commiteado (§1.27): seguridad 127.0.0.1, SRS acotado ≤90 días + graduación single-format, persistencia por entidad, calibración, Supuesto Práctico. BD en vivo ya purgada, verificada y **ratificada por el owner 2026-12-03** (805 ítems / 9 intentos / 0 errores; backup `data/oposilab.db.audit-backup-2026-12-03` retenido y gitignored; decisión y alternativas en el handover). **Cerrado hoy:** N1 restoreData + test HTTP (§1.28). **Abiertos:** N2 repair routing E10–E20, Fase 3 WCAG/light mode (aplazada), Fase 4 contenido. Auditoría whole-repo 2026-12-02 en `docs/audit/2026-12-02-whole-repo-audit/REPORT.md`. Pendientes previos: Tema 5 parte 2, Tema 17 arts. 84–104 (`docs/CONTENT-COVERAGE.md` §Tier B). Contenido cerrado hoy: Tema 10 lesson 2, 12 ítems `item-t10-51…62` (§1.26).
 > Diary entry = source of truth; update this pointer in the same commit as the next diary entry.
 
 | Area | Current status | Evidence / next focus |
 |---|---|---|
 | Stack | Vite 8 + React 19 + Express 4 + TypeScript, `npm run dev` = `tsx server.ts` | `package.json` |
 | Persistence | SQLite exists; restart behavior now covered by an isolated two-boot regression test | `server/db.ts`, `tests/persistence.test.ts` |
-| Tests | Full suite green — **435 tests / 58 suites** (2026-12-03; `npm run lint`, `npm test`, `npm run build` OK) | `npm test`, `tests/helpers/isolation.ts`, P2.3 regression guard |
+| Tests | Full suite green — **439 tests / 59 suites** (2026-12-03; `npm run lint`, `npm test`, `npm run build` OK) | `npm test`, `tests/helpers/isolation.ts`, P2.3 regression guard |
 | Data model | Core types and SQLite tables stable; seed relationships are guarded by the integrity/reconcile suites | `src/types.ts`, `server/sqlite/connection.ts`, `tests/seed-integrity.test.ts` F1–F12, `tests/seed-reconcile.test.ts` R1–R18 |
 | Activity surfaces | All required formats wired to production scorers; cognitive-state / near-miss / quadrant evaluation complete (P4) | `src/components/ActivityRunner.tsx`, `src/scoring/evaluateItem.ts`, `tests/non-mcq-evaluation.test.ts`, `tests/scorer-hardening.test.ts` |
 | Content pipeline | Text/PDF import, offline atom suggestions, eligibility filter, quality-gated promotion and atomic/idempotent full-set saving enforced (P3) | `server/pdfImport.ts`, `server/heuristics.ts`, `server/validationWarnings.ts`, `ContentStudio.tsx`, `server/db.ts:createContentSet`, `tests/content-set-save.test.ts` |
@@ -146,7 +146,7 @@ Micro-lote (Tier B) para cerrar la fila «Ámbito subjetivo de la Ley 39/2015 (a
 ### 1.13 Verification Evidence (current verified baseline)
 
 - `npm run lint`: `tsc --noEmit` limpio (2026-12-03).
-- `npm test`: **435/435 en 58 suites** (42 ficheros `tests/*.test.ts`, 0 fallos, ~6 s, 2026-12-03).
+- `npm test`: **439/439 en 59 suites** (43 ficheros `tests/*.test.ts`, 0 fallos, ~6 s, 2026-12-03).
 - `npm run build`: OK (2026-12-03, `vite build` + `esbuild server.ts` → `dist/server.cjs`; aviso no bloqueante de chunk >500 kB).
 - Contenido: `tests/seed-reconcile.test.ts` R1 confirma 817 sembrados / 817 elegibles; `tests/doc-freshness.test.ts` X1/X3 verdes (conteos y matriz alineados). Integridad de bancos/semillas y puertas de validación/a11y verdes en la suite completa.
 
@@ -745,4 +745,20 @@ briefs). Diary: `docs/sessions/2026-12-03-audit-remediation-batch.md`.
 audit Phase 3 (WCAG AA, light mode, optgroup, landing).
 
 **Verificación:** `npm run lint` limpio; `npm test` **435/435 en 58 suites**; `npm run build` OK.
+
+### 1.28 Engineering — N1/FIND-001 restoreData hardening (2026-12-03)
+
+Closed the backup-restore trust gap (LO5; protects attempt history used by LO1–LO4). `restoreData()`
+now calls `saveSync(true)` so a SQLite failure propagates; on failure it restores the previous
+in-memory snapshot (`persistAll` is transactional, so disk stays unchanged). Typed
+`BackupValidationError` (HTTP 400, invalid backup) vs any other failure (HTTP 500, generic Spanish
+message, never `{success:true}`). New `tests/backup-restore.test.ts`: spawned-server HTTP tests
+(valid restore 200 with SQLite row counts proving persistence; injected init failure → 500 without
+success; invalid backup → 400) plus a direct unit test dropping the `items` table on an isolated DB
+to exercise `saveSync(true)` itself and assert in-memory rollback. Diary:
+`docs/sessions/2026-12-03-n1-backup-restore.md`. Live baselines synced 435/58/42 → **439/59/43**
+(historical §1.24/§1.26/§1.27 records intentionally left at their recorded values).
+
+**Verificación:** `npm run lint` limpio; `npx tsx --test tests/backup-restore.test.ts` 4/4;
+`npm test` **439/439 en 59 suites**; `npm run build` OK (aviso no bloqueante de chunk >500 kB).
 

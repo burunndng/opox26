@@ -22,8 +22,7 @@
 
 ## 2. Immediate Open Follow-Ups (Next Session)
 
-1. **N1 / FIND-001 (`restoreData` hardening):**
-   - In `server/db.ts`, `restoreData(backup)` currently calls `this.saveSync()` (which swallows SQLite errors). Change to `this.saveSync(true)` and add an HTTP integration test for `POST /api/import/backup` (valid restore + persistence failure handling).
+1. ~~**N1 / FIND-001 (`restoreData` hardening):**~~ **DONE 2026-12-03** — see `docs/sessions/2026-12-03-n1-backup-restore.md`: `saveSync(true)`, typed 400/500 split, rollback en memoria, `tests/backup-restore.test.ts` (4 tests). No longer open.
 2. **N2 / FIND-002 (`repairRouting` E10–E20):**
    - `src/utils/repairRouting.ts` only maps `E1–E9`. Add explicit `REPAIR_ROUTES` entries for `E10–E20` (defined in `src/types.ts`) so they don't fall back to `E1`.
 3. **Audit Phase 3 — Core UX, Accessibility & Light Mode (from master plan §5):**
