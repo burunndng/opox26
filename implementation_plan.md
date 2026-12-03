@@ -34,14 +34,14 @@
 
 The app is a complete local-first implementation: P1–P6 are closed and the table below records verified behavior with its evidence. Historical phase notes are audit trail, not acceptance evidence.
 
-> **Próximos pasos:** latest handover `docs/sessions/2026-12-03-handover-next-assistant.md` (audit master externo: `/var/home/ansimistrator/.gemini/antigravity/brain/65cb9c34-f2a9-4085-9b8b-70c81dae2777/oposilab_comprehensive_audit.md`); diario de ejecución `docs/sessions/2026-12-03-audit-remediation-batch.md` — lote de remediación de la auditoría multidisciplinar 2026-12-03 commiteado (§1.27): seguridad 127.0.0.1, SRS acotado ≤90 días + graduación single-format, persistencia por entidad, calibración, Supuesto Práctico. BD en vivo ya purgada, verificada y **ratificada por el owner 2026-12-03** (805 ítems / 9 intentos / 0 errores; backup `data/oposilab.db.audit-backup-2026-12-03` retenido y gitignored; decisión y alternativas en el handover). **Cerrado hoy:** N1 restoreData + test HTTP (§1.28). **Abiertos:** N2 repair routing E10–E20, Fase 3 WCAG/light mode (aplazada), Fase 4 contenido. Auditoría whole-repo 2026-12-02 en `docs/audit/2026-12-02-whole-repo-audit/REPORT.md`. Pendientes previos: Tema 5 parte 2, Tema 17 arts. 84–104 (`docs/CONTENT-COVERAGE.md` §Tier B). Contenido cerrado hoy: Tema 10 lesson 2, 12 ítems `item-t10-51…62` (§1.26).
+> **Próximos pasos:** latest handover `docs/sessions/2026-12-03-handover-next-assistant.md` (audit master externo: `/var/home/ansimistrator/.gemini/antigravity/brain/65cb9c34-f2a9-4085-9b8b-70c81dae2777/oposilab_comprehensive_audit.md`); diario de ejecución `docs/sessions/2026-12-03-audit-remediation-batch.md` — lote de remediación de la auditoría multidisciplinar 2026-12-03 commiteado (§1.27): seguridad 127.0.0.1, SRS acotado ≤90 días + graduación single-format, persistencia por entidad, calibración, Supuesto Práctico. BD en vivo ya purgada, verificada y **ratificada por el owner 2026-12-03** (805 ítems / 9 intentos / 0 errores; backup `data/oposilab.db.audit-backup-2026-12-03` retenido y gitignored; decisión y alternativas en el handover). **Cerrado hoy:** N1 restoreData + test HTTP (§1.28) y N2 repair routing E10–E20 (§1.29). **Abiertos:** Fase 3 WCAG/light mode (aplazada), Fase 4 contenido (Tema 2 General → Tema 5G pt2 → Tema 17G arts. 84–104 → Anexo I.B). Auditoría whole-repo 2026-12-02 en `docs/audit/2026-12-02-whole-repo-audit/REPORT.md`. Pendientes previos: Tema 5 parte 2, Tema 17 arts. 84–104 (`docs/CONTENT-COVERAGE.md` §Tier B). Contenido cerrado hoy: Tema 10 lesson 2, 12 ítems `item-t10-51…62` (§1.26).
 > Diary entry = source of truth; update this pointer in the same commit as the next diary entry.
 
 | Area | Current status | Evidence / next focus |
 |---|---|---|
 | Stack | Vite 8 + React 19 + Express 4 + TypeScript, `npm run dev` = `tsx server.ts` | `package.json` |
 | Persistence | SQLite exists; restart behavior now covered by an isolated two-boot regression test | `server/db.ts`, `tests/persistence.test.ts` |
-| Tests | Full suite green — **439 tests / 59 suites** (2026-12-03; `npm run lint`, `npm test`, `npm run build` OK) | `npm test`, `tests/helpers/isolation.ts`, P2.3 regression guard |
+| Tests | Full suite green — **440 tests / 59 suites** (2026-12-03; `npm run lint`, `npm test`, `npm run build` OK) | `npm test`, `tests/helpers/isolation.ts`, P2.3 regression guard |
 | Data model | Core types and SQLite tables stable; seed relationships are guarded by the integrity/reconcile suites | `src/types.ts`, `server/sqlite/connection.ts`, `tests/seed-integrity.test.ts` F1–F12, `tests/seed-reconcile.test.ts` R1–R18 |
 | Activity surfaces | All required formats wired to production scorers; cognitive-state / near-miss / quadrant evaluation complete (P4) | `src/components/ActivityRunner.tsx`, `src/scoring/evaluateItem.ts`, `tests/non-mcq-evaluation.test.ts`, `tests/scorer-hardening.test.ts` |
 | Content pipeline | Text/PDF import, offline atom suggestions, eligibility filter, quality-gated promotion and atomic/idempotent full-set saving enforced (P3) | `server/pdfImport.ts`, `server/heuristics.ts`, `server/validationWarnings.ts`, `ContentStudio.tsx`, `server/db.ts:createContentSet`, `tests/content-set-save.test.ts` |
@@ -146,7 +146,7 @@ Micro-lote (Tier B) para cerrar la fila «Ámbito subjetivo de la Ley 39/2015 (a
 ### 1.13 Verification Evidence (current verified baseline)
 
 - `npm run lint`: `tsc --noEmit` limpio (2026-12-03).
-- `npm test`: **439/439 en 59 suites** (43 ficheros `tests/*.test.ts`, 0 fallos, ~6 s, 2026-12-03).
+- `npm test`: **440/440 en 59 suites** (44 ficheros `tests/*.test.ts`, 0 fallos, ~6 s, 2026-12-03).
 - `npm run build`: OK (2026-12-03, `vite build` + `esbuild server.ts` → `dist/server.cjs`; aviso no bloqueante de chunk >500 kB).
 - Contenido: `tests/seed-reconcile.test.ts` R1 confirma 817 sembrados / 817 elegibles; `tests/doc-freshness.test.ts` X1/X3 verdes (conteos y matriz alineados). Integridad de bancos/semillas y puertas de validación/a11y verdes en la suite completa.
 
@@ -761,4 +761,21 @@ to exercise `saveSync(true)` itself and assert in-memory rollback. Diary:
 
 **Verificación:** `npm run lint` limpio; `npx tsx --test tests/backup-restore.test.ts` 4/4;
 `npm test` **439/439 en 59 suites**; `npm run build` OK (aviso no bloqueante de chunk >500 kB).
+
+### 1.29 Engineering — N2/FIND-002 repair routing E10–E20 (2026-12-03)
+
+Closed the error-repair gap (LO3/LO4). `routeForError` used `String.includes`, so `E1` swallowed
+`E10`–`E19` and `E2` swallowed `E20`; matcher now uses exact equality/exact array membership with
+the E1 fallback only for genuinely unknown codes. Added explicit E10–E20 routes from `docs/SPEC.md`
+§9 repair actions (format hints restricted to existing supported item formats; SPEC's pacing
+sprint → `retrieval_prompt`, detector drills → `spot_error`, generate-before-options →
+`cover_and_generate_mcq`). Realigned the pre-existing E2/E4/E9 rationales with the canonical
+taxonomy in `src/types.ts`/SPEC (E2 timed retrieval, E4 exception tree, E9 answer-review discipline);
+`isBlockedFromGraduation` unchanged. New `tests/repair-routing.test.ts` covers exact E1–E20 routing,
+the substring regression, array-valued codes, unknown-code fallback and the graduation block.
+Diary: `docs/sessions/2026-12-03-n2-repair-routing.md`. Live baselines synced 439/59/43 →
+**440/59/44** (suite count unchanged: the new test file has one top-level `test()` and no `describe`).
+
+**Verificación:** `npm run lint` limpio; `npx tsx --test tests/repair-routing.test.ts` 1/1;
+`npm test` **440/440 en 59 suites**; `npm run build` OK (aviso no bloqueante de chunk >500 kB).
 

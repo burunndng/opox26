@@ -23,8 +23,7 @@
 ## 2. Immediate Open Follow-Ups (Next Session)
 
 1. ~~**N1 / FIND-001 (`restoreData` hardening):**~~ **DONE 2026-12-03** — see `docs/sessions/2026-12-03-n1-backup-restore.md`: `saveSync(true)`, typed 400/500 split, rollback en memoria, `tests/backup-restore.test.ts` (4 tests). No longer open.
-2. **N2 / FIND-002 (`repairRouting` E10–E20):**
-   - `src/utils/repairRouting.ts` only maps `E1–E9`. Add explicit `REPAIR_ROUTES` entries for `E10–E20` (defined in `src/types.ts`) so they don't fall back to `E1`.
+2. ~~**N2 / FIND-002 (`repairRouting` E10–E20):**~~ **DONE 2026-12-03** — see `docs/sessions/2026-12-03-n2-repair-routing.md`: exact-code matcher, 20 explicit routes per SPEC §9, E2/E4/E9 realigned, `tests/repair-routing.test.ts`. No longer open.
 3. **Audit Phase 3 — Core UX, Accessibility & Light Mode (from master plan §5):**
    - **WCAG AA contrast:** Fix `text-slate-600` on `#121722` (`2.37:1`), `bg-amber-600 text-white` (`3.19:1`), and `bg-emerald-600 text-white` (`3.77:1`); wire CSS surface variables (`src/index.css`) so `[data-contrast='high']` works globally and add a warm **Papel BOE Light Mode**.
    - **Navigation & Selectors:** Replace `TopicBlockSelect.tsx` stateful 2-tab filter with a single native `<select>` + `<optgroup>`; land returning users on `Estudiar` (or add a 1-click hero CTA on `Temario`); rename `"Más"` → `"Herramientas"`.

@@ -23,7 +23,7 @@
 | Verificar | `npm run lint` (= `tsc --noEmit`), `npm test`, `npm run build`; `npm start` sirve `dist/` sin `NODE_ENV` |
 | Aislamiento | `OPOSILAB_DATA_DIR`, `OPOSILAB_OFFLINE=1`, `isolateDataDir()` en tests que tocan `server/db.ts` |
 
-**Verificado en 2026-12-03:** lint limpio (`tsc --noEmit`); `npm test` **439/439 en 59 suites**; `npm run build` OK (`dist/assets/index-*.js` = `490.5 kB` tras code-splitting y Firebase opt-in). Smoke aislado: PDF válido 200 y corrupto 422 con `fallback:'paste'`.
+**Verificado en 2026-12-03:** lint limpio (`tsc --noEmit`); `npm test` **440/440 en 59 suites**; `npm run build` OK (`dist/assets/index-*.js` = `490.5 kB` tras code-splitting y Firebase opt-in). Smoke aislado: PDF válido 200 y corrupto 422 con `fallback:'paste'`.
 
 ## 3. Mapa de módulos
 
@@ -43,7 +43,7 @@
 - Sync Firebase opcional y opt-in; SQLite local sigue siendo la fuente de verdad.
 
 ### Tests y tooling
-- 43 ficheros: `oposilab`, `sqlite`, `sqlite-migrations`, `pipeline` (smoke de producción), `backup-restore` (integración HTTP), `content-set-save`, `srs-graduation`, `seed-*`, `topic-counts`, `topic-blocks`, `topic-block-selectors`, `doc-freshness`, `modal-a11y`, `form-labeling`, `renderer-coverage`, `supuestos-and-audit-fixes`, `tema*-bank`, etc.
+- 44 ficheros: `oposilab`, `sqlite`, `sqlite-migrations`, `pipeline` (smoke de producción), `backup-restore` (integración HTTP), `repair-routing`, `content-set-save`, `srs-graduation`, `seed-*`, `topic-counts`, `topic-blocks`, `topic-block-selectors`, `doc-freshness`, `modal-a11y`, `form-labeling`, `renderer-coverage`, `supuestos-and-audit-fixes`, `tema*-bank`, etc.
 - `opencode.json` define `default_agent: oposilab-pm` y los agentes `oposilab-pm`, `oposilab-guardian` y `oposilab-editor`; plugin local `.opencode/plugins/oposilab-handoff` y comando `/handoff`.
 
 ## 4. Datos y persistencia
