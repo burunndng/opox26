@@ -15,8 +15,9 @@
  *
  * ALCANCE: lote 1 con respaldo de clase para los arts. 54-78; los ítems de
  * garantías (arts. 79-83) son solo PDF+BOE. El lote 2 añade 12 MCQs del test
- * comentado y enriquece las explicaciones de 12 ítems del lote 1. Los arts.
- * 84-104 siguen pendientes de la transcripción de la sesión de continuación.
+ * comentado y enriquece las explicaciones de 12 ítems del lote 1. El lote 3
+ * (2026-12-03) añade 16 MCQs de terminación y ejecución forzosa (arts. 84-104)
+ * solo con respaldo PDF+BOE (no hay transcripción de la sesión de continuación).
  *
  * AVISOS DE RIGOR (§8 del resumen), NO codificados como clave:
  *  - «artículo 66» para la prescripción (es el 67) y «artículo 60» al cerrar
@@ -29,7 +30,7 @@
  *  - En LPAC los plazos son HÁBILES por defecto (art. 30.2); no importar la
  *    regla de «días naturales» del bloque del Tema 5.
  *
- * Autoría: 62 ítems MCQ estándar, añadidos al final de `seedItems` para que
+ * Autoría: 78 ítems MCQ estándar (lotes 1-3), añadidos al final de `seedItems` para que
  * `rebalanceCanonicalMcqOptions` asigne la posición canónica sin alterar los
  * bancos anteriores. Todas las claves se escriben en A; el rebalanceo
  * distribuye las posiciones de muestra.
@@ -54,7 +55,7 @@ export const seedTopicTema17General: Topic = {
   id: TOPIC,
   name: 'Procedimiento Administrativo - Tema 17: Fases del procedimiento común y ejecución forzosa',
   description:
-    "TEMARIO GENERAL, lotes 1 y 2: iniciación (arts. 54-69), ordenación (70-75), instrucción (76-83) y garantías de audiencia, con el test comentado de la clase 2 (25-11-2026; arts. 54-73 y adelanto del art. 85). Los arts. 84-104 siguen pendientes de la transcripción de la sesión de continuación.",
+    "TEMARIO GENERAL, lotes 1, 2 y 3: iniciación (arts. 54-69), ordenación (70-75), instrucción (76-83), garantías de audiencia y terminación/ejecución forzosa (arts. 84-104, solo PDF+BOE), con el test comentado de la clase 2 (25-11-2026; arts. 54-73 y adelanto del art. 85). No hay transcripción de la sesión de continuación de los arts. 79-104.",
   source_file: 'tema 17g resumen integrado (pdf + clase + test).md',
   status: 'active',
   created_at: now,
@@ -2713,6 +2714,487 @@ const questionBank: Question[] = [
     legal: 'Arts. 54 y 58 LPAC',
     cluster: 'cluster_t17g_previas',
     pair: 'pair_t17g_peticion_vs_denuncia',
+    difficulty: 3,
+  },
+  // 63 — art. 85.2 pago voluntario (sanción pecuniaria)
+  {
+    stem: 'En un procedimiento sancionador con sanción de carácter únicamente pecuniario, el presunto responsable abona voluntariamente el importe antes de que recaiga resolución. ¿Qué efecto produce ese pago?',
+    prompt: 'El pago voluntario extingue el procedimiento, pero no borra la reposición ni la indemnización.',
+    key: 'A',
+    correct: {
+      text: 'Extingue el procedimiento, salvo reposición de la situación e indemnización de daños.',
+      rule: 'El art. 85.2 LPAC dispone que, cuando la sanción tenga únicamente carácter pecuniario, el pago voluntario por el presunto responsable, en cualquier momento anterior a la resolución, implicará la terminación del procedimiento, salvo en lo relativo a la reposición de la situación alterada o a la determinación de la indemnización por los daños y perjuicios causados. No suspende el procedimiento ni impone la sanción máxima: lo extingue con esas dos salvedades.',
+    },
+    distractors: [
+      {
+        text: 'Suspende el procedimiento hasta que se dicte la resolución definitiva sobre la sanción propuesta.',
+        trap: 'temporal_confusion',
+        why: 'El pago voluntario no suspende: extingue el procedimiento, salvo reposición e indemnización.',
+      },
+      {
+        text: 'Convierte el pago en reconocimiento de responsabilidad y obliga a imponer la sanción máxima prevista.',
+        trap: 'conceptual_merger',
+        why: 'Confunde el pago con el reconocimiento de responsabilidad y añade una sanción máxima que la ley no impone.',
+      },
+      {
+        text: 'Cierra el procedimiento sin excepción, aunque queden daños pendientes de reparar.',
+        trap: 'exception_ignored',
+        why: 'Ignora la salvedad legal de reposición de la situación alterada e indemnización de daños.',
+      },
+    ],
+    legal: 'Art. 85.2 LPAC',
+    cluster: 'cluster_t17g_oficio',
+    difficulty: 2,
+  },
+  // 64 — art. 87 actuaciones complementarias
+  {
+    stem: 'Antes de dictar resolución, el órgano competente decide practicar unas actuaciones que considera indispensables para resolver. ¿Cómo debe acordarlas y con qué plazos?',
+    prompt: 'Acuerdo motivado, plazo tasado y alegaciones breves; el plazo para resolver se suspende.',
+    key: 'A',
+    correct: {
+      text: 'Acuerdo motivado, con plazo máximo de quince días y alegaciones de siete días.',
+      rule: 'El art. 87 LPAC permite al órgano competente para resolver decidir, mediante acuerdo motivado, actuaciones complementarias indispensables para resolver (no lo son los informes que preceden inmediatamente a la resolución final). Deben practicarse en un plazo no superior a quince días; notificado el acuerdo, se conceden siete días para formular alegaciones tras finalizar las actuaciones, y el plazo para resolver queda suspendido hasta su terminación.',
+    },
+    distractors: [
+      {
+        text: 'Basta una simple comunicación al interesado, sin acuerdo motivado ni plazo tasado para practicarlas.',
+        trap: 'factual_misapplication',
+        why: 'La ley exige acuerdo motivado y plazos tasados; no basta una comunicación ordinaria.',
+      },
+      {
+        text: 'Se practican en diez días, con cinco días de alegaciones y sin suspender el plazo para resolver.',
+        trap: 'numeric_substitution',
+        why: 'Sustituye los plazos legales (quince y siete días) y omite la suspensión del plazo para resolver.',
+      },
+      {
+        text: 'No requieren motivación y pueden prolongarse hasta treinta días, prorrogando el plazo para resolver.',
+        trap: 'rule_exception_swap',
+        why: 'Invierte el régimen: exigen motivación, tienen tope de quince días y suspenden, no prororgan, el plazo.',
+      },
+    ],
+    legal: 'Art. 87 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    pair: 'pair_t17g_alegaciones_vs_audiencia',
+    difficulty: 3,
+  },
+  // 65 — art. 88.3 congruencia y prohibición de agravar
+  {
+    stem: 'En un procedimiento iniciado a solicitud del interesado, la resolución debe respetar ciertos límites frente a lo que este pidió. ¿Cuál es la regla correcta?',
+    prompt: 'La Administración no puede empeorar la posición del solicitante.',
+    key: 'A',
+    correct: {
+      text: 'Congruente con las peticiones y sin agravar la situación inicial del interesado.',
+      rule: 'El art. 88.3 LPAC exige que, en los procedimientos iniciados a solicitud del interesado, la resolución sea congruente con sus peticiones, sin que en ningún caso pueda agravar su situación inicial, y sin perjuicio de la potestad de la Administración de incoar de oficio un nuevo procedimiento si procede. Las cuestiones conexas no planteadas se ponen antes de manifiesto a los interesados por un plazo no superior a quince días.',
+    },
+    distractors: [
+      {
+        text: 'Puede agravar la situación del interesado siempre que motive expresamente el cambio de criterio.',
+        trap: 'factual_misapplication',
+        why: 'La prohibición de agravar es imperativa; la motivación no habilita a empeorar la situación inicial.',
+      },
+      {
+        text: 'Solo es congruente con los hechos probados, aunque exceda o modifique las peticiones del solicitante.',
+        trap: 'conceptual_merger',
+        why: 'La congruencia se mide frente a las peticiones del interesado, no solo frente a los hechos probados.',
+      },
+      {
+        text: 'Debe resolver todas las cuestiones conexas aunque no se hayan planteado, sin trámite previo de alegaciones.',
+        trap: 'exception_ignored',
+        why: 'Las cuestiones conexas no planteadas exigen ponerlas antes de manifiesto a los interesados con alegaciones.',
+      },
+    ],
+    legal: 'Art. 88.3 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 2,
+  },
+  // 66 — art. 90.1 inalterabilidad de hechos + mayor gravedad
+  {
+    stem: 'En la resolución de un procedimiento sancionador, ¿qué margen existe para alterar los hechos fijados durante la tramitación y qué sucede si la sanción resulta más grave de lo previsto?',
+    prompt: 'Los hechos no se cambian; la mayor gravedad se notifica para alegar.',
+    key: 'A',
+    correct: {
+      text: 'Hechos inalterables; mayor gravedad notificada para alegar en quince días.',
+      rule: 'El art. 90.1 LPAC prohíbe aceptar hechos distintos de los determinados en el curso del procedimiento, con independencia de su diferente valoración jurídica. Si el órgano competente para resolver considera que la infracción o la sanción revisten mayor gravedad que la determinada en la propuesta, lo notificará al inculpado para que aporte alegaciones en quince días.',
+    },
+    distractors: [
+      {
+        text: 'Los hechos pueden modificarse si la valoración jurídica cambia, sin necesidad de nuevo trámite de alegaciones.',
+        trap: 'conceptual_merger',
+        why: 'La valoración jurídica puede cambiar, pero los hechos determinados no se admiten distintos.',
+      },
+      {
+        text: 'Cualquier hecho nuevo se incorpora directamente a la resolución, con audiencia posterior de diez días.',
+        trap: 'temporal_confusion',
+        why: 'No caben hechos nuevos, y la reacción ante la mayor gravedad es notificación previa con quince días.',
+      },
+      {
+        text: 'La mayor gravedad se impone sin notificar al inculpado, salvo que este lo solicite expresamente.',
+        trap: 'exception_ignored',
+        why: 'La notificación al inculpado con alegaciones es obligatoria, no depende de que la solicite.',
+      },
+    ],
+    legal: 'Art. 90.1 LPAC',
+    cluster: 'cluster_t17g_oficio',
+    difficulty: 3,
+  },
+  // 67 — art. 90.2–3 ejecutividad y suspensión cautelar
+  {
+    stem: 'Una resolución sancionadora ya dictada, ¿cuándo adquiere carácter ejecutivo y qué mecanismo cautelar la afecta?',
+    prompt: 'No es ejecutiva mientras quepa recurso ordinario; cabe suspensión cautelar.',
+    key: 'A',
+    correct: {
+      text: 'Ejecutiva si no cabe recurso ordinario administrativo; cabe suspensión cautelar.',
+      rule: 'El art. 90.2 LPAC declara que la resolución sancionadora será ejecutiva cuando no quepa contra ella ningún recurso ordinario en vía administrativa; hasta entonces pueden adoptarse disposiciones cautelares, incluido el mantenimiento de las medidas provisionales. El art. 90.3 añade que, cuando sea ejecutiva, podrá suspenderse cautelarmente si el interesado manifiesta su intención de interponer recurso contencioso-administrativo, con los supuestos de terminación legalmente previstos.',
+    },
+    distractors: [
+      {
+        text: 'Es ejecutiva desde su notificación, sin que quepa acordar ninguna suspensión por la vía contencioso-administrativa.',
+        trap: 'factual_misapplication',
+        why: 'La ejecutividad exige que no quepa recurso ordinario; sí cabe la suspensión cautelar contenciosa.',
+      },
+      {
+        text: 'Solo deviene ejecutiva una vez resuelto el recurso contencioso-administrativo que llegue a interponerse.',
+        trap: 'temporal_confusion',
+        why: 'La ejecutividad depende de la vía administrativa, no de que se resuelva el contencioso posterior.',
+      },
+      {
+        text: 'No llega a ser ejecutiva hasta que el interesado desista de forma expresa de todo recurso administrativo.',
+        trap: 'rule_exception_swap',
+        why: 'La regla es que no quepa recurso ordinario, no que el interesado desista expresamente.',
+      },
+    ],
+    legal: 'Art. 90.2 LPAC',
+    cluster: 'cluster_t17g_oficio',
+    difficulty: 3,
+  },
+  // 68 — art. 90.4 daños a las AAPP
+  {
+    stem: 'Cuando no se fijó en el expediente la cuantía de los daños causados a las Administraciones Públicas, ¿cómo se determina y qué recursos caben?',
+    prompt: 'Procedimiento complementario, inmediatamente ejecutivo y que agota la vía administrativa.',
+    key: 'A',
+    correct: {
+      text: 'Procedimiento complementario, ejecutiva y pone fin a la vía administrativa.',
+      rule: 'El art. 90.4 LPAC dispone que, si no hubiera quedado determinada en el expediente la cuantía de los daños y perjuicios causados a las Administraciones Públicas, se fijará mediante procedimiento complementario, cuya resolución será inmediatamente ejecutiva y pondrá fin a la vía administrativa. Será susceptible de terminación convencional, sin que ésta ni la aceptación por el infractor impliquen reconocimiento voluntario de su responsabilidad.',
+    },
+    distractors: [
+      {
+        text: 'Se determina en el mismo expediente sancionador y queda pendiente de recurso administrativo ordinario.',
+        trap: 'factual_misapplication',
+        why: 'No se resuelve en el expediente sancionador: requiere procedimiento complementario que agota la vía administrativa.',
+      },
+      {
+        text: 'Se difiere a un procedimiento posterior que no agota la vía administrativa y admite recurso de alzada.',
+        trap: 'rule_exception_swap',
+        why: 'El procedimiento complementario es inmediatamente ejecutivo y pone fin a la vía administrativa.',
+      },
+      {
+        text: 'Se resuelve de oficio con valoración provisional, sin que quepa terminación convencional alguna.',
+        trap: 'exception_ignored',
+        why: 'La resolución sí admite terminación convencional, que no implica reconocimiento de responsabilidad.',
+      },
+    ],
+    legal: 'Art. 90.4 LPAC',
+    cluster: 'cluster_t17g_oficio',
+    difficulty: 3,
+  },
+  // 69 — art. 91 responsabilidad patrimonial y silencio
+  {
+    stem: 'Iniciado un procedimiento de responsabilidad patrimonial, ¿qué sentido tiene que transcurra el plazo legal sin resolución expresa ni acuerdo convencional?',
+    prompt: 'El silencio en responsabilidad patrimonial es negativo.',
+    key: 'A',
+    correct: {
+      text: 'Transcurridos seis meses sin resolución ni acuerdo, el silencio es negativo.',
+      rule: 'El art. 91 LPAC ordena que la resolución se pronuncie sobre relación de causalidad, valoración del daño, cuantía y modo de indemnización conforme al art. 34 LRJSP. Transcurridos seis meses desde que se inició el procedimiento sin que haya recaído y se notifique resolución expresa ni se haya formalizado el acuerdo convencional, podrá entenderse que la resolución es contraria a la indemnización del particular (silencio negativo).',
+    },
+    distractors: [
+      {
+        text: 'Transcurridos seis meses sin resolución, el silencio es positivo y obliga a indemnizar al particular.',
+        trap: 'factual_misapplication',
+        why: 'El silencio es negativo (contrario a la indemnización), no positivo.',
+      },
+      {
+        text: 'El plazo es de un año y, transcurrido, se entiende estimada la indemnización reclamada.',
+        trap: 'numeric_substitution',
+        why: 'El plazo es de seis meses, no de un año, y el sentido es desestimatorio.',
+      },
+      {
+        text: 'No existe silencio: la falta de resolución en plazo archiva de forma automática el expediente.',
+        trap: 'exception_ignored',
+        why: 'Sí existe silencio negativo; la falta de resolución no archiva automáticamente.',
+      },
+    ],
+    legal: 'Art. 91 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 2,
+  },
+  // 70 — art. 95 caducidad
+  {
+    stem: 'En un procedimiento iniciado a solicitud del interesado que queda paralizado por causa a él imputable, ¿qué consecuencia se produce y cómo afecta a la prescripción?',
+    prompt: 'La caducidad no interrumpe la prescripción y no se declara por trámites no indispensables.',
+    key: 'A',
+    correct: {
+      text: 'Procede por paralización imputable al interesado y no interrumpe la prescripción.',
+      rule: 'El art. 95 LPAC regula la caducidad en procedimientos iniciados a solicitud del interesado cuando su paralización sea imputable al mismo: advertida, transcurridos tres meses sin realizar las actividades necesarias, se acuerda el archivo. No cabe por inactividad en trámites no indispensables. La caducidad no produce por sí sola la prescripción de las acciones, pero los procedimientos caducados no interrumpirán el plazo de prescripción.',
+    },
+    distractors: [
+      {
+        text: 'Procede por cualquier inactividad del interesado e interrumpe el plazo de prescripción de las acciones.',
+        trap: 'overbroad_statement',
+        why: 'No basta cualquier inactividad (excluidos trámites no indispensables) y la caducidad no interrumpe la prescripción.',
+      },
+      {
+        text: 'Se declara por paralización del órgano instructor, con un plazo de seis meses de advertencia previa.',
+        trap: 'factual_misapplication',
+        why: 'La paralización debe ser imputable al interesado, no al órgano, y el plazo de advertencia es de tres meses.',
+      },
+      {
+        text: 'Solo cabe en procedimientos iniciados de oficio y produce la prescripción automática de la pretensión.',
+        trap: 'rule_exception_swap',
+        why: 'La caducidad se aplica a procedimientos a solicitud del interesado y no produce prescripción automática.',
+      },
+    ],
+    legal: 'Art. 95 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 2,
+  },
+  // 71 — arts. 96.1–3 tramitación simplificada
+  {
+    stem: 'Acordada de oficio la tramitación simplificada, un interesado se opone; y si se solicitó y no concurren los presupuestos, ¿qué régimen de desestimación y recursos rige?',
+    prompt: 'Oposición expresa → ordinaria; desestimación en cinco días sin recurso.',
+    key: 'A',
+    correct: {
+      text: 'La oposición expresa obliga a la ordinaria; desestimación en cinco días sin recurso.',
+      rule: 'El art. 96 LPAC permite la tramitación simplificada por razones de interés público o falta de complejidad, de oficio o a solicitud del interesado. Acordada de oficio, si algún interesado manifiesta su oposición expresa se sigue la tramitación ordinaria. Si se solicita y no concurren los presupuestos, el órgano competente puede desestimarla en cinco días desde su presentación sin posibilidad de recurso; transcurridos cinco días se entiende desestimada.',
+    },
+    distractors: [
+      {
+        text: 'La oposición expresa no impide la simplificada; la desestimación es recurrible en alzada ante el superior.',
+        trap: 'factual_misapplication',
+        why: 'La oposición expresa obliga a la ordinaria y la desestimación se dicta sin posibilidad de recurso.',
+      },
+      {
+        text: 'Cualquier interesado puede oponerse y la petición se desestima en quince días con recurso ordinario.',
+        trap: 'numeric_substitution',
+        why: 'La desestimación es en cinco días y sin recurso, no en quince con recurso.',
+      },
+      {
+        text: 'La desestimación se produce en cinco días con recurso, y el silencio equivale a estimación de la solicitud.',
+        trap: 'rule_exception_swap',
+        why: 'La desestimación es sin recurso y el silencio tras cinco días equivale a desestimación, no a estimación.',
+      },
+    ],
+    legal: 'Arts. 96.1 a 96.3 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 3,
+  },
+  // 72 — arts. 96.4–5 especialidades de la simplificada
+  {
+    stem: '¿Quién puede acordar la tramitación simplificada en responsabilidad patrimonial y en el procedimiento sancionador por infracción leve?',
+    prompt: 'Patrimonial: quien tramita; sancionador leve: quien inicia, sin oposición expresa.',
+    key: 'A',
+    correct: {
+      text: 'Patrimonial: quien tramita; sancionador leve: quien inicia, sin oposición.',
+      rule: 'El art. 96.4 LPAC atribuye la tramitación simplificada en responsabilidad patrimonial al órgano competente para su tramitación, cuando resulten inequívocas la relación de causalidad, la valoración del daño y el cálculo de la cuantía. El art. 96.5 la atribuye en el sancionador al órgano competente para iniciar, cuando existan elementos suficientes para calificar la infracción como leve, sin que quepa oposición expresa del interesado.',
+    },
+    distractors: [
+      {
+        text: 'En ambos casos decide el órgano que resuelve, y el interesado siempre puede oponerse expresamente.',
+        trap: 'conceptual_merger',
+        why: 'No decide el órgano que resuelve, y en el sancionador leve no cabe oposición expresa.',
+      },
+      {
+        text: 'Patrimonial: quien inicia; sancionador leve: quien tramita, con oposición expresa del interesado.',
+        trap: 'wrong_competent_body',
+        why: 'Invierte los órganos: patrimonial corresponde a quien tramita y sancionador leve a quien inicia.',
+      },
+      {
+        text: 'La simplificada solo cabe a solicitud del interesado, nunca de oficio en el sancionador leve.',
+        trap: 'overbroad_statement',
+        why: 'Cabe de oficio; en el sancionador leve la acuerda el órgano que inicia sin oposición del interesado.',
+      },
+    ],
+    legal: 'Arts. 96.4 y 96.5 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 3,
+  },
+  // 73 — art. 96.6 trámites de la simplificada
+  {
+    stem: '¿De qué trámites consta la tramitación simplificada y en qué plazos se resuelve?',
+    prompt: 'Alegaciones breves, audiencia solo si es desfavorable y resolución en treinta días.',
+    key: 'A',
+    correct: {
+      text: 'Alegaciones en cinco días; audiencia si es desfavorable; resolución en treinta días.',
+      rule: 'El art. 96.6 LPAC enumera los trámites de la tramitación simplificada: inicio, subsanación en su caso, alegaciones al inicio en cinco días, trámite de audiencia únicamente cuando la resolución vaya a ser desfavorable, informes preceptivos del servicio jurídico y del CGPJ, dictamen preceptivo del Consejo de Estado y resolución. Debe resolverse en treinta días desde el siguiente a la notificación del acuerdo, salvo que reste menos para la tramitación ordinaria.',
+    },
+    distractors: [
+      {
+        text: 'Alegaciones en diez días, audiencia siempre preceptiva y resolución en el plazo de quince días.',
+        trap: 'numeric_substitution',
+        why: 'Los plazos son cinco y treinta días, y la audiencia no es siempre preceptiva.',
+      },
+      {
+        text: 'Alegaciones en quince días, audiencia únicamente tras el dictamen y resolución en el plazo de dos meses.',
+        trap: 'temporal_confusion',
+        why: 'La audiencia va unida a resolución desfavorable, no al dictamen, y el plazo es de treinta días.',
+      },
+      {
+        text: 'No existe trámite de audiencia y la resolución se dicta en cinco días desde la iniciación.',
+        trap: 'exception_ignored',
+        why: 'Sí hay audiencia cuando la resolución es desfavorable, y el plazo de resolución es de treinta días.',
+      },
+    ],
+    legal: 'Art. 96.6 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 3,
+  },
+  // 74 — art. 96.6.g dictamen en la simplificada
+  {
+    stem: 'En la tramitación simplificada se solicita el dictamen del Consejo de Estado. ¿Qué efecto tiene sobre el plazo y qué ocurre si lo resuelto no coincide con el fondo de la propuesta?',
+    prompt: 'Suspensión automática; dictamen contrario al fondo → ordinaria convalidando lo actuado.',
+    key: 'A',
+    correct: {
+      text: 'Suspensión automática; si es contrario al fondo, pasa a ordinaria convalidando lo actuado.',
+      rule: 'El art. 96.6.g LPAC dispone que, cuando sea preceptivo el dictamen del Consejo de Estado u órgano consultivo equivalente, se suspende automáticamente el plazo para resolver desde la solicitud hasta la emisión del dictamen; éste puede emitirse en quince días si lo solicita el órgano competente. Si el dictamen es contrario al fondo de la propuesta, se continúa por tramitación ordinaria, convalidando lo actuado salvo el propio dictamen.',
+    },
+    distractors: [
+      {
+        text: 'Suspensión potestativa del plazo; si es contrario al fondo, se anula todo lo actuado y se archiva.',
+        trap: 'rule_exception_swap',
+        why: 'La suspensión es automática y, si es contrario al fondo, se convalida lo actuado, no se anula ni se archiva.',
+      },
+      {
+        text: 'No suspende el plazo; si es contrario al fondo, se dicta resolución desestimatoria sin más trámite.',
+        trap: 'factual_misapplication',
+        why: 'La suspensión es automática y el dictamen contrario al fondo obliga a continuar por la ordinaria.',
+      },
+      {
+        text: 'Suspensión automática; si es contrario al fondo, se convalida el dictamen y se mantiene la simplificada.',
+        trap: 'conceptual_merger',
+        why: 'Lo que se convalida es lo actuado salvo el dictamen, y se continúa por la ordinaria, no por la simplificada.',
+      },
+    ],
+    legal: 'Art. 96.6.g LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 4,
+  },
+  // 75 — art. 98 ejecutoriedad
+  {
+    stem: '¿Qué impide que una resolución sancionadora sea inmediatamente ejecutiva por la vía administrativa?',
+    prompt: 'La excepción incluye el recurso potestativo de reposición.',
+    key: 'A',
+    correct: {
+      text: 'No es ejecutiva si cabe recurso administrativo, ni siquiera el potestativo de reposición.',
+      rule: 'El art. 98 LPAC declara que los actos sujetos al Derecho Administrativo son inmediatamente ejecutivos, salvo que se produzca la suspensión de la ejecución, que se trate de una resolución de un procedimiento sancionador contra la que quepa algún recurso en vía administrativa —incluido el potestativo de reposición—, que una disposición establezca lo contrario o que se necesite aprobación o autorización superior.',
+    },
+    distractors: [
+      {
+        text: 'Es ejecutiva salvo que se haya interpuesto ya un recurso administrativo concreto y debidamente formalizado.',
+        trap: 'hyper_narrow_statement',
+        why: 'Basta con que quepa el recurso, aunque no se haya interpuesto; no se exige un recurso ya formalizado.',
+      },
+      {
+        text: 'La reposición potestativa nunca impide la ejecución; solo la suspende el recurso contencioso-administrativo.',
+        trap: 'factual_misapplication',
+        why: 'El propio recurso potestativo de reposición impide la ejecutividad; no solo el contencioso.',
+      },
+      {
+        text: 'Es siempre ejecutiva desde la notificación, salvo que una disposición exija autorización superior.',
+        trap: 'overbroad_statement',
+        why: 'No es siempre ejecutiva: la existencia de recurso administrativo, incluido el potestativo, la impide.',
+      },
+    ],
+    legal: 'Art. 98 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 3,
+  },
+  // 76 — art. 100 proporcionalidad y domicilio
+  {
+    stem: 'Al proceder a la ejecución forzosa, ¿qué principio rige la elección del medio y qué se exige para entrar en el domicilio del obligado?',
+    prompt: 'Proporcionalidad y medio menos restrictivo; el domicilio exige consentimiento o autorización judicial.',
+    key: 'A',
+    correct: {
+      text: 'El menos restrictivo de la libertad; el domicilio, con consentimiento o autorización judicial.',
+      rule: 'El art. 100 LPAC somete la ejecución forzosa al principio de proporcionalidad y, si fueran varios los medios admisibles, ordena elegir el menos restrictivo de la libertad individual. Para entrar en el domicilio u otros lugares que requieran autorización de su titular se exige obtener su consentimiento o, en su defecto, la oportuna autorización judicial.',
+    },
+    distractors: [
+      {
+        text: 'Se elige siempre el medio más eficaz aunque sea más gravoso para la libertad, y el domicilio se abre con simple aviso previo.',
+        trap: 'factual_misapplication',
+        why: 'Rige el medio menos restrictivo, no el más eficaz, y el domicilio exige consentimiento o autorización judicial.',
+      },
+      {
+        text: 'No rige principio de proporcionalidad alguno y basta el consentimiento del titular para imponer cualquier medida restrictiva.',
+        trap: 'overbroad_statement',
+        why: 'La proporcionalidad es el principio rector y el consentimiento no basta para medidas que exijan autorización judicial.',
+      },
+      {
+        text: 'Se prioriza la celeridad sobre la libertad individual y la entrada en domicilio requiere solo orden verbal del instructor.',
+        trap: 'hyper_narrow_statement',
+        why: 'Prioriza la libertad individual (medio menos restrictivo) y el domicilio exige consentimiento o autorización judicial.',
+      },
+    ],
+    legal: 'Art. 100 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 2,
+  },
+  // 77 — art. 103 multa coercitiva
+  {
+    stem: '¿Cuándo puede imponerse una multa coercitiva y cómo se relaciona con la sanción administrativa?',
+    prompt: 'Solo con autorización legal, reiterable y compatible con las sanciones.',
+    key: 'A',
+    correct: {
+      text: 'Solo si la ley lo autoriza, reiterable por lapsos y compatible con las sanciones.',
+      rule: 'El art. 103 LPAC permite imponer multas coercitivas solo cuando lo autoricen las leyes y en la forma y cuantía que éstas determinen, reiteradas por lapsos de tiempo suficientes, en los supuestos legales (actos personalísimos sin compulsión directa, actos en que procediendo la compulsión no se estima conveniente, y actos encargables a tercero). Son independientes de las sanciones que puedan imponerse y compatibles con ellas.',
+    },
+    distractors: [
+      {
+        text: 'La impone la Administración sin habilitación legal, por una sola vez y sin relación con la sanción.',
+        trap: 'overbroad_statement',
+        why: 'Exige habilitación legal, es reiterable y es compatible e independiente de la sanción.',
+      },
+      {
+        text: 'Requiere autorización judicial previa, se impone una única vez y es incompatible con la sanción.',
+        trap: 'rule_exception_swap',
+        why: 'Basta la autorización legal (no judicial), es reiterable y es compatible con la sanción.',
+      },
+      {
+        text: 'Basta una disposición reglamentaria, es reiterable y sustituye a la sanción administrativa.',
+        trap: 'wrong_legal_object',
+        why: 'La habilitación debe ser legal, no reglamentaria, y la multa no sustituye a la sanción: es compatible con ella.',
+      },
+    ],
+    legal: 'Art. 103 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 2,
+  },
+  // 78 — art. 104 compulsión sobre las personas
+  {
+    stem: '¿Sobre qué obligaciones personalísimas cabe la compulsión sobre las personas y qué sucede con las de hacer que no se realizan?',
+    prompt: 'Compulsión solo en no hacer o soportar con ley expresa; en hacer no cumplida, resarcimiento.',
+    key: 'A',
+    correct: {
+      text: 'Solo en no hacer o soportar con ley expresa; en hacer no cumplida, resarcimiento.',
+      rule: 'El art. 104 LPAC admite la compulsión sobre las personas solo para obligaciones personalísimas de no hacer o soportar, en los casos en que la ley expresamente lo autorice y con respeto a la dignidad y a los derechos reconocidos en la Constitución. Si se trata de obligaciones personalísimas de hacer que no se realizan, el obligado debe resarcir los daños y perjuicios, liquidándose y cobrándose en vía administrativa.',
+    },
+    distractors: [
+      {
+        text: 'Cabe compulsión en toda obligación personalísima, incluidas las de hacer, sin necesidad de ley expresa.',
+        trap: 'conceptual_merger',
+        why: 'La compulsión se limita a no hacer o soportar con ley expresa; las de hacer no cumplidas se resarcen.',
+      },
+      {
+        text: 'Solo cabe en obligaciones de hacer no realizadas, que se resuelven con multa coercitiva reiterada.',
+        trap: 'rule_exception_swap',
+        why: 'Invierte el supuesto: la compulsión es para no hacer o soportar, y las de hacer no cumplidas dan resarcimiento.',
+      },
+      {
+        text: 'La compulsión sustituye a la indemnización y procede aun sin autorización legal expresa.',
+        trap: 'exception_ignored',
+        why: 'Exige ley expresa y no sustituye a la indemnización: las de hacer no cumplidas se resarcen.',
+      },
+    ],
+    legal: 'Art. 104 LPAC',
+    cluster: 'cluster_t17g_garantias',
     difficulty: 3,
   },
 ];
