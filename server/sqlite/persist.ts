@@ -283,6 +283,109 @@ const MAPPERS: TableMapper<any>[] = [
   attemptMapper, scheduleMapper, errorLogMapper, sessionMapper, shadowDecisionMapper,
 ];
 
+function upsertRow<T>(conn: DatabaseSync, mapper: TableMapper<T>, entity: T): void {
+  const placeholders = mapper.columns.map(() => '?').join(', ');
+  conn.prepare(
+    `INSERT OR REPLACE INTO ${mapper.name} (${mapper.columns.join(', ')}) VALUES (${placeholders})`
+  ).run(...(mapper.toRow(entity) as any[]));
+}
+
+/** Targeted single-attempt transaction: writes only the touched rows instead of all 11 tables. */
+export function persistAttemptTransaction(
+  conn: DatabaseSync,
+  payload: {
+    attempt: ActivityAttempt;
+    schedule: ReviewSchedule;
+    errorLogs?: ErrorLog[];
+    shadowDecision?: ShadowDecision;
+  },
+): void {
+  conn.exec('BEGIN');
+  try {
+    upsertRow(conn, attemptMapper, payload.attempt);
+    upsertRow(conn, scheduleMapper, payload.schedule);
+    if (payload.errorLogs) {
+      for (const err of payload.errorLogs) {
+        upsertRow(conn, errorLogMapper, err);
+      }
+    }
+    if (payload.shadowDecision) {
+      upsertRow(conn, shadowDecisionMapper, payload.shadowDecision);
+    }
+    conn.exec('COMMIT');
+  } catch (err) {
+    try { conn.exec('ROLLBACK'); } catch { /* ignore */ }
+    throw err;
+  }
+}
+
+export function persistSavedSessionStateRow(conn: DatabaseSync, state: unknown): void {
+  conn.exec('BEGIN');
+  try {
+    if (state) {
+      conn.prepare('INSERT OR REPLACE INTO saved_session_state (id, payload, saved_at) VALUES (?, ?, ?)')
+        .run('current', JSON.stringify(state), new Date().toISOString());
+    } else {
+      conn.prepare('DELETE FROM saved_session_state WHERE id = ?').run('current');
+    }
+    conn.exec('COMMIT');
+  } catch (err) {
+    try { conn.exec('ROLLBACK'); } catch { /* ignore */ }
+    throw err;
+  }
+}
+
+export function persistErrorLogRow(conn: DatabaseSync, errorLog: ErrorLog): void {
+  upsertRow(conn, errorLogMapper, errorLog);
+}
+
+export function persistSessionRow(conn: DatabaseSync, session: Session): void {
+  upsertRow(conn, sessionMapper, session);
+}
+
+export function persistSettingsRows(conn: DatabaseSync, settings: DatabaseSchema['settings']): void {
+  conn.exec('BEGIN');
+  try {
+    const setSetting = conn.prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)');
+    for (const [key, value] of Object.entries(settings ?? {})) {
+      setSetting.run(key, JSON.stringify(value));
+    }
+    conn.exec('COMMIT');
+  } catch (err) {
+    try { conn.exec('ROLLBACK'); } catch { /* ignore */ }
+    throw err;
+  }
+}
+
+export function persistItemRow(conn: DatabaseSync, item: Item, schedule?: ReviewSchedule): void {
+  conn.exec('BEGIN');
+  try {
+    upsertRow(conn, itemMapper, item);
+    if (schedule) upsertRow(conn, scheduleMapper, schedule);
+    conn.exec('COMMIT');
+  } catch (err) {
+    try { conn.exec('ROLLBACK'); } catch { /* ignore */ }
+    throw err;
+  }
+}
+
+export function deleteItemRows(conn: DatabaseSync, id: string): void {
+  conn.exec('BEGIN');
+  try {
+    conn.prepare('DELETE FROM items WHERE id = ?').run(id);
+    conn.prepare('DELETE FROM review_schedules WHERE item_id = ?').run(id);
+    conn.prepare('DELETE FROM error_logs WHERE item_id = ?').run(id);
+    conn.exec('COMMIT');
+  } catch (err) {
+    try { conn.exec('ROLLBACK'); } catch { /* ignore */ }
+    throw err;
+  }
+}
+
+export function persistScheduleRow(conn: DatabaseSync, schedule: ReviewSchedule): void {
+  upsertRow(conn, scheduleMapper, schedule);
+}
+
 /** Syncs the whole in-memory state into SQLite in one transaction (delete-stale + upsert-current). */
 export function persistAll(
   conn: DatabaseSync,

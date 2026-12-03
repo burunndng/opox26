@@ -1,32 +1,41 @@
 import React, { useMemo } from 'react';
 import { Flame } from 'lucide-react';
-import { Item } from '../types.ts';
+import { Cluster, ConfusionPair, Item } from '../types.ts';
 import { SessionAttemptLog } from './ActivityRunner.tsx';
 
 /**
  * Session heat map (spec §9.11 / §11): where THIS block went wrong, shown
- * immediately after practicing so the next action is obvious. Cluster/pair
- * names are resolved from the items the session actually used (no global
- * lookups needed — the runner has no clusters prop in every mode).
+ * immediately after practicing so the next action is obvious.
  */
 interface SessionHeatMapProps {
   items: Item[];
   attemptLogs: SessionAttemptLog[];
+  clusters?: Cluster[];
+  confusionPairs?: ConfusionPair[];
   className?: string;
 }
 
 interface Row {
   key: string;
+  label: string;
   attempted: number;
   correct: number;
   accuracy: number;
 }
 
-export function SessionHeatMap({ items, attemptLogs, className = '' }: SessionHeatMapProps) {
+export function SessionHeatMap({
+  items,
+  attemptLogs,
+  clusters = [],
+  confusionPairs = [],
+  className = '',
+}: SessionHeatMapProps) {
   const { clusterRows, pairRows, calibrationDelta, total } = useMemo(() => {
     const byId = new Map(items.map((i) => [i.id, i]));
-    const clusters = new Map<string, Row>();
-    const pairs = new Map<string, Row>();
+    const clusterNames = new Map(clusters.map((c) => [c.id, c.name]));
+    const pairNames = new Map(confusionPairs.map((p) => [p.id, `${p.concept_a} vs ${p.concept_b}`]));
+    const clusterMap = new Map<string, Row>();
+    const pairMap = new Map<string, Row>();
     let confSum = 0;
     let graded = 0;
     let correct = 0;
@@ -37,16 +46,33 @@ export function SessionHeatMap({ items, attemptLogs, className = '' }: SessionHe
       correct += log.correct ? 1 : 0;
       confSum += log.confidence;
       graded += 1;
-      for (const [map, key] of [
-        [clusters, item.cluster_id],
-        [pairs, item.confusion_pair_id],
-      ] as Array<[Map<string, Row>, string | undefined]>) {
-        if (!key) continue;
-        const row = map.get(key) ?? { key, attempted: 0, correct: 0, accuracy: 0 };
+      if (item.cluster_id) {
+        const key = item.cluster_id;
+        const row = clusterMap.get(key) ?? {
+          key,
+          label: clusterNames.get(key) ?? key.replace(/^cluster_/, '').replace(/_/g, ' '),
+          attempted: 0,
+          correct: 0,
+          accuracy: 0,
+        };
         row.attempted += 1;
         if (log.correct) row.correct += 1;
         row.accuracy = Math.round((row.correct / row.attempted) * 100);
-        map.set(key, row);
+        clusterMap.set(key, row);
+      }
+      if (item.confusion_pair_id) {
+        const key = item.confusion_pair_id;
+        const row = pairMap.get(key) ?? {
+          key,
+          label: pairNames.get(key) ?? key.replace(/^pair_/, '').replace(/_/g, ' '),
+          attempted: 0,
+          correct: 0,
+          accuracy: 0,
+        };
+        row.attempted += 1;
+        if (log.correct) row.correct += 1;
+        row.accuracy = Math.round((row.correct / row.attempted) * 100);
+        pairMap.set(key, row);
       }
     }
 
@@ -54,12 +80,13 @@ export function SessionHeatMap({ items, attemptLogs, className = '' }: SessionHe
       Array.from(m.values()).sort((a, b) => a.accuracy - b.accuracy).slice(0, 4);
 
     return {
-      clusterRows: sortRows(clusters),
-      pairRows: sortRows(pairs),
-      calibrationDelta: graded > 0 ? Number((confSum / graded - correct / graded).toFixed(2)) : 0,
+      clusterRows: sortRows(clusterMap),
+      pairRows: sortRows(pairMap),
+      calibrationDelta:
+        graded > 0 ? Number((confSum / (graded * 3) - correct / graded).toFixed(2)) : 0,
       total: attemptLogs.length,
     };
-  }, [items, attemptLogs]);
+  }, [items, attemptLogs, clusters, confusionPairs]);
 
   if (total === 0 || (clusterRows.length === 0 && pairRows.length === 0)) return null;
 
@@ -77,9 +104,9 @@ export function SessionHeatMap({ items, attemptLogs, className = '' }: SessionHe
         </div>
         <span
           className={`text-[11px] font-mono px-2 py-0.5 rounded ${
-            calibrationDelta > 0.4 ? 'text-rose-300 bg-rose-950/40' : calibrationDelta < -0.3 ? 'text-sky-300 bg-sky-950/40' : 'text-slate-400 bg-[#121722]'
+            calibrationDelta > 0.25 ? 'text-rose-300 bg-rose-950/40' : calibrationDelta < -0.25 ? 'text-sky-300 bg-sky-950/40' : 'text-slate-400 bg-[#121722]'
           }`}
-          title="Confianza media menos acierto real. Positivo = sobreconfianza en este bloque."
+          title="Confianza media normalizada (0–1) menos acierto real (0–1). Positivo = sobreconfianza en este bloque."
         >
           Δ conf {calibrationDelta > 0 ? '+' : ''}{calibrationDelta}
         </span>
@@ -87,12 +114,12 @@ export function SessionHeatMap({ items, attemptLogs, className = '' }: SessionHe
 
       {clusterRows.length > 0 && (
         <div>
-          <p className="text-[10px] uppercase tracking-wider text-slate-500 mb-1.5">Clústeres tocados</p>
+          <p className="text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">Bloques temáticos tocados</p>
           <div className="space-y-1.5">
             {clusterRows.map((r) => (
               <div key={r.key} className="space-y-0.5">
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="text-slate-300 truncate max-w-[70%]" title={r.key}>{r.key}</span>
+                  <span className="text-slate-300 truncate max-w-[70%]" title={r.label}>{r.label}</span>
                   <span className="font-mono text-slate-400">{r.correct}/{r.attempted}</span>
                 </div>
                 <div className="h-1.5 bg-[#182030] rounded-full overflow-hidden">
@@ -106,7 +133,7 @@ export function SessionHeatMap({ items, attemptLogs, className = '' }: SessionHe
 
       {pairRows.length > 0 && (
         <div>
-          <p className="text-[10px] uppercase tracking-wider text-slate-500 mb-1.5">Pares discriminados</p>
+          <p className="text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">Pares discriminados</p>
           <div className="flex flex-wrap gap-1.5">
             {pairRows.map((r) => (
               <span
@@ -114,9 +141,9 @@ export function SessionHeatMap({ items, attemptLogs, className = '' }: SessionHe
                 className={`px-2 py-0.5 rounded text-[10px] font-mono ${
                   r.accuracy >= 80 ? 'bg-emerald-950/50 text-emerald-300' : r.accuracy >= 50 ? 'bg-amber-950/50 text-amber-300' : 'bg-rose-950/50 text-rose-300'
                 }`}
-                title={r.key}
+                title={r.label}
               >
-                {r.accuracy}%
+                {r.label} · {r.accuracy}%
               </span>
             ))}
           </div>

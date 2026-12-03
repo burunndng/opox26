@@ -34,7 +34,7 @@
 
 The app is a complete local-first implementation: P1–P6 are closed and the table below records verified behavior with its evidence. Historical phase notes are audit trail, not acceptance evidence.
 
-> **Próximos pasos:** latest session diary `docs/sessions/2026-12-02-whole-repo-audit.md` — auditoría estratégica completa (`docs/audit/2026-12-02-whole-repo-audit/REPORT.md`): priorizar trust & integrity antes de contenido nuevo: N1 endurecer backup import/restore (FIND-001 S1) + tests HTTP; N2 completar repair routing E10–E20 (FIND-002 S1); N3 unificar validación legacy/moderna (FIND-004); N4 CI mínimo lint/test/build (FIND-005). Después: descomponer ActivityRunner/ContentStudio y smoke Playwright. Pendientes previos: smoke visual UI, Tema 5 parte 2, Tema 17 arts. 84–104 (`docs/CONTENT-COVERAGE.md` §Tier B). Contenido cerrado hoy: Tema 10 lesson 2, 12 ítems `item-t10-51…62` (§1.26); diario `docs/sessions/2026-12-03-tema10-lesson2.md`.
+> **Próximos pasos:** latest session diary `docs/sessions/2026-12-03-audit-remediation-batch.md` — lote de remediación de la auditoría multidisciplinar 2026-12-03 commiteado (§1.27): seguridad 127.0.0.1, SRS acotado ≤90 días + graduación single-format, persistencia por entidad, calibración, Supuesto Práctico. **Abiertos:** N1 restoreData + test HTTP, N2 repair routing E10–E20, limpieza de `data/oposilab.db` (aprobación pendiente), Fase 3 WCAG/light mode. Auditoría whole-repo 2026-12-02 en `docs/audit/2026-12-02-whole-repo-audit/REPORT.md`. Pendientes previos: Tema 5 parte 2, Tema 17 arts. 84–104 (`docs/CONTENT-COVERAGE.md` §Tier B). Contenido cerrado hoy: Tema 10 lesson 2, 12 ítems `item-t10-51…62` (§1.26).
 > Diary entry = source of truth; update this pointer in the same commit as the next diary entry.
 
 | Area | Current status | Evidence / next focus |
@@ -145,9 +145,9 @@ Micro-lote (Tier B) para cerrar la fila «Ámbito subjetivo de la Ley 39/2015 (a
 
 ### 1.13 Verification Evidence (current verified baseline)
 
-- `npm run lint`: `tsc --noEmit` limpio (2026-11-27).
-- `npm test`: **430/430 en 57 suites** (41 ficheros `tests/*.test.ts`, 0 fallos, ~11 s, 2026-11-27).
-- `npm run build`: OK (2026-11-27, `vite build` + `esbuild server.ts` → `dist/server.cjs`; aviso no bloqueante de chunk >500 kB).
+- `npm run lint`: `tsc --noEmit` limpio (2026-12-03).
+- `npm test`: **435/435 en 58 suites** (42 ficheros `tests/*.test.ts`, 0 fallos, ~6 s, 2026-12-03).
+- `npm run build`: OK (2026-12-03, `vite build` + `esbuild server.ts` → `dist/server.cjs`; aviso no bloqueante de chunk >500 kB).
 - Contenido: `tests/seed-reconcile.test.ts` R1 confirma 817 sembrados / 817 elegibles; `tests/doc-freshness.test.ts` X1/X3 verdes (conteos y matriz alineados). Integridad de bancos/semillas y puertas de validación/a11y verdes en la suite completa.
 
 > **Nota histórica:** las verificaciones registradas en §1.3–§1.12, §1.14–§1.15 corresponden a sus fechas/lotes respectivos (p.ej. §1.15: 347/347 en 45 suites el 2026-11-11). Este apartado refleja la línea base verificada más reciente.
@@ -721,4 +721,28 @@ primera pasada (sin fugas `detectAnswerInStem`, ratio de longitud y rachas dentr
 `npm test` **435/435 en 58 suites**; `npm run build` OK (aviso no bloqueante de chunk >500 kB).
 Las puertas W5 (promotion gate) y V4 (validation warnings) confirman cero errores críticos en
 todo el banco sembrado, incluidos los 12 ítems nuevos.
+
+### 1.27 Engineering — audit remediation batch committed (2026-12-03)
+
+Reviewed and committed the accumulated remediation WIP left by the previous session after the
+multi-disciplinary audit of 2026-12-03 (37 files, all P0 diffs inspected hunk by hunk):
+`127.0.0.1` bind + localhost-only CORS; SRS `MAX_INTERVAL_DAYS = 90` with the
+`interval × 2.2 × stability` double-compounding removed in `db.ts` and `schedulerShadow.ts`;
+E8 `open → repairing → repaired` advancement; single-format graduation fallback (unblocks
+`require_two_formats_for_graduation` deadlock, new tests G5/G6); per-entity SQLite transactions
+on hot paths instead of full `persistAll`; normalized `calibrationDelta` + real cluster labels;
+`ContentStudio` edit preservation; keyboard/session guards in `ActivityRunner` (no Mode A→B
+double-ask, `attemptLogs` serialization, navbar-wipe fix); lazy Firebase (ADR-5) and lazy
+`SupuestoPracticoRunner`; Tema 15/16 clusters/pairs + Tema 7 `topic_id` backfill; `topicStats`
+aligned with `ReviewSchedule`; validator ratio 1.65→1.25; new **Supuesto Práctico** mode
+(`src/data/supuestosPracticos.ts`, `SupuestoPracticoRunner`, `tests/supuestos-and-audit-fixes`);
+`.gitignore` agent-scratch exclusions; `doc-freshness` reduced to X1/X3; stale 430/57/41 prose
+baselines synced to **435/58/42** (README, CODEBASE, ACCEPTANCE c22/Playwright, §1.13, guardian/PM
+briefs). Diary: `docs/sessions/2026-12-03-audit-remediation-batch.md`.
+
+**Open (not in this batch):** N1/FIND-001 `restoreData` validation + HTTP test; N2/FIND-002
+`repairRouting` E10–E20; live `data/oposilab.db` synthetic-row cleanup (needs user approval);
+audit Phase 3 (WCAG AA, light mode, optgroup, landing).
+
+**Verificación:** `npm run lint` limpio; `npm test` **435/435 en 58 suites**; `npm run build` OK.
 

@@ -36,8 +36,11 @@ import {
   seedTopicTema15,
   seedTopicTema16,
   seedSourceChunksTema15,
+  seedClustersTema15,
+  seedConfusionPairsTema15,
   seedItemsTema15,
   seedItemsTema16Extra,
+  enrichTema15Item,
 } from './seedDataTema15.ts';
 import {
   seedItemsTema15Extra,
@@ -277,7 +280,21 @@ const seedClustersTema7: Cluster[] = [
   }
 ];
 
-export const seedClusters: Cluster[] = [...seedClustersTema7, ...seedClustersTema1, ...seedClustersTema3, ...seedClustersTema8, ...seedClustersTema8IP, ...seedClustersTema3General, ...seedClustersTema9, ...seedClustersTema4, ...seedClustersTema10, ...seedClustersTema4General, ...seedClustersTema5General, ...seedClustersTema17General];
+export const seedClusters: Cluster[] = [
+  ...seedClustersTema7.map((c) => ({ ...c, topic_id: c.topic_id ?? 'topic_seguridad_social_tema_7' })),
+  ...seedClustersTema1,
+  ...seedClustersTema3,
+  ...seedClustersTema8,
+  ...seedClustersTema8IP,
+  ...seedClustersTema15,
+  ...seedClustersTema3General,
+  ...seedClustersTema9,
+  ...seedClustersTema4,
+  ...seedClustersTema10,
+  ...seedClustersTema4General,
+  ...seedClustersTema5General,
+  ...seedClustersTema17General,
+];
 
 const seedConfusionPairsTema7: ConfusionPair[] = [
   {
@@ -527,11 +544,12 @@ const seedConfusionPairsTema7: ConfusionPair[] = [
 ];
 
 export const seedConfusionPairs: ConfusionPair[] = [
-  ...seedConfusionPairsTema7,
+  ...seedConfusionPairsTema7.map((p) => ({ ...p, topic_id: p.topic_id ?? 'topic_seguridad_social_tema_7' })),
   ...seedConfusionPairsTema1,
   ...seedConfusionPairsTema3,
   ...seedConfusionPairsTema8,
   ...seedConfusionPairsTema8IP,
+  ...seedConfusionPairsTema15,
   ...seedConfusionPairsTema3General,
   ...seedConfusionPairsTema9,
   ...seedConfusionPairsTema4,
@@ -6646,8 +6664,8 @@ export const seedItems: Item[] = rebalanceCanonicalMcqOptions([
   // Tema 15/16 general — gap audit against the "Tema 15 general" source folder
   // (2026-11-10): 40 Ley 40/2015 items + 11 Ley 39/2015 items, appended last
   // for the same canonical-position reason as above.
-  ...seedItemsTema15Extra,
-  ...seedItemsTema16Extra2,
+  ...seedItemsTema15Extra.map(enrichTema15Item),
+  ...seedItemsTema16Extra2.map(enrichTema15Item),
   // Tema 3 parte 3 — efectos de actos indebidos y devolución de cuotas
   // (2026-11-11 gap audit, arts. 57-62 RIA), appended last for the same
   // canonical-position reason as above.

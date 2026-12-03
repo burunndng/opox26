@@ -66,11 +66,12 @@ export function computeShadowDecision(
     return { intervalDays: 0, state: 'learning', retrievability: r, graduation: null };
   }
 
+  const MAX_INTERVAL_DAYS = 90;
   const consecutive = ctx.usedHint
     ? 0
     : (scheduleBefore.consecutive_correct_sessions ?? 0) + 1;
   const confidenceBonus = ctx.confidence === 3 ? 1.35 : ctx.confidence === 2 ? 1.15 : 1.0;
-  const stability = Math.max(1.0, stabilityBefore * (ctx.usedHint ? 1.05 : confidenceBonus));
+  const stability = Math.min(MAX_INTERVAL_DAYS, Math.max(1.0, stabilityBefore * (ctx.usedHint ? 1.05 : confidenceBonus)));
 
   let intervalDays: number;
   let state: ReviewSchedule['state'];
@@ -81,10 +82,11 @@ export function computeShadowDecision(
     intervalDays = consecutive === 1 ? 1 : 3;
     state = 'review';
   } else if (scheduleBefore.state === 'review') {
-    intervalDays = Math.max(4, (scheduleBefore.interval_days || 0) * 2.2 * stability);
+    const multiplier = ctx.confidence === 3 ? 2.2 : ctx.confidence === 2 ? 1.8 : 1.3;
+    intervalDays = Math.min(MAX_INTERVAL_DAYS, Math.max(4, Math.round((scheduleBefore.interval_days || 3) * multiplier)));
     state = 'review';
   } else {
-    intervalDays = Math.max(30, (scheduleBefore.interval_days || 0) * 1.8);
+    intervalDays = Math.min(MAX_INTERVAL_DAYS, Math.max(30, Math.round((scheduleBefore.interval_days || 21) * 1.6)));
     state = scheduleBefore.state;
   }
 

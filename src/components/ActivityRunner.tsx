@@ -230,6 +230,7 @@ interface ActivityRunnerProps {
   };
   initialBaremoPenalty?: number;
   initialSessionId?: string;
+  initialAttemptLogs?: SessionAttemptLog[];
   /** Lookups for the pretest diagnostic map (spec §9.1) */
   clusters?: Cluster[];
   confusionPairs?: ConfusionPair[];
@@ -250,6 +251,7 @@ export const ActivityRunner: React.FC<ActivityRunnerProps> = ({
   initialResults,
   initialBaremoPenalty,
   initialSessionId,
+  initialAttemptLogs,
   clusters,
   confusionPairs,
   onLaunchRepair,
@@ -274,7 +276,11 @@ export const ActivityRunner: React.FC<ActivityRunnerProps> = ({
   }, [baremoPenalty]);
 
   // Metacognitive & tactical risk attempt history
-  const [attemptLogs, setAttemptLogs] = useState<SessionAttemptLog[]>([]);
+  const [attemptLogs, setAttemptLogs] = useState<SessionAttemptLog[]>(initialAttemptLogs ?? []);
+  const attemptLogsRef = useRef(attemptLogs);
+  useEffect(() => {
+    attemptLogsRef.current = attemptLogs;
+  }, [attemptLogs]);
 
   // Consecutive correct streak derived from attemptLogs tail (Mode B)
   // ANTI-GAMBLE CALIBRATION: only counts answers with confidence >= 2 to prevent
@@ -312,6 +318,10 @@ export const ActivityRunner: React.FC<ActivityRunnerProps> = ({
   // 'confidence' -> answer selected, rating confidence (0-3)
   // 'feedback' -> showing explanatory feedback & distractor analysis
   const [stage, setStage] = useState<'cover' | 'answering' | 'confidence' | 'feedback'>('cover');
+  const stageRef = useRef(stage);
+  useEffect(() => {
+    stageRef.current = stage;
+  }, [stage]);
 
   // Hint state
   const [isHintOpen, setIsHintOpen] = useState(false);
@@ -680,16 +690,25 @@ export const ActivityRunner: React.FC<ActivityRunnerProps> = ({
       return;
     }
 
+    // If paused on 'feedback', the current item has already been graded:
+    // resume at the next item (or skip saving if it was the final item).
+    const resumedIndex =
+      stageRef.current === 'feedback' ? currentRunnerIndex + 1 : currentRunnerIndex;
+    if (resumedIndex >= currentRunnerItems.length) {
+      return;
+    }
+
     const stateToSave: SavedSessionState = {
       version: 1,
       id: sessionIdRef.current,
       saved_at: new Date().toISOString(),
       mode: modeRef.current,
       title: titleRef.current,
-      currentIndex: currentRunnerIndex,
+      currentIndex: resumedIndex,
       items: currentRunnerItems,
       baremoPenalty: baremoPenaltyRef.current,
       sessionResults: currentResults,
+      attemptLogs: attemptLogsRef.current,
     };
 
     try {
@@ -843,22 +862,31 @@ export const ActivityRunner: React.FC<ActivityRunnerProps> = ({
 
   useEffect(() => {
     if (!currentItem) return;
-    const isNew = isItemBrandNew || fsrsInfo.state === 'new';
-    const hasLapses = (fsrsInfo.lapses || 0) >= 2;
-    // Mode A gates ALL modes — first encounter must never open cold regardless of runner mode.
-    // Exception: pretest is a diagnostic scan with no prior encoding step by design.
-    const shouldEncode = (isNew || hasLapses) && mode !== 'pretest';
+    // Never trap standard sessions in a Mode A → immediate Mode B double-ask on the same item.
+    // Mode A only activates for explicit multi-lapse remediation inside 'repair' mode.
+    const hasRepeatedLapses = (fsrsInfo.lapses || 0) >= 2;
+    const shouldEncode = mode === 'repair' && hasRepeatedLapses;
     setShowModeA(shouldEncode);
-  }, [currentIndex, currentItem, mode, isItemBrandNew, fsrsInfo.state, fsrsInfo.lapses]);
+  }, [currentIndex, currentItem, mode, fsrsInfo.lapses]);
 
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (pendingAttempt || isRecordingRef.current) return;
+      if (
+        pendingAttempt ||
+        isRecordingRef.current ||
+        showModeA ||
+        sessionComplete ||
+        isSaveModalOpen ||
+        e.repeat
+      ) {
+        return;
+      }
       const target = e.target as HTMLElement;
       if (
-        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') &&
-        e.key !== 'Enter'
+        target.tagName === 'SELECT' ||
+        ((target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') &&
+          e.key !== 'Enter')
       ) {
         return;
       }
@@ -916,6 +944,9 @@ export const ActivityRunner: React.FC<ActivityRunnerProps> = ({
     hasPositionalOptionShortcuts,
     keyboardOptions,
     pendingAttempt,
+    showModeA,
+    sessionComplete,
+    isSaveModalOpen,
   ]);
 
   // Handle Hint trigger
@@ -1485,7 +1516,14 @@ export const ActivityRunner: React.FC<ActivityRunnerProps> = ({
           )}
 
           {/* Session heat map: where this block went wrong (spec §9.11/§11) */}
-          {mode !== 'pretest' && <SessionHeatMap items={items} attemptLogs={attemptLogs} />}
+          {mode !== 'pretest' && (
+            <SessionHeatMap
+              items={items}
+              attemptLogs={attemptLogs}
+              clusters={clusters}
+              confusionPairs={confusionPairs}
+            />
+          )}
 
           {/* Pretest Diagnostic Map (spec §9.1): strong/weak clusters, confusion pairs, focus */}
           {mode === 'pretest' && (
@@ -1576,10 +1614,12 @@ export const ActivityRunner: React.FC<ActivityRunnerProps> = ({
               }, () => {
                 isRecordingRef.current = false;
                 setShowModeA(false);
+                handleNextItem();
               });
             return;
           }
           setShowModeA(false);
+          handleNextItem();
         }}
         onExit={() => {
           saveSession();

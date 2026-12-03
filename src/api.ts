@@ -280,6 +280,10 @@ export const api = {
     return request<any>(url);
   },
 
+  async getReviewSchedules() {
+    return request<any[]>('/api/schedule/list');
+  },
+
   async getDueQueue(limit = 20, topicId?: string): Promise<Item[]> {
     const url = topicId
       ? `/api/schedule/due-queue?limit=${limit}&topic_id=${topicId}`

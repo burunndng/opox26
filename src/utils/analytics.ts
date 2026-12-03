@@ -221,14 +221,14 @@ export function fragileIndices(attempts: ActivityAttempt[]): FragileIndices {
   const luckyCorrect = graded.filter((a) => a.correct && a.confidence <= 1).length;
   const confidentWrong = graded.filter((a) => !a.correct && a.confidence === 3).length;
   const n = graded.length || 1;
-  const avgConf = graded.reduce((s, a) => s + a.confidence, 0) / n;
+  const avgConfNorm = graded.reduce((s, a) => s + a.confidence, 0) / (n * 3);
   const acc = graded.filter((a) => a.correct).length / n;
   return {
     fragileKnowledgeIndex: Math.round((luckyCorrect / n) * 100),
     misconceptionIndex: Math.round((confidentWrong / n) * 100),
     luckyCorrect,
     confidentWrong,
-    calibrationDelta: Number((avgConf - acc).toFixed(2)),
+    calibrationDelta: Number((avgConfNorm - acc).toFixed(2)),
   };
 }
 
@@ -260,14 +260,14 @@ export function calibrationAlerts(
       message: `Muchos aciertos con confianza baja (${indices.luckyCorrect}): reconocimiento afortunado, no dominio. Repara con cover-and-generate.`,
     });
   }
-  if (indices.calibrationDelta > 0.6) {
+  if (indices.calibrationDelta > 0.25) {
     alerts.push({
       code: 'overcalibration_delta',
       severity: 'warning',
       message: `Sesgo de confianza +${indices.calibrationDelta}: tu certeza-media excede tu tasa de acierto real.`,
     });
   }
-  if (indices.calibrationDelta < -0.3) {
+  if (indices.calibrationDelta < -0.25) {
     alerts.push({
       code: 'undercalibration_delta',
       severity: 'info',
@@ -343,9 +343,11 @@ const MATRIX_RULES: Record<
 export function buildConfusionMatrices(
   errors: ErrorLog[],
   items: Item[],
-  attempts: ActivityAttempt[]
+  attempts: ActivityAttempt[],
+  clusters: Cluster[] = []
 ): AnalyticsSnapshot['matrices'] {
   const byId = new Map(items.map((i) => [i.id, i]));
+  const clusterNames = new Map(clusters.map((c) => [c.id, c.name]));
   const attemptsByItem = attempts.reduce<Record<string, { total: number; correct: number }>>((acc, a) => {
     const e = (acc[a.item_id] ??= { total: 0, correct: 0 });
     e.total += 1;
@@ -374,7 +376,7 @@ export function buildConfusionMatrices(
     }
     out[kind] = Array.from(rows.entries()).map(([key, v]) => ({
       key,
-      label: key,
+      label: key === 'sin_cluster' ? 'Sin clúster' : (clusterNames.get(key) ?? key),
       errors: v.errors,
       attempts: v.total,
       accuracy: v.total > 0 ? Math.round((v.correct / v.total) * 100) : 0,
@@ -521,7 +523,7 @@ export function buildAnalyticsSnapshot(input: AnalyticsInput): AnalyticsSnapshot
   return {
     heatmaps,
     calibration: { levels, alerts, indices },
-    matrices: buildConfusionMatrices(input.errors, input.items, input.attempts),
+    matrices: buildConfusionMatrices(input.errors, input.items, input.attempts, input.clusters),
     srs: srsStats(input.items, input.attempts, input.schedules),
     effectiveness: activityEffectiveness(input.attempts),
     quality: contentQuality(input.items),

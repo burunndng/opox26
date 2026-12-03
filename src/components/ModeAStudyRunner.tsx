@@ -150,6 +150,27 @@ export const ModeAStudyRunner: React.FC<ModeAStudyRunnerProps> = ({
     onCompleted({ success, item });
   };
 
+  // Keyboard support: 1-4 to pick an option, Enter/Space to advance once answered
+  React.useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.repeat) return;
+      const target = e.target as HTMLElement | null;
+      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+      if (selectedOption === null && ['1', '2', '3', '4'].includes(e.key)) {
+        const opt = options[parseInt(e.key, 10) - 1];
+        if (opt) {
+          e.preventDefault();
+          handleSelectOption(opt.id);
+        }
+      } else if (selectedOption !== null && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        handleAdvanceModeA(Boolean(checkedResult));
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedOption, options, checkedResult, item]);
+
   const isLastInQueue = queueIndex !== undefined && queueTotal !== undefined
     ? queueIndex + 1 >= queueTotal
     : false;
@@ -162,12 +183,12 @@ export const ModeAStudyRunner: React.FC<ModeAStudyRunnerProps> = ({
           {isRemediation ? (
             <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold shadow-xs">
               <RotateCcw className="w-3.5 h-3.5 text-amber-400" />
-              <span>🔁 REMEDIACIÓN EN LOTE · Fallos: {lapseCount || 2}</span>
+              <span>REMEDIACIÓN · Fallos previos: {lapseCount || 2}</span>
             </span>
           ) : (
             <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/30 font-medium">
               <BookOpen className="w-3.5 h-3.5" />
-              <span>📖 LOTE MODO A · Aprendizaje Previo</span>
+              <span>Aprendizaje previo</span>
             </span>
           )}
           <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#182030] text-slate-300 text-[11px] font-mono">

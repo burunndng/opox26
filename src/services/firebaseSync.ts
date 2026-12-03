@@ -1,29 +1,18 @@
-import {
-  doc,
-  setDoc,
-  getDoc,
-  getDocs,
-  collection,
-  query,
-  where,
-  deleteDoc,
-  writeBatch,
-} from 'firebase/firestore';
-import { db, handleFirestoreError, OperationType } from '../firebase';
-import { ReviewSchedule, ActivityAttempt, ErrorLog } from '../types';
+import { getFirebaseRuntime, handleFirestoreError, isFirebaseConfigured, OperationType } from '../firebase';
+import { ReviewSchedule, ErrorLog } from '../types';
 
-/**
- * Saves a review schedule to Firestore for cross-session & cross-device persistence.
- */
 export async function syncReviewScheduleToCloud(
   userId: string,
   schedule: ReviewSchedule
 ): Promise<void> {
-  if (!userId || !schedule.item_id) return;
+  if (!isFirebaseConfigured || !userId || !schedule.item_id) return;
+  const rt = await getFirebaseRuntime();
+  if (!rt) return;
   const path = `users/${userId}/reviewSchedules/${schedule.item_id}`;
 
   try {
-    const docRef = doc(db, 'users', userId, 'reviewSchedules', schedule.item_id);
+    const { doc, setDoc } = await import('firebase/firestore');
+    const docRef = doc(rt.db, 'users', userId, 'reviewSchedules', schedule.item_id);
     await setDoc(
       docRef,
       {
@@ -50,18 +39,17 @@ export async function syncReviewScheduleToCloud(
   }
 }
 
-/**
- * Loads all review schedules from Firestore for the given user.
- */
 export async function fetchUserReviewSchedulesFromCloud(
   userId: string
 ): Promise<Record<string, ReviewSchedule>> {
-  if (!userId) return {};
+  if (!isFirebaseConfigured || !userId) return {};
+  const rt = await getFirebaseRuntime();
+  if (!rt) return {};
   const path = `users/${userId}/reviewSchedules`;
 
   try {
-    const colRef = collection(db, 'users', userId, 'reviewSchedules');
-    const snapshot = await getDocs(colRef);
+    const { collection, getDocs } = await import('firebase/firestore');
+    const snapshot = await getDocs(collection(rt.db, 'users', userId, 'reviewSchedules'));
     const schedules: Record<string, ReviewSchedule> = {};
 
     snapshot.forEach((docSnap) => {
@@ -97,20 +85,19 @@ export async function fetchUserReviewSchedulesFromCloud(
   }
 }
 
-/**
- * Saves an error log entry to Firestore.
- */
 export async function syncErrorLogToCloud(
   userId: string,
   errorLog: ErrorLog
 ): Promise<void> {
-  if (!userId || !errorLog.id) return;
+  if (!isFirebaseConfigured || !userId || !errorLog.id) return;
+  const rt = await getFirebaseRuntime();
+  if (!rt) return;
   const path = `users/${userId}/errorLogs/${errorLog.id}`;
 
   try {
-    const docRef = doc(db, 'users', userId, 'errorLogs', errorLog.id);
+    const { doc, setDoc } = await import('firebase/firestore');
     await setDoc(
-      docRef,
+      doc(rt.db, 'users', userId, 'errorLogs', errorLog.id),
       {
         userId,
         itemId: errorLog.item_id,
@@ -133,18 +120,17 @@ export async function syncErrorLogToCloud(
   }
 }
 
-/**
- * Loads all error logs from Firestore for the given user.
- */
 export async function fetchUserErrorLogsFromCloud(
   userId: string
 ): Promise<ErrorLog[]> {
-  if (!userId) return [];
+  if (!isFirebaseConfigured || !userId) return [];
+  const rt = await getFirebaseRuntime();
+  if (!rt) return [];
   const path = `users/${userId}/errorLogs`;
 
   try {
-    const colRef = collection(db, 'users', userId, 'errorLogs');
-    const snapshot = await getDocs(colRef);
+    const { collection, getDocs } = await import('firebase/firestore');
+    const snapshot = await getDocs(collection(rt.db, 'users', userId, 'errorLogs'));
     const logs: ErrorLog[] = [];
 
     snapshot.forEach((docSnap) => {
@@ -175,9 +161,6 @@ export async function fetchUserErrorLogsFromCloud(
   }
 }
 
-/**
- * Saves active session state to Firestore for cross-session resumption.
- */
 export async function syncActiveSessionToCloud(
   userId: string,
   sessionState: {
@@ -189,13 +172,15 @@ export async function syncActiveSessionToCloud(
     isCompleted: boolean;
   }
 ): Promise<void> {
-  if (!userId || !sessionState.sessionId) return;
+  if (!isFirebaseConfigured || !userId || !sessionState.sessionId) return;
+  const rt = await getFirebaseRuntime();
+  if (!rt) return;
   const path = `users/${userId}/activeSessions/${sessionState.sessionId}`;
 
   try {
-    const docRef = doc(db, 'users', userId, 'activeSessions', sessionState.sessionId);
+    const { doc, setDoc } = await import('firebase/firestore');
     await setDoc(
-      docRef,
+      doc(rt.db, 'users', userId, 'activeSessions', sessionState.sessionId),
       {
         userId,
         sessionType: sessionState.sessionType,
@@ -212,19 +197,18 @@ export async function syncActiveSessionToCloud(
   }
 }
 
-/**
- * Clears active session state on completion.
- */
 export async function clearActiveSessionFromCloud(
   userId: string,
   sessionId: string
 ): Promise<void> {
-  if (!userId || !sessionId) return;
+  if (!isFirebaseConfigured || !userId || !sessionId) return;
+  const rt = await getFirebaseRuntime();
+  if (!rt) return;
   const path = `users/${userId}/activeSessions/${sessionId}`;
 
   try {
-    const docRef = doc(db, 'users', userId, 'activeSessions', sessionId);
-    await deleteDoc(docRef);
+    const { doc, deleteDoc } = await import('firebase/firestore');
+    await deleteDoc(doc(rt.db, 'users', userId, 'activeSessions', sessionId));
   } catch (err) {
     handleFirestoreError(err, OperationType.DELETE, path);
   }

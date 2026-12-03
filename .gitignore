@@ -12,3 +12,9 @@ data/oposilab.db
 data/oposilab.db-shm
 data/oposilab.db-wal
 data/*.migrated.bak
+data/*.audit-backup-*
+
+# Local AI agent scratch/session artifacts
+.commandcode/
+.superpowers/
+command-code-session-*.html

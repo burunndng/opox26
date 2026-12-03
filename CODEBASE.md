@@ -1,6 +1,6 @@
 # CODEBASE.md — OposiLab MCQ Trainer
 
-> Resumen de descubrimiento actualizado el 2026-11-27 desde HEAD `879859f`. Fuentes: `README.md`, `AGENTS.md`, `package.json`, `opencode.json`, `.opencode/agent/*`, `server.ts`, `implementation_plan.md`, `docs/SPEC.md`, `docs/ACCEPTANCE.md`, `docs/CONTENT-COVERAGE.md`, `docs/sessions/`, árbol de `src/`, `server/`, `tests/`, `scripts/`, `docs/design/` y `git log`.
+> Resumen de descubrimiento actualizado el 2026-12-03. Fuentes: `README.md`, `AGENTS.md`, `package.json`, `opencode.json`, `.opencode/agent/*`, `server.ts`, `implementation_plan.md`, `docs/SPEC.md`, `docs/ACCEPTANCE.md`, `docs/CONTENT-COVERAGE.md`, `docs/sessions/`, árbol de `src/`, `server/`, `tests/`, `scripts/`, `docs/design/` y `git log`.
 >
 > No sustituye a `docs/SPEC.md` (comportamiento), `docs/ACCEPTANCE.md` (evidencia) ni `docs/CONTENT-COVERAGE.md` (cobertura). Ante contradicción de stack, manda el código y `AGENTS.md`.
 
@@ -23,7 +23,7 @@
 | Verificar | `npm run lint` (= `tsc --noEmit`), `npm test`, `npm run build`; `npm start` sirve `dist/` sin `NODE_ENV` |
 | Aislamiento | `OPOSILAB_DATA_DIR`, `OPOSILAB_OFFLINE=1`, `isolateDataDir()` en tests que tocan `server/db.ts` |
 
-**Verificado en HEAD `d1c0d2d` (Task 3, 2026-11-27):** lint limpio; `npm test` **430/430 en 57 suites**, 41 ficheros `*.test.ts`; build OK con aviso no bloqueante de chunk >500 kB. Smoke aislado: PDF válido 200 y corrupto 422 con `fallback:'paste'`.
+**Verificado en 2026-12-03:** lint limpio (`tsc --noEmit`); `npm test` **435/435 en 58 suites**; `npm run build` OK (`dist/assets/index-*.js` = `490.5 kB` tras code-splitting y Firebase opt-in). Smoke aislado: PDF válido 200 y corrupto 422 con `fallback:'paste'`.
 
 ## 3. Mapa de módulos
 
@@ -43,7 +43,7 @@
 - Sync Firebase opcional y opt-in; SQLite local sigue siendo la fuente de verdad.
 
 ### Tests y tooling
-- 41 ficheros: `oposilab`, `sqlite`, `sqlite-migrations`, `pipeline` (smoke de producción), `content-set-save`, `srs-graduation`, `seed-*`, `topic-counts`, `topic-blocks`, `topic-block-selectors`, `doc-freshness`, `modal-a11y`, `form-labeling`, `renderer-coverage`, `tema*-bank`, etc.
+- 42 ficheros: `oposilab`, `sqlite`, `sqlite-migrations`, `pipeline` (smoke de producción), `content-set-save`, `srs-graduation`, `seed-*`, `topic-counts`, `topic-blocks`, `topic-block-selectors`, `doc-freshness`, `modal-a11y`, `form-labeling`, `renderer-coverage`, `supuestos-and-audit-fixes`, `tema*-bank`, etc.
 - `opencode.json` define `default_agent: oposilab-pm` y los agentes `oposilab-pm`, `oposilab-guardian` y `oposilab-editor`; plugin local `.opencode/plugins/oposilab-handoff` y comando `/handoff`.
 
 ## 4. Datos y persistencia

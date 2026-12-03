@@ -79,18 +79,39 @@ describe('Phase D: calibration', () => {
     assert.ok(alerts.some((a) => a.code === 'lucky_guessing'));
   });
 
-  test('D4. Fragile vs misconception indices are complementary', () => {
+  test('D4. Fragile vs misconception indices are complementary and normalized to 0..1', () => {
     const attempts = [
-      mkAttempt('a', { confidence: 0, correct: true }),  // lucky
-      mkAttempt('b', { confidence: 3, correct: false }), // misconception
-      mkAttempt('c', { confidence: 2, correct: true }),
-      mkAttempt('d', { confidence: 2, correct: true }),
+      mkAttempt('a', { confidence: 0, correct: true }),  // lucky (0/3)
+      mkAttempt('b', { confidence: 3, correct: false }), // misconception (3/3)
+      mkAttempt('c', { confidence: 3, correct: false }), // misconception (3/3)
+      mkAttempt('d', { confidence: 2, correct: true }),  // (2/3)
     ];
     const idx = fragileIndices(attempts);
     assert.equal(idx.luckyCorrect, 1);
-    assert.equal(idx.confidentWrong, 1);
+    assert.equal(idx.confidentWrong, 2);
     assert.ok(idx.fragileKnowledgeIndex > 0 && idx.misconceptionIndex > 0);
-    assert.ok(idx.calibrationDelta > 0, 'conf-3 miss among 4 attempts => overconfident overall');
+    // avgConfNorm = (0+3+3+2)/12 = 0.67, acc = 2/4 = 0.50 => +0.17 overconfident
+    assert.ok(idx.calibrationDelta > 0, 'two conf-3 misses among 4 attempts => overconfident overall');
+  });
+
+  test('D4b. 100% accuracy at maximum confidence yields 0.00 calibrationDelta and zero overconfidence alerts', () => {
+    const perfect = Array.from({ length: 10 }, (_, i) =>
+      mkAttempt(`p${i}`, { confidence: 3, correct: true })
+    );
+    const levels = calibrationLevels(perfect);
+    const idx = fragileIndices(perfect);
+    assert.equal(idx.calibrationDelta, 0, '100% accurate at conf 3 must be perfectly calibrated (0.00)');
+    const alerts = calibrationAlerts(
+      levels,
+      idx,
+      { byCluster: [], byPair: [], byTopic: [], byLegalBasis: [], byAtomType: [] },
+      []
+    );
+    assert.equal(
+      alerts.some((a) => a.code === 'overcalibration_delta' || a.code === 'overconfident_global'),
+      false,
+      'perfect confident learner must not trigger overconfidence alerts'
+    );
   });
 });
 

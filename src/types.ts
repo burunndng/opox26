@@ -457,6 +457,30 @@ export type ItemStudyLifecycleState =
   | 'failed_in_modo_b'
   | 'needs_remediation';
 
+export interface CaseVignetteQuestion {
+  id: string;
+  number: number;
+  stem: string;
+  options: MCQOption[];
+  legal_basis: string;
+  rule_statement: string;
+  why_correct: string;
+  corrective_rule: string;
+}
+
+export interface CaseVignette {
+  id: string;
+  title: string;
+  subtitle: string;
+  topic_ids: string[];
+  legal_scope: string;
+  time_budget_minutes: number;
+  dossier_title: string;
+  dossier_paragraphs: string[];
+  key_facts: Array<{ label: string; value: string }>;
+  questions: CaseVignetteQuestion[];
+}
+
 export interface SavedSessionState {
   version: number;
   id: string;
@@ -473,6 +497,14 @@ export interface SavedSessionState {
     total: number;
     confidences: number[];
   };
+  attemptLogs?: Array<{
+    itemId: string;
+    correct: boolean;
+    blank?: boolean;
+    confidence: number;
+    pointsEarned?: number;
+    trapType?: TrapType | string;
+  }>;
   phase?: 'modo_a_batch' | 'batch_transition' | 'modo_b_batch';
   modoAQueue?: Item[];
   modoAIndex?: number;

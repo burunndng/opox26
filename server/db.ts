@@ -32,7 +32,19 @@ import {
 } from './seedData.ts';
 import { seedItemsRetrieval } from './seedDataRetrieval.ts';
 import { defaultDbPath, legacyJsonPath, openDatabase } from './sqlite/connection.ts';
-import { loadAll, migrateJsonToSqlite, persistAll } from './sqlite/persist.ts';
+import {
+  loadAll,
+  migrateJsonToSqlite,
+  persistAll,
+  persistAttemptTransaction,
+  persistSavedSessionStateRow,
+  persistErrorLogRow,
+  persistSessionRow,
+  persistSettingsRows,
+  persistItemRow,
+  deleteItemRows,
+  persistScheduleRow,
+} from './sqlite/persist.ts';
 import { defaultSettings } from './sqlite/defaults.ts';
 import { computeShadowDecision, shadowEnabled } from './schedulerShadow.ts';
 import { DatabaseSync } from 'node:sqlite';
@@ -346,10 +358,14 @@ class LocalDatabase {
     this.saveSync();
   }
 
+  private ensureConn(): DatabaseSync {
+    if (!this.conn) this.conn = openDatabase(dbFile());
+    return this.conn;
+  }
+
   private saveSync(throwOnError = false) {
     try {
-      if (!this.conn) this.conn = openDatabase(dbFile());
-      persistAll(this.conn, this.data);
+      persistAll(this.ensureConn(), this.data);
     } catch (err) {
       console.error('Failed to persist database (SQLite):', err);
       if (throwOnError) throw err;
@@ -363,7 +379,11 @@ class LocalDatabase {
 
   public updateSettings(settings: Partial<AppSettings>): AppSettings {
     this.data.settings = { ...this.data.settings, ...settings };
-    this.saveSync();
+    try {
+      persistSettingsRows(this.ensureConn(), this.data.settings);
+    } catch (err) {
+      console.error('Failed to persist settings (SQLite):', err);
+    }
     return this.data.settings;
   }
 
@@ -650,7 +670,7 @@ class LocalDatabase {
     this.data.items.push(newItem);
 
     // Create default review schedule
-    this.data.reviewSchedules.push({
+    const defaultSchedule: ReviewSchedule = {
       id: `sched-${newItem.id}`,
       item_id: newItem.id,
       state: 'new',
@@ -663,9 +683,14 @@ class LocalDatabase {
       consecutive_correct_sessions: 0,
       formats_completed: [],
       priority_score: (newItem.difficulty ?? 3) * 10,
-    });
+    };
+    this.data.reviewSchedules.push(defaultSchedule);
 
-    this.saveSync();
+    try {
+      persistItemRow(this.ensureConn(), newItem, defaultSchedule);
+    } catch (err) {
+      console.error('Failed to persist created item (SQLite):', err);
+    }
     return newItem;
   }
 
@@ -677,7 +702,11 @@ class LocalDatabase {
       ...updates,
       updated_at: new Date().toISOString(),
     };
-    this.saveSync();
+    try {
+      persistItemRow(this.ensureConn(), this.data.items[idx]);
+    } catch (err) {
+      console.error('Failed to persist updated item (SQLite):', err);
+    }
     return this.data.items[idx];
   }
 
@@ -687,7 +716,11 @@ class LocalDatabase {
     this.data.reviewSchedules = this.data.reviewSchedules.filter((s) => s.item_id !== id);
     this.data.errorLogs = this.data.errorLogs.filter((e) => e.item_id !== id);
     if (this.data.items.length !== prev) {
-      this.saveSync();
+      try {
+        deleteItemRows(this.ensureConn(), id);
+      } catch (err) {
+        console.error('Failed to delete item (SQLite):', err);
+      }
       return true;
     }
     return false;
@@ -726,7 +759,13 @@ class LocalDatabase {
       this.data.reviewSchedules.push(sched);
     }
     Object.assign(sched, updates);
-    if (persist) this.saveSync();
+    if (persist) {
+      try {
+        persistScheduleRow(this.ensureConn(), sched);
+      } catch (err) {
+        console.error('Failed to persist review schedule (SQLite):', err);
+      }
+    }
     return sched;
   }
 
@@ -849,15 +888,16 @@ class LocalDatabase {
           sched.difficulty = Math.min(10.0, (sched.difficulty || 5) + 0.3);
         }
 
-        // Adjust ease & stability
+        // Adjust ease & stability (bounded to exam horizon)
+        const MAX_INTERVAL_DAYS = 90;
         let bonus = confidence === 3 ? 1.35 : confidence === 2 ? 1.15 : 1.0;
         if (usedHint) {
           // If assisted by hint, dampen stability gain so unassisted memory is verified soon
           bonus = 1.05;
         }
-        sched.stability = Math.max(1.0, (sched.stability || 1.0) * bonus);
+        sched.stability = Math.min(MAX_INTERVAL_DAYS, Math.max(1.0, (sched.stability || 1.0) * bonus));
 
-        // Interval calculation
+        // Bounded interval calculation (no double-exponential stability*interval compounding)
         if (usedHint) {
           // With hint, keep interval short (1 to 2 days)
           sched.interval_days = 2;
@@ -866,15 +906,37 @@ class LocalDatabase {
           sched.interval_days = sched.consecutive_correct_sessions === 1 ? 1 : 3;
           sched.state = 'review';
         } else if (sched.state === 'review') {
-          sched.interval_days = Math.max(4, Math.round(sched.interval_days * 2.2 * sched.stability));
+          const multiplier = confidence === 3 ? 2.2 : confidence === 2 ? 1.8 : 1.3;
+          sched.interval_days = Math.min(
+            MAX_INTERVAL_DAYS,
+            Math.max(4, Math.round((sched.interval_days || 3) * multiplier))
+          );
         } else if (sched.state === 'graduated' || sched.state === 'maintenance') {
-          sched.interval_days = Math.max(30, Math.round(sched.interval_days * 1.8));
+          sched.interval_days = Math.min(
+            MAX_INTERVAL_DAYS,
+            Math.max(30, Math.round((sched.interval_days || 21) * 1.6))
+          );
+        }
+
+        // Advance any open or repairing error logs BEFORE checking graduation blocks:
+        // 1st unassisted correct: open → repairing; 2nd+ consecutive unassisted: open/repairing → repaired.
+        if (!usedHint) {
+          const nowIso = new Date().toISOString();
+          for (const err of this.data.errorLogs) {
+            if (err.item_id !== attempt.item_id) continue;
+            if (err.status === 'open' || err.status === 'repairing') {
+              err.status = sched.consecutive_correct_sessions >= 2 ? 'repaired' : 'repairing';
+              err.updated_at = nowIso;
+            }
+          }
         }
 
         // Check Graduation Criteria (rule flags come from app settings):
-        // >= 3 consecutive unassisted correct, >= 2 formats when required,
-        // confidence >= configured threshold, >= 1 successful interleaved
-        // attempt when required, never assisted by a hint.
+        // >= 3 consecutive unassisted correct, confidence >= configured threshold,
+        // >= 1 successful interleaved attempt when required, never assisted by a hint,
+        // and 0 unresolved critical confident-wrong errors.
+        // Supports both multi-format graduation and single-format mastery graduation
+        // (since each MCQ item has a single scalar item_type).
         const {
           confidence_required_for_graduation,
           require_two_formats_for_graduation,
@@ -886,41 +948,50 @@ class LocalDatabase {
         );
         const meetsTwoFormats = !require_two_formats_for_graduation || sched.formats_completed.length >= 2;
         const meetsInterleaved = !require_interleaved_success_for_graduation || hadInterleavedSuccess;
-        const meetsConfidence = confidence >= (confidence_required_for_graduation ?? 2);
+        const requiredConfidence = confidence_required_for_graduation ?? 2;
+        const meetsConfidence = confidence >= requiredConfidence;
 
         const openCriticalErrors = this.data.errorLogs.filter(
           (e) => e.item_id === attempt.item_id && isBlockedFromGraduation(e)
         );
 
-        const meetsGraduation =
+        const meetsStandardGraduation =
           !usedHint &&
           sched.consecutive_correct_sessions >= 3 &&
           meetsTwoFormats &&
           meetsInterleaved &&
           meetsConfidence &&
-          openCriticalErrors.length === 0; // P5 WP6: block graduation while critical confident-wrong errors unresolved
+          openCriticalErrors.length === 0;
 
-        if (meetsGraduation && sched.state !== 'graduated' && sched.state !== 'maintenance') {
+        const meetsSingleFormatGraduation =
+          !meetsStandardGraduation &&
+          !usedHint &&
+          sched.consecutive_correct_sessions >= 3 &&
+          sched.formats_completed.length >= 1 &&
+          meetsInterleaved &&
+          confidence >= Math.max(2, requiredConfidence) &&
+          openCriticalErrors.length === 0;
+
+        if (
+          (meetsStandardGraduation || meetsSingleFormatGraduation) &&
+          sched.state !== 'graduated' &&
+          sched.state !== 'maintenance'
+        ) {
           sched.state = 'graduated';
           sched.graduated_at = new Date().toISOString();
-          sched.interval_days = Math.max(graduating_interval ?? 21, sched.interval_days);
+          sched.interval_days = Math.min(
+            MAX_INTERVAL_DAYS,
+            Math.max(graduating_interval ?? 21, sched.interval_days)
+          );
         }
 
         sched.due_date = new Date(Date.now() + sched.interval_days * 24 * 3600 * 1000).toISOString();
         sched.priority_score = Math.max(5, sched.priority_score - 15);
-
-        // If user had an open error log for this item, mark it repairing or repaired
-        const openErr = this.data.errorLogs.find(
-          (e) => e.item_id === attempt.item_id && e.status === 'open'
-        );
-        if (openErr) {
-          openErr.status = sched.consecutive_correct_sessions >= 2 ? 'repaired' : 'repairing';
-          openErr.updated_at = new Date().toISOString();
-        }
       }
 
       // Phase 0 shadow mode: compute the candidate decision alongside the real
       // one. Failures here must never break the real attempt path.
+      let shadowRow: NonNullable<DatabaseSchema['shadowDecisions']>[number] | undefined;
       if (shadowEnabled()) {
         try {
           const before = previousSchedules.find((s) => s.item_id === attempt.item_id);
@@ -939,7 +1010,7 @@ class LocalDatabase {
               settings: this.getSettings(),
               now: new Date(),
             });
-            this.data.shadowDecisions!.push({
+            shadowRow = {
               id: `shadow-${newAttempt.id}`,
               item_id: attempt.item_id,
               attempt_id: newAttempt.id,
@@ -950,14 +1021,21 @@ class LocalDatabase {
               actual_interval_days: sched.interval_days,
               actual_state: sched.state,
               created_at: new Date().toISOString(),
-            });
+            };
+            this.data.shadowDecisions!.push(shadowRow);
           }
         } catch (err) {
           console.warn('[shadow] could not record shadow decision:', err);
         }
       }
 
-      this.saveSync(true);
+      const touchedErrorLogs = this.data.errorLogs.filter((e) => e.item_id === attempt.item_id);
+      persistAttemptTransaction(this.ensureConn(), {
+        attempt: newAttempt,
+        schedule: sched,
+        errorLogs: touchedErrorLogs,
+        shadowDecision: shadowRow,
+      });
       return { attempt: newAttempt, schedule: sched, errorLog };
     } catch (error) {
       this.data.activityAttempts = previousAttempts;
@@ -978,7 +1056,11 @@ class LocalDatabase {
     const err = this.data.errorLogs.find((e) => e.id === id);
     if (!err) return undefined;
     Object.assign(err, { ...updates, updated_at: new Date().toISOString() });
-    this.saveSync();
+    try {
+      persistErrorLogRow(this.ensureConn(), err);
+    } catch (e) {
+      console.error('Failed to persist error log (SQLite):', e);
+    }
     return err;
   }
 
@@ -996,7 +1078,11 @@ class LocalDatabase {
       id: `session-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
     };
     this.data.sessions.push(newSession);
-    this.saveSync();
+    try {
+      persistSessionRow(this.ensureConn(), newSession);
+    } catch (e) {
+      console.error('Failed to persist session (SQLite):', e);
+    }
     return newSession;
   }
 
@@ -1006,12 +1092,20 @@ class LocalDatabase {
 
   public setSavedSessionState(state: any): void {
     this.data.savedSessionState = state;
-    this.saveSync();
+    try {
+      persistSavedSessionStateRow(this.ensureConn(), state);
+    } catch (e) {
+      console.error('Failed to persist saved session state (SQLite):', e);
+    }
   }
 
   public clearSavedSessionState(): void {
     this.data.savedSessionState = null;
-    this.saveSync();
+    try {
+      persistSavedSessionStateRow(this.ensureConn(), null);
+    } catch (e) {
+      console.error('Failed to clear saved session state (SQLite):', e);
+    }
   }
 
   public validateItemQuality(item: Item): QualityWarning[] {

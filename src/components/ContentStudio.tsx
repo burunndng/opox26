@@ -117,45 +117,75 @@ export const ContentStudio: React.FC<ContentStudioProps> = ({
   const [auditItemType, setAuditItemType] = useState<string>('cover_and_generate_mcq');
   const [auditSaveStatus, setAuditSaveStatus] = useState<string | null>(null);
 
-  // Compute live diagnostic for current draft in validator
+  // Compute live diagnostic for current draft in validator.
+  // When editing an existing item, preserve its real option IDs, trap_types,
+  // explanations, and metadata instead of overwriting them with boilerplate.
+  const editingExistingItem = useMemo(
+    () => (selectedItemIdToAudit !== 'custom' ? items.find((i) => i.id === selectedItemIdToAudit) : undefined),
+    [selectedItemIdToAudit, items]
+  );
+
   const currentDraftItem: Partial<Item> = useMemo(() => {
+    if (editingExistingItem && editingExistingItem.options && editingExistingItem.options.length > 0) {
+      const editedDistractors = [auditDistractor1, auditDistractor2, auditDistractor3];
+      let distractorCursor = 0;
+      const mergedOptions = editingExistingItem.options.map((opt) => {
+        if (opt.is_correct) {
+          return { ...opt, text: auditCorrectAnswer };
+        }
+        const nextText = editedDistractors[distractorCursor];
+        distractorCursor += 1;
+        return nextText !== undefined ? { ...opt, text: nextText } : opt;
+      });
+      const correctOpt = mergedOptions.find((o) => o.is_correct);
+      return {
+        ...editingExistingItem,
+        stem: auditStem,
+        legal_basis: auditLegalBasis,
+        item_type: auditItemType as any,
+        correct_answer: correctOpt?.id ?? editingExistingItem.correct_answer,
+        options: mergedOptions,
+      };
+    }
+
     return {
       id: selectedItemIdToAudit !== 'custom' ? selectedItemIdToAudit : 'draft_validator_item',
       stem: auditStem,
-      correct_answer: auditCorrectAnswer,
+      correct_answer: 'A',
       legal_basis: auditLegalBasis,
       item_type: auditItemType as any,
       options: [
         {
-          id: 'opt-a',
+          id: 'A',
           text: auditCorrectAnswer,
           is_correct: true,
-          explanation: 'Es la regla general estricta del Art. 53.1 TRLGSS.',
+          explanation: `Regla aplicable conforme a ${auditLegalBasis || 'la norma vigente'}.`,
         },
         {
-          id: 'opt-b',
+          id: 'B',
           text: auditDistractor1,
           is_correct: false,
           trap_type: 'temporal_confusion',
-          explanation: 'Confunde el plazo de prescripción con el de caducidad del percibo (Art. 54).',
+          explanation: `Incorrecta según ${auditLegalBasis || 'la norma aplicable'}.`,
         },
         {
-          id: 'opt-c',
+          id: 'C',
           text: auditDistractor2,
           is_correct: false,
-          trap_type: 'familiar_wording_trap',
-          explanation: 'Aplica el plazo de prescripción tributario en lugar del régimen de la SS.',
+          trap_type: 'conceptual_merger',
+          explanation: `Confunde el régimen aplicable con otro supuesto normativo.`,
         },
         {
-          id: 'opt-d',
+          id: 'D',
           text: auditDistractor3,
           is_correct: false,
           trap_type: 'partial_rule_accuracy',
-          explanation: 'Confunde el plazo de prescripción con la retroactividad de efectos económicos.',
+          explanation: `Recoge una condición parcial o inexacta respecto a la regla legal.`,
         },
       ],
     };
   }, [
+    editingExistingItem,
     selectedItemIdToAudit,
     auditStem,
     auditCorrectAnswer,
@@ -500,7 +530,7 @@ export const ContentStudio: React.FC<ContentStudioProps> = ({
     if (!newAtomText.trim()) return;
     try {
       await api.createAtom({
-        topic_id: topics[0]?.id || 'tema_7_seguridad_social',
+        topic_id: selectedSetTopicId || topics[0]?.id || 'topic_seguridad_social_tema_7',
         text: newAtomText,
         atom_type: newAtomType,
         legal_basis: newAtomBasis || 'TRLGSS',
@@ -525,23 +555,23 @@ export const ContentStudio: React.FC<ContentStudioProps> = ({
   const handleSaveAuditedItemToBank = async () => {
     try {
       if (selectedItemIdToAudit !== 'custom') {
-        // Update existing item
+        // Update existing item while preserving option IDs, trap_types, and explanations
         await api.updateItem(selectedItemIdToAudit, {
           stem: auditStem,
           legal_basis: auditLegalBasis,
-          correct_answer: auditCorrectAnswer,
+          correct_answer: currentDraftItem.correct_answer,
           options: currentDraftItem.options,
           status: liveDiagnostic.score >= 75 ? 'validated' : 'draft',
         });
         setAuditSaveStatus('Ítem actualizado en el Banco de Preguntas con éxito.');
       } else {
-        // Create new item
+        // Create new item in the currently selected topic
         await api.createItem({
-          topic_id: topics[0]?.id || 'tema_7_seguridad_social',
+          topic_id: selectedSetTopicId || topics[0]?.id || 'topic_seguridad_social_tema_7',
           item_type: auditItemType as any,
           stem: auditStem,
           prompt_before_options: 'Escribe la regla o plazo exacto de memoria antes de ver las opciones:',
-          correct_answer: auditCorrectAnswer,
+          correct_answer: currentDraftItem.correct_answer || 'A',
           legal_basis: auditLegalBasis,
           options: currentDraftItem.options as any,
           rule_statement: `Conforme a ${auditLegalBasis}: ${auditCorrectAnswer}`,

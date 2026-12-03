@@ -193,4 +193,58 @@ describe('SRS graduation hardening', () => {
       db.updateSettings({ confidence_required_for_graduation: 2 });
     }
   });
+
+  test('G5: interval growth is bounded to exam horizon (<=90 days) without double-exponential explosion', () => {
+    const item = makeItem('g5-interval-cap');
+    for (let i = 0; i < 12; i++) {
+      const res = db.recordAttempt({
+        item_id: item.id,
+        activity_type: 'cover_and_generate_mcq',
+        correct: true,
+        confidence: 3,
+        was_interleaved: true,
+      });
+      assert.ok(
+        res.schedule.interval_days <= 90,
+        `review #${i + 1} interval ${res.schedule.interval_days} must never exceed 90 days`
+      );
+      assert.ok(
+        res.schedule.stability <= 90,
+        `review #${i + 1} stability ${res.schedule.stability} must never exceed 90`
+      );
+    }
+  });
+
+  test('G6: single-format MCQ item graduates after 3 unassisted confident successes (no permanent deadlock)', () => {
+    const item = makeItem('g6-single-format');
+    db.recordAttempt({ item_id: item.id, activity_type: 'cover_and_generate_mcq', correct: true, confidence: 2 });
+    db.recordAttempt({ item_id: item.id, activity_type: 'cover_and_generate_mcq', correct: true, confidence: 2, was_interleaved: true });
+    const res3 = db.recordAttempt({ item_id: item.id, activity_type: 'cover_and_generate_mcq', correct: true, confidence: 2 });
+    assert.equal(res3.schedule.state, 'graduated', 'single-format MCQ must graduate after 3 unassisted hits');
+    assert.ok(res3.schedule.interval_days >= 21 && res3.schedule.interval_days <= 90);
+  });
+
+  test('G7: confident-wrong E8 error transitions open -> repairing -> repaired and unblocks graduation', () => {
+    const item = makeItem('g7-e8-recovery');
+    const lapse = db.recordAttempt({
+      item_id: item.id,
+      activity_type: 'cover_and_generate_mcq',
+      correct: false,
+      confidence: 3,
+    });
+    assert.equal(lapse.errorLog?.error_type_code, 'E8');
+    assert.equal(lapse.errorLog?.status, 'open');
+
+    // 1st unassisted correct: open -> repairing (still blocked)
+    db.recordAttempt({ item_id: item.id, activity_type: 'cover_and_generate_mcq', correct: true, confidence: 3, was_interleaved: true });
+    assert.equal(db.getErrorLogs({ item_id: item.id })[0].status, 'repairing');
+
+    // 2nd unassisted correct: repairing -> repaired
+    db.recordAttempt({ item_id: item.id, activity_type: 'cover_and_generate_mcq', correct: true, confidence: 3 });
+    assert.equal(db.getErrorLogs({ item_id: item.id })[0].status, 'repaired');
+
+    // 3rd unassisted correct: graduates!
+    const res3 = db.recordAttempt({ item_id: item.id, activity_type: 'cover_and_generate_mcq', correct: true, confidence: 3 });
+    assert.equal(res3.schedule.state, 'graduated', 'repaired E8 error must no longer block graduation');
+  });
 });

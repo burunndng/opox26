@@ -1,18 +1,35 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { Navbar, ActiveTab } from './components/Navbar.tsx';
 import { Dashboard } from './components/Dashboard.tsx';
 import { ActivityRunner } from './components/ActivityRunner.tsx';
 import { ErrorRepairStudio } from './components/ErrorRepairStudio.tsx';
-import { ContentStudio } from './components/ContentStudio.tsx';
 import { ItemBank } from './components/ItemBank.tsx';
-import { ExportSettingsMethodModal } from './components/ExportSettingsMethodModal.tsx';
 import { InterleavedBlockModal } from './components/InterleavedBlockModal.tsx';
 import { HelpShortcutsModal } from './components/HelpShortcutsModal.tsx';
-import { JevLabModal } from './components/JevLabModal.tsx';
 import { StudySetup } from './components/StudySetup.tsx';
-import { AiChatbot } from './components/AiChatbot.tsx';
 import { CreateTopicModal } from './components/CreateTopicModal.tsx';
 import { MicroLessonRunner } from './components/MicroLessonRunner.tsx';
+
+// Code-split heavy secondary/admin surfaces so initial daily-study load stays fast
+const ContentStudio = lazy(() =>
+  import('./components/ContentStudio.tsx').then((m) => ({ default: m.ContentStudio }))
+);
+const AiChatbot = lazy(() =>
+  import('./components/AiChatbot.tsx').then((m) => ({ default: m.AiChatbot }))
+);
+const ExportSettingsMethodModal = lazy(() =>
+  import('./components/ExportSettingsMethodModal.tsx').then((m) => ({
+    default: m.ExportSettingsMethodModal,
+  }))
+);
+const JevLabModal = lazy(() =>
+  import('./components/JevLabModal.tsx').then((m) => ({ default: m.JevLabModal }))
+);
+const SupuestoPracticoRunner = lazy(() =>
+  import('./components/SupuestoPracticoRunner.tsx').then((m) => ({
+    default: m.SupuestoPracticoRunner,
+  }))
+);
 import { api } from './api.ts';
 import { selectSniperItems } from './utils/sniperFilter.ts';
 import { selectPlazosDrillItems, selectDuelDrillItems } from './utils/drillSelectors.ts';
@@ -29,6 +46,7 @@ import {
   QualityWarning,
   AppSettings,
   SavedSessionState,
+  ReviewSchedule,
 } from './types.ts';
 
 export default function App() {
@@ -41,11 +59,13 @@ export default function App() {
   const [topics, setTopics] = useState<Topic[]>([]);
   const [atoms, setAtoms] = useState<Atom[]>([]);
   const [microLessonTopic, setMicroLessonTopic] = useState<Topic | null>(null);
+  const [showSupuestoMode, setShowSupuestoMode] = useState(false);
   const [clusters, setClusters] = useState<Cluster[]>([]);
   const [confusionPairs, setConfusionPairs] = useState<ConfusionPair[]>([]);
   const [items, setItems] = useState<Item[]>([]);
   const [openErrors, setOpenErrors] = useState<ErrorLog[]>([]);
   const [attempts, setAttempts] = useState<ActivityAttempt[]>([]);
+  const [reviewSchedules, setReviewSchedules] = useState<ReviewSchedule[]>([]);
   const [warnings, setWarnings] = useState<QualityWarning[]>([]);
   const [settings, setSettings] = useState<AppSettings>({
     ai_provider: 'gemini',
@@ -124,6 +144,7 @@ export default function App() {
     confidences: number[];
   } | undefined>(undefined);
   const [runnerSessionId, setRunnerSessionId] = useState<string | undefined>(undefined);
+  const [runnerInitialAttemptLogs, setRunnerInitialAttemptLogs] = useState<any[] | undefined>(undefined);
 
   // Resume a saved session from localStorage or uploaded JSON
   const handleResumeSession = (saved: SavedSessionState) => {
@@ -138,6 +159,7 @@ export default function App() {
     }
     setRunnerInitialIndex(saved.currentIndex || 0);
     setRunnerInitialResults(saved.sessionResults);
+    setRunnerInitialAttemptLogs(saved.attemptLogs);
     setRunnerSessionId(saved.id);
     setActiveTab('runner');
   };
@@ -186,6 +208,7 @@ export default function App() {
         warn,
         stat,
         sett,
+        schedList,
       ] = await Promise.all([
         api.getTopics(),
         api.getAtoms(),
@@ -197,6 +220,7 @@ export default function App() {
         api.getValidationWarnings(),
         api.getScheduleStats(),
         api.getSettings(),
+        api.getReviewSchedules().catch(() => []),
       ]);
 
       setTopics(top);
@@ -209,6 +233,7 @@ export default function App() {
       setWarnings(warn);
       setDueStats(stat);
       setSettings(sett);
+      setReviewSchedules(schedList);
       setLoadError(null);
     } catch (e: any) {
       console.warn('Initial data load attempt failed:', e);
@@ -522,6 +547,19 @@ export default function App() {
             setToast({ message: 'Confirma el guardado del intento antes de cambiar de pantalla.', kind: 'error' });
             return;
           }
+          if (activeTab === 'runner' && tab !== 'runner' && runnerItems.length > 0) {
+            // ActivityRunner unmounts and saves progress cleanly to localStorage;
+            // clearing runnerItems ensures returning to 'Estudiar' opens StudySetup
+            // instead of remounting at Question 1 and overwriting the saved session.
+            setRunnerItems([]);
+            setRunnerInitialIndex(0);
+            setRunnerInitialResults(undefined);
+            setRunnerInitialAttemptLogs(undefined);
+            setRunnerSessionId(undefined);
+          }
+          if (tab !== 'runner' && showSupuestoMode) {
+            setShowSupuestoMode(false);
+          }
           setActiveTab(tab);
         }}
         dueCount={dueStats.dueToday}
@@ -545,6 +583,7 @@ export default function App() {
             openErrors={openErrors}
             items={items}
             attempts={attempts}
+            schedules={reviewSchedules}
             topics={topics}
             onOpenCreateTopic={() => setIsCreateTopicModalOpen(true)}
             onStartTopicDue={(topicId) => handleStartDueSession(topicId)}
@@ -555,7 +594,15 @@ export default function App() {
         )}
 
         {activeTab === 'runner' && (
-          !microLessonTopic && runnerItems.length === 0 ? (
+          showSupuestoMode ? (
+            <Suspense fallback={<div className="py-12 text-center text-xs text-slate-400">Cargando Supuesto Práctico…</div>}>
+              <SupuestoPracticoRunner
+                onExit={() => {
+                  setShowSupuestoMode(false);
+                }}
+              />
+            </Suspense>
+          ) : !microLessonTopic && runnerItems.length === 0 ? (
             <StudySetup
               topics={topics}
               selectedTopicId={selectedTopicId}
@@ -573,6 +620,7 @@ export default function App() {
               onStartPlazosDrill={handleStartPlazosDrill}
               onStartDuel={handleStartDuelDrill}
               onStartGuided={(topicId) => handleStartMicroLesson(topicId)}
+              onStartSupuesto={() => setShowSupuestoMode(true)}
             />
           ) : microLessonTopic ? (
             <MicroLessonRunner
@@ -595,6 +643,7 @@ export default function App() {
             initialIndex={runnerInitialIndex}
             initialResults={runnerInitialResults}
             initialSessionId={runnerSessionId}
+            initialAttemptLogs={runnerInitialAttemptLogs}
             clusters={clusters}
             confusionPairs={confusionPairs}
             onLaunchRepair={handleLaunchRepairSession}
@@ -636,15 +685,17 @@ export default function App() {
         )}
 
         {activeTab === 'content' && (
-          <ContentStudio
-            atoms={atoms}
-            clusters={clusters}
-            confusionPairs={confusionPairs}
-            topics={topics}
-            items={items}
-            onRefresh={loadData}
-            setToast={setToast}
-          />
+          <Suspense fallback={<div className="py-12 text-center text-xs text-slate-400">Cargando Contenidos…</div>}>
+            <ContentStudio
+              atoms={atoms}
+              clusters={clusters}
+              confusionPairs={confusionPairs}
+              topics={topics}
+              items={items}
+              onRefresh={loadData}
+              setToast={setToast}
+            />
+          </Suspense>
         )}
 
         {activeTab === 'items' && (
@@ -666,23 +717,27 @@ export default function App() {
         )}
 
         {activeTab === 'chat' && (
-          <AiChatbot
-            topics={topics}
-            clusters={clusters}
-            confusionPairs={confusionPairs}
-            onItemCreated={loadData}
-            onAtomCreated={loadData}
-            onPracticeItem={(item) => {
-              setRunnerItems([item]);
-              setRunnerTitle('Práctica Inmediata de Ítem Generado');
-              setRunnerMode('activity_specific');
-              setActiveTab('runner');
-            }}
-          />
+          <Suspense fallback={<div className="py-12 text-center text-xs text-slate-400">Cargando Consultor…</div>}>
+            <AiChatbot
+              topics={topics}
+              clusters={clusters}
+              confusionPairs={confusionPairs}
+              onItemCreated={loadData}
+              onAtomCreated={loadData}
+              onPracticeItem={(item) => {
+                setRunnerItems([item]);
+                setRunnerTitle('Práctica Inmediata de Ítem Generado');
+                setRunnerMode('activity_specific');
+                setActiveTab('runner');
+              }}
+            />
+          </Suspense>
         )}
 
         {activeTab === 'export' && (
-          <ExportSettingsMethodModal settings={settings} onRefresh={loadData} />
+          <Suspense fallback={<div className="py-12 text-center text-xs text-slate-400">Cargando Ajustes…</div>}>
+            <ExportSettingsMethodModal settings={settings} onRefresh={loadData} />
+          </Suspense>
         )}
       </main>
 
@@ -710,15 +765,19 @@ export default function App() {
         onClose={() => setIsHelpModalOpen(false)}
       />
 
-      <JevLabModal
-        isOpen={isJevLabModalOpen}
-        onClose={() => setIsJevLabModalOpen(false)}
-        items={items}
-        atoms={atoms}
-        topics={topics}
-        clusters={clusters}
-        confusionPairs={confusionPairs}
-      />
+      {isJevLabModalOpen && (
+        <Suspense fallback={null}>
+          <JevLabModal
+            isOpen={isJevLabModalOpen}
+            onClose={() => setIsJevLabModalOpen(false)}
+            items={items}
+            atoms={atoms}
+            topics={topics}
+            clusters={clusters}
+            confusionPairs={confusionPairs}
+          />
+        </Suspense>
+      )}
 
       {/* Non-blocking toast (replaces native alert()) */}
       {toast && (

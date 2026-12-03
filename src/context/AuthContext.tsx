@@ -1,6 +1,12 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { User, onAuthStateChanged } from 'firebase/auth';
-import { auth, signInWithGoogle as fbSignInWithGoogle, signOutUser as fbSignOutUser, validateFirestoreConnection } from '../firebase';
+import type { User } from 'firebase/auth';
+import {
+  getFirebaseRuntime,
+  isFirebaseConfigured,
+  signInWithGoogle as fbSignInWithGoogle,
+  signOutUser as fbSignOutUser,
+  validateFirestoreConnection,
+} from '../firebase';
 
 interface AuthContextType {
   user: User | null;
@@ -13,7 +19,7 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType>({
   user: null,
-  loading: true,
+  loading: false,
   error: null,
   signInWithGoogle: async () => {},
   signOut: async () => {},
@@ -22,35 +28,55 @@ const AuthContext = createContext<AuthContextType>({
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(isFirebaseConfigured);
   const [error, setError] = useState<string | null>(null);
-  const [isOnline, setIsOnline] = useState(navigator.onLine);
+  const [isOnline, setIsOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true);
 
   useEffect(() => {
-    validateFirestoreConnection().catch(console.warn);
-
     const handleOnline = () => setIsOnline(true);
     const handleOffline = () => setIsOnline(false);
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
 
-    const unsubscribe = onAuthStateChanged(
-      auth,
-      (currentUser) => {
-        setUser(currentUser);
-        setLoading(false);
-      },
-      (err) => {
-        console.error('Auth state error:', err);
-        setError(err.message);
-        setLoading(false);
+    if (!isFirebaseConfigured) {
+      setLoading(false);
+      return () => {
+        window.removeEventListener('online', handleOnline);
+        window.removeEventListener('offline', handleOffline);
+      };
+    }
+
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
+
+    (async () => {
+      validateFirestoreConnection().catch(console.warn);
+      const rt = await getFirebaseRuntime();
+      if (!rt || cancelled) {
+        if (!cancelled) setLoading(false);
+        return;
       }
-    );
+      const { onAuthStateChanged } = await import('firebase/auth');
+      if (cancelled) return;
+      unsubscribe = onAuthStateChanged(
+        rt.auth,
+        (currentUser) => {
+          setUser(currentUser);
+          setLoading(false);
+        },
+        (err) => {
+          console.error('Auth state error:', err);
+          setError(err.message);
+          setLoading(false);
+        }
+      );
+    })();
 
     return () => {
+      cancelled = true;
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
-      unsubscribe();
+      unsubscribe?.();
     };
   }, []);
 

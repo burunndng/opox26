@@ -63,7 +63,7 @@ describe('topic blocks', () => {
     for (const id of seededIds) {
       const badge = getTopicBadge({ id });
       if (classifyTopicBlock(id) === 'especifico') {
-        assert.equal(badge.block, 'Especifico', id);
+        assert.equal(badge.block, 'Específico', id);
         assert.equal(badge.marker, 'ES', id);
       } else {
         assert.equal(badge.block, undefined, id);

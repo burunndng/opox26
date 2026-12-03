@@ -74,7 +74,8 @@ confianza (0–3). Se puede saltar y no vuelve a aparecer (`localStorage: oposil
 |---|---|
 | **Empezar test** | Punto de entrada recomendado: mezcla el repaso pendiente (SRS) con preguntas nuevas y aplica −0,25 por fallo. |
 | **Simulacro con penalización** | 15 preguntas difíciles con −0,25 por fallo, como en el examen. No es un examen completo (decisión metodológica). |
-| **Repaso espaciado (SRS)** | Cola diaria con reaprendizaje sucesivo: 3 aciertos separados, 2 formatos distintos, 1 acierto intercalado, confianza ≥ 2 y sin "confident-wrong" reciente para graduar. |
+| **Supuesto práctico (Parte 2)** | Expediente fáctico compartido visible en todo momento con preguntas encadenadas, baremo −0,25 y nota proyectada sobre 50 puntos (mínimo 25). |
+| **Repaso espaciado (SRS)** | Cola diaria con reaprendizaje sucesivo: 3 aciertos seguidos sin pistas, confianza ≥ 2, éxito intercalado y sin errores E8 abiertos/en reparación para graduar (intervalo máximo acotado a 90 días). |
 | **Test de nivel (pretest)** | 10 ítems sin etiquetas; al terminar: mapa de clústeres fuertes/débiles, pares de confusión probables, enfoque recomendado y botón **"Reparar ahora"**. |
 | **Estudio guiado (micro-lección)** | Lee un fragmento → escribe la regla de memoria → se revela → se compara con los átomos clave; cada fallo genera un ítem de repaso. |
 | **Modo A / Modo B** | Codificación con andamiaje (Modo A) antes del reconocimiento baremo −0,25 (Modo B), con requeue de los fallos. |
@@ -123,8 +124,8 @@ sesión y calidad del banco. Activa el **alto contraste** con el botón del Navb
   framework no aportaba nada pedagógicamente y el proyecto ya funcionaba).
 - **SQLite con `node:sqlite`** (sin dependencias nativas) en lugar de better-sqlite3: cero compilación,
   una promesa de "un comando" real.
-- **Sin Drizzle** y **sin Vitest**: repositorios tipados sobre `node:sqlite` y las 430 pruebas en
-  57 suites con `node:test` cubren lo necesario con menos machinery.
+- **Sin Drizzle** y **sin Vitest**: repositorios tipados sobre `node:sqlite` con transacciones por entidad y las 435 pruebas en
+  58 suites con `node:test` cubren lo necesario con menos machinery.
 - **Módulos puros y testeados**: `server/scheduler.ts` (SRS + intercalado), `server/queueOrder.ts`
   (cola diaria), `server/validationWarnings.ts`, `server/importItems.ts`, `server/heuristics.ts`
   (sugerencias offline), `server/pdfImport.ts`, `src/scoring/evaluateItem.ts`,
@@ -145,7 +146,7 @@ src/components/         Dashboard, StudySetup, ActivityRunner, OnboardingModal, 
 src/utils/              analytics, retrievalMatch, learningDesignValidator, drillSelectors,
                         repairRouting, optionOrder, practicePools, useFocusTrap
 src/scoring/            evaluateItem (cloze, spot-error, two-tier, number-sort…)
-tests/                  430 pruebas en 57 suites (unit + integración)
+tests/                  435 pruebas en 58 suites (unit + integración)
 data/                   SQLite local (no versionado)
 examples/               exportaciones reales de ejemplo
 docs/                   ACCEPTANCE.md, AUDIT-UX-LEARNING.md, audit/, plans/

@@ -264,7 +264,7 @@ export function detectLongestOptionBias(item: Partial<Item>): {
   const ratio = avgDistractorLen > 0 ? +(correctLen / avgDistractorLen).toFixed(2) : 1.0;
   const diffChars = correctLen - avgDistractorLen;
 
-  const detected = ratio >= 1.65 && diffChars >= 25;
+  const detected = ratio > 1.25 && diffChars >= 25;
   let details: string | undefined;
   if (detected) {
     details = `La opción correcta es un ${Math.round((ratio - 1) * 100)}% más larga que el promedio de los distractores (${correctLen} caracteres vs ${Math.round(avgDistractorLen)}). Los opositores tienden a marcar la opción más extensa y detallada sin necesidad de conocer la regla.`;

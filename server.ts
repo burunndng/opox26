@@ -60,13 +60,25 @@ function countByType(suggestions: Array<{ atom_type: string }>): Record<string, 
 async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT) || 3000;
+  const HOST = process.env.HOST || '127.0.0.1';
 
   app.use(express.json({ limit: '10mb' }));
 
+  const isAllowedOrigin = (origin: string | undefined): boolean => {
+    if (!origin) return true;
+    return /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(origin);
+  };
+
   app.use((req, res, next) => {
-    res.header('Access-Control-Allow-Origin', '*');
-    res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-    res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
+    const origin = req.headers.origin;
+    if (origin && isAllowedOrigin(origin)) {
+      res.header('Access-Control-Allow-Origin', origin);
+      res.header('Vary', 'Origin');
+      res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+      res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
+    } else if (origin) {
+      return res.status(403).json({ error: 'Cross-origin access is restricted to localhost.' });
+    }
     if (req.method === 'OPTIONS') {
       return res.sendStatus(200);
     }
@@ -290,6 +302,10 @@ async function startServer() {
   });
 
   // Review Schedule & Queue
+  app.get('/api/schedule/list', (req, res) => {
+    res.json(db.getReviewSchedules());
+  });
+
   app.get('/api/schedule/stats', (req, res) => {
     const topicId = req.query.topic_id as string | undefined;
     res.json(SchedulingEngine.getDueStats(topicId));
@@ -546,8 +562,8 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`OposiLab server running on http://0.0.0.0:${PORT}`);
+  app.listen(PORT, HOST, () => {
+    console.log(`OposiLab server running on http://${HOST}:${PORT}`);
   });
 }
 

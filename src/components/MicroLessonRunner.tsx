@@ -89,7 +89,7 @@ export const MicroLessonRunner: React.FC<MicroLessonRunnerProps> = ({ topic, ato
         corrective_rule: atom.legal_basis ? `Repasa ${atom.legal_basis}.` : 'Repasa el fragmento de origen.',
         difficulty: atom.difficulty ?? 3,
         cognitive_operations: ['generative_retrieval'],
-        status: 'draft',
+        status: 'validated',
         source: 'manual',
       };
       await api.createItem(draft);
@@ -137,26 +137,32 @@ export const MicroLessonRunner: React.FC<MicroLessonRunnerProps> = ({ topic, ato
   }
 
   if (finished) {
-    const pct = totalRecalled.total > 0 ? Math.round((totalRecalled.recalled / totalRecalled.total) * 100) : 0;
+    const hasTrackedAtoms = totalRecalled.total > 0;
+    const pct = hasTrackedAtoms ? Math.round((totalRecalled.recalled / totalRecalled.total) * 100) : 0;
     return (
       <div className="max-w-3xl mx-auto py-10 px-4">
         <div className="bg-[#121722] border border-[#20293a] rounded-2xl p-8 text-center space-y-5">
           <BrainCircuit className="w-12 h-12 text-indigo-400 mx-auto" />
           <h2 className="text-xl font-bold text-white">Estudio completado</h2>
-          <p className="text-sm text-slate-300">
-            {chunks.length} fragmentos leídos · recuperación:{' '}
-            <span className="font-mono font-bold text-indigo-300">{totalRecalled.recalled}/{totalRecalled.total}</span>{' '}
-            átomos ({pct}%) recordados de memoria antes de releer.
-          </p>
-          {createdCount > 0 && (
-            <p className="text-xs text-emerald-300">
-              ✓ {createdCount} ítems de recuperación creados como borrador — valídalos en el Item Bank para
-              activarlos en la cola de repaso.
+          {hasTrackedAtoms ? (
+            <p className="text-sm text-slate-300">
+              {chunks.length} fragmentos leídos · recuperación:{' '}
+              <span className="font-mono font-bold text-indigo-300">{totalRecalled.recalled}/{totalRecalled.total}</span>{' '}
+              puntos clave ({pct}%) recordados de memoria antes de releer.
+            </p>
+          ) : (
+            <p className="text-sm text-slate-300">
+              {chunks.length} fragmentos completados mediante autoevaluación guiada frente al texto normativo.
             </p>
           )}
-          {pct < 50 && (
+          {createdCount > 0 && (
+            <p className="text-xs text-emerald-300">
+              {createdCount} preguntas de recuperación añadidas y activas en tu cola de repaso.
+            </p>
+          )}
+          {hasTrackedAtoms && pct < 50 && (
             <p className="text-xs text-amber-300">
-              Recuperación baja: estos elementos entrarán en rotación cercana mediante los ítems creados.
+              Recuperación baja: refuerza este tema con un test de repaso antes de pasar al siguiente.
             </p>
           )}
           <button onClick={onExit} className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm">

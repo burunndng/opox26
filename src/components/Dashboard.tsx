@@ -19,6 +19,7 @@ import {
   SavedSessionState,
   Topic,
   ActivityAttempt,
+  ReviewSchedule,
 } from '../types.ts';
 import { AnalyticsStrip } from './AnalyticsStrip.tsx';
 import { getTopicBadge } from '../utils/topicBadge.ts';
@@ -41,6 +42,7 @@ interface DashboardProps {
   openErrors: ErrorLog[];
   items: Item[];
   attempts?: ActivityAttempt[];
+  schedules?: ReviewSchedule[];
   topics?: Topic[];
   onOpenCreateTopic?: () => void;
   onStartTopicDue?: (topicId: string) => void;
@@ -56,6 +58,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   openErrors,
   items,
   attempts = [],
+  schedules,
   topics = [],
   onOpenCreateTopic,
   onStartTopicDue,
@@ -125,7 +128,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   // `items` must be the FULL bank: a topic-filtered array would render
   // "0 preguntas" for every topic except the selected one (F1).
   const getTopicStats = (topicId: string) =>
-    computeTopicStats(items, openErrors, attempts, topicId);
+    computeTopicStats(items, openErrors, attempts, topicId, schedules);
 
   const activePausedSession = recentSessions[0];
 
@@ -285,7 +288,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                       </span>
                       {getTopicBadge(topic).marker && (
                         <span
-                          title="Bloque especifico"
+                          title="Bloque específico"
                           className="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-300 bg-amber-400/10 border border-amber-400/30 rounded px-1.5 py-0.5"
                         >
                           {getTopicBadge(topic).marker}
@@ -347,12 +350,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     <span>Empezar test</span>
                   </button>
 
-                  <div className="flex items-center justify-between text-xs pt-1">
-                    {stats.errorsCount > 0 && (
-                      <span className="text-[11px] font-mono text-rose-400 tabular-nums">
-                        {stats.errorsCount} fallos
-                      </span>
-                    )}
+                  <div className="flex items-center justify-end text-xs pt-1">
                     <button
                       onClick={onGoToStudy}
                       className="text-slate-400 hover:text-slate-200 font-medium py-2"

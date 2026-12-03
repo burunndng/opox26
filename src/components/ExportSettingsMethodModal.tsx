@@ -341,9 +341,10 @@ export const ExportSettingsMethodModal: React.FC<ExportSettingsProps> = ({
                 3. ¿Por qué se evalúa la confianza (0 a 3)?
               </h4>
               <p className="text-slate-400 text-xs leading-relaxed">
-                Los exámenes de oposición castigan las respuestas erróneas con un tercio de penalización.
-                El fallo más destructivo no es la duda, sino la convicción falsa (error con confianza
-                máxima, código E8). OposiLab bloquea la graduación de un ítem si el usuario yerra con convicción alta.
+                El examen del Cuerpo Administrativo de la Seguridad Social (C1) castiga las respuestas
+                erróneas con un cuarto de penalización (−0,25 pts; 0 pts en blanco). El fallo más
+                destructivo no es la duda, sino la convicción falsa (error con confianza máxima,
+                código E8). OposiLab bloquea la graduación de un ítem hasta reparar los errores E8.
               </p>
             </div>
 
@@ -539,17 +540,18 @@ export const ExportSettingsMethodModal: React.FC<ExportSettingsProps> = ({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-300">Modelo Activo</label>
+                <label htmlFor="settings-ai-model" className="text-xs font-semibold text-slate-300">Modelo Activo</label>
                 <input
+                  id="settings-ai-model"
                   type="text"
-                  value={srsSettings.ai_model || 'gemini-2.5-flash'}
+                  value={srsSettings.ai_model || 'gemini-3.8-flash'}
                   onChange={(e) =>
                     setSrsSettings({
                       ...srsSettings,
                       ai_model: e.target.value,
                     })
                   }
-                  placeholder="gemini-2.5-flash" aria-label="gemini-2.5-flash"
+                  placeholder="gemini-3.8-flash"
                   className="w-full bg-[#121722] border border-[#20293a] rounded-lg p-2 text-xs text-white"
                 />
               </div>

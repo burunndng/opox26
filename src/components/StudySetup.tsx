@@ -11,6 +11,7 @@ import {
   Clock,
   Percent,
   Swords,
+  FileText,
 } from 'lucide-react';
 import type { Topic } from '../types.ts';
 import { TopicBlockSelect } from './TopicBlockSelect.tsx';
@@ -33,6 +34,7 @@ interface StudySetupProps {
   onStartPlazosDrill: () => void;
   onStartDuel: () => void;
   onStartGuided: (topicId: string) => void;
+  onStartSupuesto?: () => void;
 }
 
 /**
@@ -57,6 +59,7 @@ export const StudySetup: React.FC<StudySetupProps> = ({
   onStartPlazosDrill,
   onStartDuel,
   onStartGuided,
+  onStartSupuesto,
 }) => {
   // Distill P1: dos alternativas visibles en el punto de decisión; el resto
   // (variantes y drills especializados) se revela bajo demanda.
@@ -176,6 +179,24 @@ export const StudySetup: React.FC<StudySetupProps> = ({
               15 preguntas difíciles con −0,25 por fallo, como en el examen.
             </p>
           </button>
+
+          {onStartSupuesto && (
+            <button
+              onClick={onStartSupuesto}
+              className="text-left bg-[#121722] border border-indigo-500/40 hover:border-indigo-400 rounded-lg p-4 transition min-h-[88px]"
+            >
+              <div className="flex items-center justify-between">
+                <span className="flex items-center space-x-2 text-sm font-semibold text-slate-100">
+                  <FileText className="w-4 h-4 text-indigo-400" />
+                  <span>Supuesto práctico (Parte 2)</span>
+                </span>
+                <ChevronRight className="w-4 h-4 text-slate-500" />
+              </div>
+              <p className="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
+                Caso fáctico compartido con preguntas encadenadas y nota sobre 50 pts (mínimo 25).
+              </p>
+            </button>
+          )}
 
           <button
             onClick={onStartPretest}
