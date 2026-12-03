@@ -27,7 +27,7 @@ las semillas de los catorce temas incluidos: Tema 7 (Régimen General), Tema 1 C
 Tema 16 (Ley 39/2015), Tema 9 específico (nacimiento y cuidado), Tema 3 general (Tribunal Constitucional),
 Tema 4 específico (cotización), Tema 10 específico (jubilación), Tema 4 general (La Corona),
 Tema 5 general (Poder Legislativo, parte 1) y Tema 17 general (procedimiento administrativo común, lotes 1 y 2).
-En total, 817 ítems sembrados y 817 ítems elegibles para práctica (incluye retrieval/pretest), más 2 supuestos prácticos integradores.
+En total, 833 ítems sembrados y 833 ítems elegibles para práctica (incluye retrieval/pretest), más 2 supuestos prácticos integradores.
 
 Otros comandos:
 

@@ -34,7 +34,7 @@
 
 The app is a complete local-first implementation: P1–P6 are closed and the table below records verified behavior with its evidence. Historical phase notes are audit trail, not acceptance evidence.
 
-> **Próximos pasos:** latest handover `docs/sessions/2026-12-03-handover-next-assistant.md` (audit master externo: `/var/home/ansimistrator/.gemini/antigravity/brain/65cb9c34-f2a9-4085-9b8b-70c81dae2777/oposilab_comprehensive_audit.md`); diario de ejecución `docs/sessions/2026-12-03-audit-remediation-batch.md` — lote de remediación de la auditoría multidisciplinar 2026-12-03 commiteado (§1.27): seguridad 127.0.0.1, SRS acotado ≤90 días + graduación single-format, persistencia por entidad, calibración, Supuesto Práctico. BD en vivo ya purgada, verificada y **ratificada por el owner 2026-12-03** (805 ítems / 9 intentos / 0 errores; backup `data/oposilab.db.audit-backup-2026-12-03` retenido y gitignored; decisión y alternativas en el handover). **Cerrado hoy:** N1 restoreData + test HTTP (§1.28) y N2 repair routing E10–E20 (§1.29). **Abiertos:** Fase 3 WCAG/light mode (aplazada), Fase 4 contenido (Tema 2 General → Tema 5G pt2 → Tema 17G arts. 84–104 → Anexo I.B). Auditoría whole-repo 2026-12-02 en `docs/audit/2026-12-02-whole-repo-audit/REPORT.md`. Pendientes previos: Tema 5 parte 2, Tema 17 arts. 84–104 (`docs/CONTENT-COVERAGE.md` §Tier B). Contenido cerrado hoy: Tema 10 lesson 2, 12 ítems `item-t10-51…62` (§1.26).
+> **Próximos pasos:** latest handover `docs/sessions/2026-12-03-handover-next-assistant.md` (audit master externo: `/var/home/ansimistrator/.gemini/antigravity/brain/65cb9c34-f2a9-4085-9b8b-70c81dae2777/oposilab_comprehensive_audit.md`); diario de ejecución `docs/sessions/2026-12-03-audit-remediation-batch.md` — lote de remediación de la auditoría multidisciplinar 2026-12-03 commiteado (§1.27): seguridad 127.0.0.1, SRS acotado ≤90 días + graduación single-format, persistencia por entidad, calibración, Supuesto Práctico. BD en vivo ya purgada, verificada y **ratificada por el owner 2026-12-03** (805 ítems / 9 intentos / 0 errores; backup `data/oposilab.db.audit-backup-2026-12-03` retenido y gitignored; decisión y alternativas en el handover). **Cerrado hoy:** N1 restoreData + test HTTP (§1.28), N2 repair routing E10–E20 (§1.29) y contenido Tema 17 General lote 3, arts. 84–104, 16 ítems `item-t17g-63…78` (§1.30). **Abiertos:** Fase 3 WCAG/light mode (aplazada), Fase 4 contenido (Tema 2 General → Tema 5G pt2 → Anexo I.B Temas 5, 6, 11, 12). Auditoría whole-repo 2026-12-02 en `docs/audit/2026-12-02-whole-repo-audit/REPORT.md`. Pendientes previos: Tema 5 parte 2 (`docs/CONTENT-COVERAGE.md` §Tier B). Contenido cerrado hoy: Tema 17 General lote 3 (arts. 84–104).
 > Diary entry = source of truth; update this pointer in the same commit as the next diary entry.
 
 | Area | Current status | Evidence / next focus |
@@ -778,4 +778,53 @@ Diary: `docs/sessions/2026-12-03-n2-repair-routing.md`. Live baselines synced 43
 
 **Verificación:** `npm run lint` limpio; `npx tsx --test tests/repair-routing.test.ts` 1/1;
 `npm test` **440/440 en 59 suites**; `npm run build` OK (aviso no bloqueante de chunk >500 kB).
+
+### 1.30 Content — Tema 17 General lote 3 (terminación y ejecución forzosa, arts. 84-104) (2026-12-03)
+
+Third batch of Tema 17 General (`topic_procedimiento_tema_17`), authored only from
+`tema 17g resumen integrado (pdf + clase + test).md` + `tema 17g fichas MCQ (para banco).md`
+(fichas C055-C081) + `Diapositivas tema 17 g ss.pdf`, verified against the consolidated
+Ley 39/2015 (BOE-A-2015-10565). There is **no class transcript for arts. 79-104** (the
+recording ends at slide 22/44, art. 78), so no professor attribution is invented for this
+batch. Added 16 validated MCQs `item-t17g-63…78`, one per approved gap: 85.2 pago voluntario
+(salvo reposición/indemnización), 87 actuaciones complementarias (acuerdo motivado, ≤15 días,
+7 días de alegaciones, suspensión), 88.3 congruencia y prohibición de agravar, 90.1
+inalterabilidad de hechos + 15 días por mayor gravedad, 90.2-3 ejecutividad sin recurso
+ordinario + suspensión cautelar, 90.4 daños a las AAPP (procedimiento complementario
+ejecutivo que agota la vía administrativa), 91 responsabilidad patrimonial (6 meses, silencio
+negativo), 95 caducidad (paralización imputable, 3 meses, no interrumpe prescripción), 96.1-3
+simplificada (oposición expresa → ordinaria; desestimación en 5 días sin recurso; silencio =
+desestimación), 96.4-5 especialidades (patrimonial: quien tramita; sancionador leve: quien
+inicia, sin oposición), 96.6 a-h trámites (alegaciones 5 días, audiencia solo si desfavorable,
+resolución 30 días), 96.6.g dictamen (suspensión automática, 15 días, contrario al fondo →
+ordinaria convalidando lo actuado), 98 ejecutoriedad (excepción incluye el potestativo de
+reposición), 100 proporcionalidad + medio menos restrictivo + domicilio con consentimiento o
+autorización judicial, 103 multa coercitiva (solo con ley, reiterable, compatible con
+sanciones) y 104 compulsión (no hacer/soportar con ley expresa; hacer no cumplida →
+resarcimiento). Reused the 6 existing clusters and 6 existing pairs (arts. 89-90 → `oficio`;
+terminación/ejecución → `garantias`; art. 87 → `alegaciones_vs_audiencia`); no new
+clusters/pairs. All source keys written as `A`; `rebalanceCanonicalMcqOptions` assigns the
+canonical positions (whole-bank key balance 20/19/20/19).
+
+**Anchors:** arts. 96.6/96.6.g/96.7 are document-verified in the resumen (§7.A/§7.B). The rest
+(arts. 85.2, 87, 88.3, 90.x, 91, 95, 96.1-5, 98, 100, 103, 104) are PDF+BOE without individual
+§7.B verification and are treated as **internal-source** (not independently BOE-verified in this
+batch). No teacher slip from §8 is encoded as a key.
+
+**Deferred (~18 facts):** arts. 84 (formas de terminación), 86 (terminación convencional), 89
+(archivo sin propuesta y propuesta de resolución), 92 (competencia para resolver en
+responsabilidad patrimonial), 93-94 (desistimiento y renuncia), 97 (título), 99 (ejecución
+forzosa y apercibimiento), 101 (apremio), 102 (ejecución subsidiaria) y matices no
+seleccionados de 88/90/96. Ver `docs/CONTENT-COVERAGE.md` §Tier B.
+
+**Files:** `server/seedDataTema17General.ts` (62→78, cabecera y descripción del topic
+actualizadas a lotes 1-3), `tests/tema17g-bank.test.ts` (T1/T2 62→78; T9/T10/T12 intactos),
+`tests/seed-reconcile.test.ts` R1 817→833, README, docs/ACCEPTANCE.md (criterio 21),
+docs/CONTENT-COVERAGE.md (fila 62→78 + cierre Tier B). Diario
+`docs/sessions/2026-12-03-t17g-art84-104.md`.
+
+**Verificación:** `npm run lint` limpio; `npx tsx --test tests/tema17g-bank.test.ts` 12/12;
+`npx tsx --test tests/seed-reconcile.test.ts` 19/19 (R1 833/833);
+`npx tsx --test tests/doc-freshness.test.ts` X1/X3 verdes; `npm test` **440/440 en 59 suites**;
+`npm run build` OK (aviso no bloqueante de chunk >500 kB).
 
