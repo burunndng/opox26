@@ -34,19 +34,19 @@
 
 The app is a complete local-first implementation: P1–P6 are closed and the table below records verified behavior with its evidence. Historical phase notes are audit trail, not acceptance evidence.
 
-> **Próximos pasos:** latest session diary `docs/sessions/2026-12-02-whole-repo-audit.md` — auditoría estratégica completa (`docs/audit/2026-12-02-whole-repo-audit/REPORT.md`): priorizar trust & integrity antes de contenido nuevo: N1 endurecer backup import/restore (FIND-001 S1) + tests HTTP; N2 completar repair routing E10–E20 (FIND-002 S1); N3 unificar validación legacy/moderna (FIND-004); N4 CI mínimo lint/test/build (FIND-005). Después: descomponer ActivityRunner/ContentStudio y smoke Playwright. Pendientes previos: smoke visual UI, Tema 5 parte 2, Tema 17 arts. 84–104 (`docs/CONTENT-COVERAGE.md` §Tier B).
+> **Próximos pasos:** latest session diary `docs/sessions/2026-12-02-whole-repo-audit.md` — auditoría estratégica completa (`docs/audit/2026-12-02-whole-repo-audit/REPORT.md`): priorizar trust & integrity antes de contenido nuevo: N1 endurecer backup import/restore (FIND-001 S1) + tests HTTP; N2 completar repair routing E10–E20 (FIND-002 S1); N3 unificar validación legacy/moderna (FIND-004); N4 CI mínimo lint/test/build (FIND-005). Después: descomponer ActivityRunner/ContentStudio y smoke Playwright. Pendientes previos: smoke visual UI, Tema 5 parte 2, Tema 17 arts. 84–104 (`docs/CONTENT-COVERAGE.md` §Tier B). Contenido cerrado hoy: Tema 10 lesson 2, 12 ítems `item-t10-51…62` (§1.26); diario `docs/sessions/2026-12-03-tema10-lesson2.md`.
 > Diary entry = source of truth; update this pointer in the same commit as the next diary entry.
 
 | Area | Current status | Evidence / next focus |
 |---|---|---|
 | Stack | Vite 8 + React 19 + Express 4 + TypeScript, `npm run dev` = `tsx server.ts` | `package.json` |
 | Persistence | SQLite exists; restart behavior now covered by an isolated two-boot regression test | `server/db.ts`, `tests/persistence.test.ts` |
-| Tests | Full suite green — **430 tests / 57 suites** (2026-11-27; `npm run lint`, `npm test`, `npm run build` OK; smoke visual pendiente) | `npm test`, `tests/helpers/isolation.ts`, P2.3 regression guard |
+| Tests | Full suite green — **435 tests / 58 suites** (2026-12-03; `npm run lint`, `npm test`, `npm run build` OK) | `npm test`, `tests/helpers/isolation.ts`, P2.3 regression guard |
 | Data model | Core types and SQLite tables stable; seed relationships are guarded by the integrity/reconcile suites | `src/types.ts`, `server/sqlite/connection.ts`, `tests/seed-integrity.test.ts` F1–F12, `tests/seed-reconcile.test.ts` R1–R18 |
 | Activity surfaces | All required formats wired to production scorers; cognitive-state / near-miss / quadrant evaluation complete (P4) | `src/components/ActivityRunner.tsx`, `src/scoring/evaluateItem.ts`, `tests/non-mcq-evaluation.test.ts`, `tests/scorer-hardening.test.ts` |
 | Content pipeline | Text/PDF import, offline atom suggestions, eligibility filter, quality-gated promotion and atomic/idempotent full-set saving enforced (P3) | `server/pdfImport.ts`, `server/heuristics.ts`, `server/validationWarnings.ts`, `ContentStudio.tsx`, `server/db.ts:createContentSet`, `tests/content-set-save.test.ts` |
 | Scheduler | Due filter, daily new-item cap, graduation flags, maintenance and deterministic interleaving covered (P5) | `server/scheduler.ts`, `server/queueOrder.ts`, `tests/queue-order.test.ts` G1–G7, `tests/srs-graduation.test.ts`, `tests/interleaving-hardening.test.ts` |
-| Seed | 799 seeded items / 805 practice-eligible across 14 topics + retrieval/pretest; topic split and legacy re-homing guarded | `server/seedData*.ts`, `tests/seed-integrity.test.ts` F11–F12, `tests/seed-reconcile.test.ts` R1/R18 |
+| Seed | 817 seeded items / 817 practice-eligible across 14 topics + retrieval/pretest + 2 supuestos prácticos | `server/seedData*.ts`, `src/data/supuestosPracticos.ts`, `tests/seed-integrity.test.ts` F11–F12, `tests/seed-reconcile.test.ts` R1/R18 |
 | Export/import | Anki/CSV/Quizlet/Markdown/backup plus validated JSON/CSV item import (P6) | `server/exporter.ts`, `server/importItems.ts`, `tests/oposilab.test.ts` 12, 15–15d |
 
 ### 1.19 Content — Tema 4 (cotización) new bank from class 16-11 (2026-11-19)
@@ -148,7 +148,7 @@ Micro-lote (Tier B) para cerrar la fila «Ámbito subjetivo de la Ley 39/2015 (a
 - `npm run lint`: `tsc --noEmit` limpio (2026-11-27).
 - `npm test`: **430/430 en 57 suites** (41 ficheros `tests/*.test.ts`, 0 fallos, ~11 s, 2026-11-27).
 - `npm run build`: OK (2026-11-27, `vite build` + `esbuild server.ts` → `dist/server.cjs`; aviso no bloqueante de chunk >500 kB).
-- Contenido: `tests/seed-reconcile.test.ts` R1 confirma 799 sembrados / 805 elegibles; `tests/doc-freshness.test.ts` X1–X5 verdes (conteos y matriz alineados). Integridad de bancos/semillas y puertas de validación/a11y verdes en la suite completa.
+- Contenido: `tests/seed-reconcile.test.ts` R1 confirma 817 sembrados / 817 elegibles; `tests/doc-freshness.test.ts` X1/X3 verdes (conteos y matriz alineados). Integridad de bancos/semillas y puertas de validación/a11y verdes en la suite completa.
 
 > **Nota histórica:** las verificaciones registradas en §1.3–§1.12, §1.14–§1.15 corresponden a sus fechas/lotes respectivos (p.ej. §1.15: 347/347 en 45 suites el 2026-11-11). Este apartado refleja la línea base verificada más reciente.
 
@@ -685,4 +685,40 @@ implementation_plan.md §1/§1.13, .opencode/agent/oposilab-pm.md counts updated
 **Verificación:** `npm run lint` limpio; `npm test` **430/430 en 57 suites** (41 ficheros, 0 fallos,
 ~11 s); `npm run build` OK (aviso no bloqueante de chunk >500 kB). Focales verdes:
 `tests/tema17g-bank.test.ts`, `tests/seed-reconcile.test.ts`, `tests/doc-freshness.test.ts`.
+
+### 1.26 Content — Tema 10 lesson-2 gap audit (2026-12-03)
+
+Audited `Documents/OPOSICIONES/ESPECIFICO/T10/resumen lesson 2 transcript + materials.txt`
+(clase 02-12-2026, transcript + materiales) against the 50-item bank built from lesson 1
+(§1.20). Added 12 validated MCQs `item-t10-51…62` closing: triada arts. 235/236/237 (112 días
+sí computan para la carencia, 270 días no; ventana de 9 meses antes del nacimiento a 6 años
+después; excedencia hasta 3 años), D.T. 41.ª (lagunas 49–60 al 100 %, 61–84 al 80 %), arts.
+209.2/.3 (exclusión de subidas salariales, salvo antigüedad y ascensos reglamentarios),
+art. 3.2.d RD 453/2022 (extinción de convenios especiales — única letra ausente del art. 3.2),
+art. 210.1 (tope del 100 % a los 37 años), art. 210.2 (exclusiones de la demora y elección
+supletoria), art. 208.1.c (pensión superior a la mínima teórica a los 65 años), jubilación
+flexible (revisión de BR, porcentaje y coeficientes al cesar), jubilación activa (aplicación
+65 % + 5 pp × 2 = 75 %), art. 213 (compatibilidad al 100 %) y art. 60 (traspaso de la brecha,
+efectos desde el séptimo mes si la resolución es tardía). Reutilizados los 8 clústeres y 5 pares
+existentes, sin meta nuevos. `DT cuadragésima primera TRLGSS` marcado como internal-source en el
+resumen del lote; el resto son anclas ya verificadas en el banco.
+
+**Deferred:** tramo 2026 de la D.T. 40.ª (ya cubierto como distractor en `item-t10-17`/18),
+«último día del mes natural» del art. 46.4.c RD 84/1996 (candidato de swap), cómputo recíproco,
+régimen de mutualistas de la D.T. 4.ª, art. 206/RD 402/2025, suspensión de la diapositiva 43 y
+ contradicciones/erratas de la clase 02-12 (STJUE 2025, 1,4 días, «superior» vs «inferior»,
+«podrán» del art. 215.2.c, horquilla CEF 33–80 %). Ver `docs/CONTENT-COVERAGE.md` §Tier B.
+
+**Bookkeeping:** `server/seedDataTema10.ts` (50→62, cabeceras y comentario de reparto
+actualizados), `tests/tema10-bank.test.ts` (T1/T2 50→62), `tests/seed-reconcile.test.ts` R1
+805→817, README, docs/ACCEPTANCE.md, docs/CONTENT-COVERAGE.md (fila 50→62 + cierre Tier B),
+CODEBASE.md, plan §1/§1.13 y `.opencode/agent/oposilab-pm.md`. Diario
+`docs/sessions/2026-12-03-tema10-lesson2.md`.
+
+**Verificación:** `npm run lint` limpio (tsc --noEmit); `tests/tema10-bank.test.ts` 10/10 a la
+primera pasada (sin fugas `detectAnswerInStem`, ratio de longitud y rachas dentro de límites);
+`tests/seed-reconcile.test.ts` 19/19 (R1 817/817); `tests/doc-freshness.test.ts` X1/X3 verdes;
+`npm test` **435/435 en 58 suites**; `npm run build` OK (aviso no bloqueante de chunk >500 kB).
+Las puertas W5 (promotion gate) y V4 (validation warnings) confirman cero errores críticos en
+todo el banco sembrado, incluidos los 12 ítems nuevos.
 

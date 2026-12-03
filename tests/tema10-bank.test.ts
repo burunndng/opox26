@@ -10,7 +10,8 @@ import type { Item } from '../src/types.ts';
  * Tema 10 específico ("Protección por jubilación") bank integrity.
  * Batch authored from the 2026-11-18 class (transcript + Diaposiivas tema 10ss.pdf)
  * plus BOE-verified anchors (TRLGSS, RD 453/2022, RDL 3/2026, RD 1539/2003).
- * 50 standard MCQs; no item encodes a deferred or unverified teacher claim.
+ * 62 standard MCQs (lesson-2 batch 51–62 added 2026-12-03); no item encodes a
+ * deferred or unverified teacher claim.
  */
 const TOPIC = 'topic_seguridad_social_tema_10';
 const tema10 = seedItems.filter((item) => item.topic_id === TOPIC);
@@ -43,17 +44,17 @@ function longestPositionRun(items: Item[]): { position: number; length: number; 
 }
 
 describe('Tema 10 específico bank integrity', () => {
-  test('T1: the bank holds the audited 50 items', () => {
-    assert.equal(tema10.length, 50, 'Tema 10 must hold 50 items');
-    assert.equal(batch.length, 50, 'seedItemsTema10 must export 50 items');
+  test('T1: the bank holds the audited 62 items', () => {
+    assert.equal(tema10.length, 62, 'Tema 10 must hold 62 items');
+    assert.equal(batch.length, 62, 'seedItemsTema10 must export 62 items');
   });
 
-  test('T2: unique contiguous id series item-t10-1..50', () => {
+  test('T2: unique contiguous id series item-t10-1..62', () => {
     const ids = tema10.map((item) => item.id);
     assert.equal(new Set(ids).size, ids.length, 'duplicate ids');
     const numbers = ids.map((id) => Number(id.split('-').pop())).sort((a, b) => a - b);
     assert.equal(numbers[0], 1);
-    assert.equal(numbers[numbers.length - 1], 50);
+    assert.equal(numbers[numbers.length - 1], 62);
     numbers.forEach((value, i) => assert.equal(value, i + 1, `gap at ${i + 1}`));
   });
 

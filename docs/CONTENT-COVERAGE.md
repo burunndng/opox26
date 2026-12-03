@@ -19,7 +19,7 @@ baseline; after each content batch, refresh the affected row here in the same co
 | Tema 3 General (TC) | clase 26-10 (§1.7) | 24 | 2026-11-03 | auditado (new bank) |
 | Tema 9 (nacimiento y cuidado) | clase 4-11 + parte 2 + supuesto (§1.10, §1.11) | 61 | 2026-11-09 | auditado |
 | Tema 4 específico (cotización) | clase 16-11 (grupos 473/475) — resumen de transcript + deck + NORMATIVA | 48 | 2026-11-19 | auditado |
-| Tema 10 específico (jubilación) | clase 18-11 — transcript + `Diaposiivas tema 10ss.pdf` (resumen en `ESPECIFICO/T10/`) | 50 | 2026-11-20 | auditado (49–50 vs digest Tipos jubilación.md) |
+| Tema 10 específico (jubilación) | clase 18-11 (`Diaposiivas tema 10ss.pdf`) + clase 02-12 (`resumen lesson 2 transcript + materials.txt`, ítems 51–62) | 62 | 2026-12-03 | auditado (lesson 2: triada de hijos, lagunas por brecha, 37 años, demora, flexible/activa, traspaso) |
 | Tema 4 General (La Corona) | clase 23-11 — resumen de clase + `Resumen T4g (resumen SOLO del pdf).txt` (CE arts. 56–65, RD 1368/1987, RD 434/1988) | 47 | 2026-11-25 (§1.21) | auditado (new bank) |
 | Tema 5 General (Poder Legislativo y Defensor del Pueblo, parte 1) | clase 23-11 — transcript + resumen de clase + `t5g resumen (SOLO del pdf).txt` (CE arts. 66–80 y 134, LOREG, Reforma 2026) | 50 | 2026-11-25 (§1.22) | auditado (new bank, parcial) |
 | Tema 17 General (procedimiento común, lotes 1-2) | clases 26-11 y 25-11 — `tema17 general esson transcript .txt` (diapositivas 1-22, arts. 54-78) + Test 1 comentado de la clase 2 (`transcript T17g lesson 2.txt`, arts. 54-73 y adelanto art. 85) + `tema 17g resumen integrado (pdf + clase + test).md` (BOE-A-2015-10565) | 62 | 2026-12-02 (§1.25) | auditado (new bank, parcial) |
@@ -51,7 +51,8 @@ baseline; after each content batch, refresh the affected row here in the same co
       salvo la Regencia; el aforamiento ante las Salas de lo Civil y de lo Penal del Tribunal
       Supremo se rige por el art. 55 bis LOPJ (LO 6/1985, añadido por LO 4/2014). Corregido en
       `item-t4g-12` y `item-t4g-13` tras verificar el texto consolidado del BOE (2026-11-25).
-- [ ] Tabla coeficientes reductores del Deck Tema 10 (7,5 % para 30–34 años) — no coincide con los tramos vigentes del art. 207; suelo 56 para el 45 % e hipótesis del profesor sobre el cálculo del 45 % también diferidos (§7 del resumen Tema 10)
+- [ ] Tabla coeficientes reductores del Deck Tema 10 (7,5 % para 30–34 años) — el resumen de la clase 02-12 la reinterpreta como escala del régimen transitorio de mutualistas (D.T. 4.ª TRLGSS), no del art. 207, pero sigue sin verificación BOE independiente; suelo 56 para el 45 % e hipótesis del profesor sobre el cálculo del 45 % también diferidos (§7 de ambos resúmenes)
+- [ ] Tema 10 lesson 2 — tramo 2026 de la D.T. 40.ª (302 bases de 304 ÷ 352,33) ya aparece como distractor en `item-t10-17` y `item-t10-18`, por lo que no se generó ítem nuevo; «último día del mes natural» del art. 46.4.c RD 84/1996 queda como candidato de swap (§6 y §7 del resumen lesson 2)
 - [ ] Tabla RG/TREBEP del §3.6 del resumen parte 2 (Tema 9), §1.11
 - [ ] Reconcile professor contradictions: 360/180 days, 50 % wording, SMI figures,
       "Victoria 4× SMI" (Tema 9), §1.11
@@ -87,6 +88,10 @@ baseline; after each content batch, refresh the affected row here in the same co
 - [x] Acto de trámite cualificado (art. 112.1 L39/2015), marcado como "tipo de examen clave" en la
       guía de estudio y ausente del banco
 - [x] Límites a la extensión de la nulidad (arts. 49–51 L39/2015) y ejecutividad (art. 38)
+
+### Closed in the Tema 10 lesson-2 gap audit (2026-12-03)
+
+- [x] **Tema 10, clase 02-12-2026** — 12 ítems (`item-t10-51…62`) añadidos al banco de 50: triada arts. 235/236/237 (112 días vs. 270, ventana de 9 meses a 6 años, excedencia), D.T. 41.ª (lagunas 49–60 al 100 %, 61–84 al 80 %), arts. 209.2/.3 (subidas salariales, salvo antigüedad y ascensos), art. 3.2.d RD 453/2022 (extinción de convenios especiales), art. 210.1 (tope del 100 % a los 37 años), exclusiones y defecto del complemento de demora, art. 208.1.c (pensión superior a la mínima teórica), jubilación flexible (revisión al cesar), activa (65 % + 10 pp = 75 %), art. 213 (compatibilidad al 100 %) y traspaso de la brecha de género (séptimo mes). Ancla `DT cuadragésima primera TRLGSS` marcada como internal-source; el resto reutiliza anclas ya verificadas del banco. Diferidos: ver §Tier B y `docs/sessions/2026-12-03-tema10-lesson2.md`.
 
 ## How to maintain this tracker
 

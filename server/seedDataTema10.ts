@@ -18,7 +18,8 @@
  *
  * Authoring note: as in the Tema 4 bank, `buildMcq` puts the correct option at
  * A; `rebalanceCanonicalMcqOptions` in seedData.ts assigns the final canonical
- * position. 48 items = six full cycles of [0,1,3,2,0,2,1,3] → 12 per position.
+ * position from the global MCQ cycle. The lesson-2 batch appends 12 items
+ * (51–62), leaving 62 items in the bank.
  */
 
 import type { Item, MCQOption, TrapType, CognitiveOperation } from '../src/types.ts';
@@ -81,8 +82,8 @@ function buildMcq(spec: McqSpec): Item {
   };
 }
 
-/** 8 hecho causante/efectos + 4 requisitos + 8 base + 6 cuantía + 10 no imputable
- *  + 6 otras anticipaciones + 4 parcial/flexible/activa + 2 brecha = 48 ítems. */
+/** 9 hecho causante/efectos + 6 requisitos + 10 base + 8 cuantía + 10 no imputable
+ *  + 7 otras anticipaciones + 9 parcial/flexible/activa + 3 brecha = 62 ítems. */
 export const seedItemsTema10: Item[] = [
   // 1–8: hecho causante y efectos económicos
   buildMcq({
@@ -1119,4 +1120,248 @@ buildMcq({
     corrective_rule: 'Base relevante: ≥65 % de la media de los últimos 6 meses.',
     difficulty: 4,
     cognitive_operations: ['numeric_precision', 'application'],
-  }),];
+  }),
+
+  // 51–62: lesson-2 gap audit (clase 02-12-2026, transcript + materiales)
+  buildMcq({
+    id: 'item-t10-51',
+    cluster_id: 'cluster_t10_requisitos_edad_cotizacion',
+    stem: 'Una solicitante quiere sumar al mínimo exigido dos conceptos vinculados a sus hijos: el nacimiento sin cotizar y el cuidado posterior. ¿Cómo trata la ley cada uno?',
+    prompt_before_options: 'Separe el cómputo por nacimiento del beneficio por cuidados.',
+    correct: {
+      text: 'El parto sí; los cuidados no',
+      explanation: 'Los días por parto del art. 235 sí sirven para alcanzar el período mínimo de cotización, mientras que los beneficios por cuidado del art. 236 se acumulan pero no sirven para ese mínimo.',
+    },
+    distractors: [
+      { text: 'Ambos sirven porque se acumulan por el mismo hijo', trap_type: 'conceptual_merger', explanation: 'La acumulación no convierte el beneficio por cuidados en cómputo de la carencia mínima.', condition_if_correct: 'Si ambos conceptos sirvieran para el mínimo.' },
+      { text: 'Ninguno sirve: solo cuentan los meses con alta efectiva', trap_type: 'overbroad_statement', explanation: 'El art. 235 permite precisamente suplir la falta de cotización en el parto.', condition_if_correct: 'Si no existiera el cómputo asimilado por parto.' },
+      { text: 'Solo el segundo, por ser el más reciente en el tiempo', trap_type: 'rule_exception_swap', explanation: 'El orden cronológico no invierte la regla: sirve el parto, no el cuidado posterior.', condition_if_correct: 'Si primara el beneficio más cercano al devengo.' },
+    ],
+    legal_basis: 'Arts. 235 y 236 TRLGSS',
+    rule_statement: 'Los períodos de cotización asimilados por parto del art. 235 TRLGSS computan para alcanzar el período mínimo de quince años, mientras que los beneficios por cuidado de hijos o menores del art. 236 TRLGSS, aunque se acumulan a los anteriores por el mismo hijo, no sirven para cumplir ese mínimo.',
+    corrective_rule: 'Parto → sí para la carencia; cuidados → no, aunque se suman.',
+    difficulty: 4,
+    cognitive_operations: ['micro_discrimination', 'exception_detection'],
+  }),
+  buildMcq({
+    id: 'item-t10-52',
+    cluster_id: 'cluster_t10_requisitos_edad_cotizacion',
+    stem: 'Una trabajadora extinguió su contrato antes de que naciera su hijo y después volvió a cotizar. ¿Dentro de qué límites temporales se computan los beneficios por cuidado?',
+    prompt_before_options: 'La ventana arranca antes del nacimiento y se cierra años después.',
+    correct: {
+      text: 'Desde nueve meses antes y hasta el sexto año',
+      explanation: 'El art. 236 TRLGSS exige que la relación laboral se extinga o termine el desempleo entre los nueve meses anteriores al nacimiento (tres en adopción) y la finalización del sexto año posterior.',
+    },
+    distractors: [
+      { text: 'Desde la adopción hasta los tres años del menor', trap_type: 'temporal_confusion', explanation: 'Los tres años son el límite de la excedencia del art. 237, no el de esta ventana.', condition_if_correct: 'Si se aplicara el plazo de la excedencia.' },
+      { text: 'Solo desde el nacimiento y durante los seis primeros meses', trap_type: 'hyper_narrow_statement', explanation: 'La ventana es más amplia: empieza antes del nacimiento y llega hasta el sexto año.', condition_if_correct: 'Si el beneficio se limitara al primer semestre.' },
+      { text: 'Desde el cese hasta la reincorporación, sin límite superior', trap_type: 'overbroad_statement', explanation: 'La ley fija un cierre temporal: la finalización del sexto año posterior.', condition_if_correct: 'Si no existiera un tope temporal.' },
+    ],
+    legal_basis: 'Arts. 236 y 237 TRLGSS',
+    rule_statement: 'Los beneficios por cuidado de hijos o menores del art. 236 TRLGSS se computan hasta 270 días cuando la relación laboral se extingue o finaliza la prestación por desempleo entre los nueve meses anteriores al nacimiento (tres meses antes de la adopción) y la finalización del sexto año posterior; los días de excedencia por cuidado del art. 237 TRLGSS son cotización efectiva hasta los tres años del hijo.',
+    corrective_rule: 'Ventana: 9 meses antes → fin del sexto año; excedencia hasta 3 años.',
+    difficulty: 4,
+    cognitive_operations: ['application', 'micro_discrimination'],
+  }),
+  buildMcq({
+    id: 'item-t10-53',
+    cluster_id: 'cluster_t10_base_reguladora',
+    stem: 'Mientras la brecha de género supera el umbral legal, cambia la integración de las lagunas de cotización. ¿Qué porcentajes se aplican a las mensualidades intermedias?',
+    prompt_before_options: 'La regla general del 50 % se sustituye mientras se mantenga esa brecha.',
+    correct: {
+      text: 'El 100 % y después el 80 %',
+      explanation: 'La disposición transitoria cuadragésima primera eleva al 100 % las mensualidades 49 a 60 y al 80 % las 61 a 84 mientras la brecha de género supere el 5 por ciento.',
+    },
+    distractors: [
+      { text: 'El 50 % de la base mínima en todas las mensualidades', trap_type: 'partial_rule_accuracy', explanation: 'Es la regla general del art. 209.1.b, desplazada mientras la brecha sea superior al 5 %.', condition_if_correct: 'Si la brecha no alcanzara el umbral.' },
+      { text: 'El 100 % en las primeras 48 y el 50 % a partir de ahí', trap_type: 'rule_exception_swap', explanation: 'Invierte los tramos: el 100 % se extiende a las mensualidades 49 a 60.', condition_if_correct: 'Si no existiera la mejora por brecha.' },
+      { text: 'El 80 % desde la primera mensualidad sin obligación de cotizar', trap_type: 'numeric_substitution', explanation: 'El 80 % se reserva a las mensualidades 61 a 84.', condition_if_correct: 'Si el 80 % se aplicara desde el inicio.' },
+    ],
+    legal_basis: 'DT cuadragésima primera TRLGSS',
+    rule_statement: 'Mientras la brecha de género sea superior al 5 por ciento, las mujeres trabajadoras por cuenta ajena y los hombres que acrediten las reglas primera o segunda del art. 60.1.b integran las mensualidades 49 a 60 al 100 % de la base mínima del Régimen General y las mensualidades 61 a 84 al 80 %, en lugar del 50 % general.',
+    corrective_rule: 'Brecha > 5 %: 49–60 al 100 %, 61–84 al 80 %.',
+    difficulty: 4,
+    cognitive_operations: ['numeric_precision', 'exception_detection'],
+  }),
+  buildMcq({
+    id: 'item-t10-54',
+    cluster_id: 'cluster_t10_base_reguladora',
+    stem: 'Al calcular la base reguladora se descartan ciertos aumentos de las bases de los dos últimos años. ¿Qué incrementos escapan a esa exclusión?',
+    prompt_before_options: 'La ley salva los aumentos ligados a la carrera profesional del interesado.',
+    correct: {
+      text: 'Los de antigüedad y ascensos reglamentarios',
+      explanation: 'El art. 209.3 TRLGSS exceptúa de la exclusión los incrementos derivados estrictamente de normas legales o convenidas sobre antigüedad y ascensos reglamentarios de categoría profesional.',
+    },
+    distractors: [
+      { text: 'Todos los incrementos, sin ninguna salvedad', trap_type: 'absolute_relative_confusion', explanation: 'La norma contiene una salvedad expresa para antigüedad y ascensos.', condition_if_correct: 'Si la exclusión fuera absoluta.' },
+      { text: 'Los aprobados por el convenio antes del hecho causante', trap_type: 'factual_misapplication', explanation: 'No basta la fecha del convenio: la excepción atiende a la naturaleza del incremento.', condition_if_correct: 'Si el criterio fuera temporal.' },
+      { text: 'Los que no superen el incremento medio interanual', trap_type: 'numeric_substitution', explanation: 'Ese es el umbral para excluir, no para salvar el incremento.', condition_if_correct: 'Si se invirtiera la regla.' },
+    ],
+    legal_basis: 'Arts. 209.2 y 209.3 TRLGSS',
+    rule_statement: 'No se computan los incrementos de base de los dos últimos años derivados de subidas salariales superiores al incremento medio interanual del convenio colectivo aplicable, salvo los que sean consecuencia estricta de normas legales o convenidas sobre antigüedad y ascensos reglamentarios de categoría profesional.',
+    corrective_rule: 'Se excluyen las subidas por encima del convenio, salvo antigüedad y ascensos.',
+    difficulty: 4,
+    cognitive_operations: ['exception_detection', 'application'],
+  }),
+  buildMcq({
+    id: 'item-t10-55',
+    cluster_id: 'cluster_t10_hecho_causante_efectos',
+    confusion_pair_id: 'pair_t10_hecho_causante_vs_efectos',
+    stem: 'Un antiguo diputado autonómico pierde la cobertura que le otorgaba su convenio cuando cesa en el cargo. ¿Qué fecha marca el devengo de su pensión?',
+    prompt_before_options: 'Aplique la regla especial de los convenios extinguidos.',
+    correct: {
+      text: 'El día en que se extingue el convenio',
+      explanation: 'En los supuestos del art. 3.2.d RD 453/2022, el hecho causante es el día de extinción del convenio especial.',
+    },
+    distractors: [
+      { text: 'La fecha en que cumple la edad ordinaria de jubilación', trap_type: 'temporal_confusion', explanation: 'La edad puede cumplirse antes: sin convenio no se fija ahí el devengo.', condition_if_correct: 'Si el derecho se agotara por edad.' },
+      { text: 'El día siguiente a la resolución que declara el cese', trap_type: 'wrong_start_date', explanation: 'El día siguiente es el de efectos económicos, no el del hecho causante.', condition_if_correct: 'Si se preguntara por el cobro.' },
+      { text: 'La fecha en que presentó la solicitud de la pensión', trap_type: 'factual_misapplication', explanation: 'La solicitud puede adelantarse, pero no fija la extinción del convenio.', condition_if_correct: 'Si la instancia marcara el devengo.' },
+    ],
+    legal_basis: 'Art. 3.2.d RD 453/2022',
+    rule_statement: 'Cuando se extingue, por pérdida de la condición de que se trate, el convenio especial de diputados y senadores de las Cortes Generales, de miembros de parlamentos y gobiernos de comunidades autónomas o de españoles funcionarios o empleados de organizaciones internacionales intergubernamentales, la pensión se entiende causada el día de la extinción del convenio.',
+    corrective_rule: 'Convenio extinguido → fecha de extinción, no la de la solicitud.',
+    difficulty: 4,
+    cognitive_operations: ['application', 'institutional_discrimination'],
+  }),
+  buildMcq({
+    id: 'item-t10-56',
+    cluster_id: 'cluster_t10_cuantia_demora',
+    stem: 'Un trabajador quiere saber cuándo se agota la escala de porcentajes del art. 210 y su pensión alcanza el máximo. ¿Con qué carrera cotizada se llega a ese punto?',
+    prompt_before_options: 'El 50 % inicial y los dos tramos mensuales se combinan hasta el tope.',
+    correct: {
+      text: 'Con treinta y siete años cotizados',
+      explanation: 'Al 50 % de los primeros quince años se suman 248 × 0,19 % = 47,12 % y 16 × 0,18 % = 2,88 %, alcanzando el 100 % a los treinta y siete años.',
+    },
+    distractors: [
+      { text: 'Con treinta y cinco años y seis meses de cotización', trap_type: 'numeric_precision', explanation: 'Es la carrera de la edad ordinaria reducida, no el agotamiento de la escala.', condition_if_correct: 'Si el tope se alcanzara antes.' },
+      { text: 'Con cuarenta años, por aplicación del límite de la pensión', trap_type: 'factual_misapplication', explanation: 'El límite de la pensión no retrasa el porcentaje máximo de la base reguladora.', condition_if_correct: 'Si rigiera el tope mensual.' },
+      { text: 'Con treinta y tres años, como en la anticipación no imputable', trap_type: 'wrong_legal_object', explanation: 'Treinta y tres años es la carencia del art. 207, ajena al porcentaje.', condition_if_correct: 'Si se aplicara otra carencia.' },
+    ],
+    legal_basis: 'Art. 210.1 TRLGSS',
+    rule_statement: 'La cuantía se fija aplicando el 50 % por los primeros quince años y, desde el decimosexto, el 0,19 % por cada uno de los meses 1 a 248 y el 0,18 % por los restantes, hasta el 100 % de la base reguladora, que se alcanza con treinta y siete años de cotización (15 años más 264 meses).',
+    corrective_rule: 'Tope del 100 % a los 37 años: 50 % + 47,12 % + 2,88 %.',
+    difficulty: 4,
+    cognitive_operations: ['numeric_precision', 'application'],
+  }),
+  buildMcq({
+    id: 'item-t10-57',
+    cluster_id: 'cluster_t10_cuantia_demora',
+    stem: '¿En cuáles de estas fórmulas de jubilación puede percibirse el complemento económico por demora?',
+    prompt_before_options: 'La elección se hace en la solicitud; si no se elige, rige la letra a).',
+    correct: {
+      text: 'Ni en la parcial ni en la flexible',
+      explanation: 'El complemento por demora no se aplica en la jubilación parcial, en la flexible ni en el acceso desde una situación asimilada al alta, aunque sí es compatible con la jubilación activa.',
+    },
+    distractors: [
+      { text: 'En todas, incluida la parcial con contrato de relevo', trap_type: 'overbroad_statement', explanation: 'La jubilación parcial está expresamente excluida del complemento de demora.', condition_if_correct: 'Si no hubiera exclusiones.' },
+      { text: 'Solo en la flexible, pero nunca en la activa', trap_type: 'rule_exception_swap', explanation: 'Ocurre al revés: la flexible se excluye y la activa es compatible, sin nuevos incrementos.', condition_if_correct: 'Si se invirtieran las reglas.' },
+      { text: 'En ninguna: la demora solo sube el porcentaje de la base', trap_type: 'factual_misapplication', explanation: 'Existe el complemento de demora, con tres modalidades de elección.', condition_if_correct: 'Si no existiera el complemento.' },
+    ],
+    legal_basis: 'Art. 210.2 TRLGSS',
+    rule_statement: 'El complemento económico por jubilación demorada se elige una sola vez en la solicitud (por defecto, el porcentaje adicional de la letra a), es compatible con la jubilación activa sin generar nuevos incrementos mientras esta se mantenga, y no se aplica en la jubilación parcial, en la flexible ni en el acceso desde una situación asimilada al alta.',
+    corrective_rule: 'Demora: no en parcial/flexible/asimilada; sí en activa; defecto letra a).',
+    difficulty: 4,
+    cognitive_operations: ['exception_detection', 'micro_discrimination'],
+  }),
+  buildMcq({
+    id: 'item-t10-58',
+    cluster_id: 'cluster_t10_anticipada_otras',
+    stem: 'Además de la edad y de la cotización exigidas, el art. 208 impone una condición económica para anticipar por voluntad propia. ¿Cuál es?',
+    prompt_before_options: 'Se valora la cuantía que se cobraría al cumplir sesenta y cinco años.',
+    correct: {
+      text: 'Que la pensión resulte superior a la mínima',
+      explanation: 'El importe de la pensión a percibir debe resultar superior a la cuantía de la pensión mínima que correspondería al interesado por su situación familiar al cumplir los sesenta y cinco años.',
+    },
+    distractors: [
+      { text: 'Que la pensión iguale el tope máximo de las pensiones públicas', trap_type: 'wrong_legal_object', explanation: 'No se exige el tope, sino superar la mínima por situación familiar.', condition_if_correct: 'Si el requisito fuera el límite máximo.' },
+      { text: 'Que se acrediten dos años dentro de los últimos quince', trap_type: 'partial_rule_accuracy', explanation: 'Es otro subrequisito de carencia del art. 208.1.b, no la condición económica.', condition_if_correct: 'Si se preguntara por la carencia reciente.' },
+      { text: 'Que el solicitante no perciba ninguna otra prestación contributiva', trap_type: 'factual_misapplication', explanation: 'La ley no impone esa condición: basta comparar con la mínima teórica.', condition_if_correct: 'Si se exigiera ausencia de otras pensiones.' },
+    ],
+    legal_basis: 'Art. 208.1.c TRLGSS',
+    rule_statement: 'Para acceder a la jubilación anticipada por voluntad del interesado, el importe de la pensión a percibir ha de resultar superior a la cuantía de la pensión mínima que correspondería al interesado por su situación familiar al cumplimiento de los sesenta y cinco años; en caso contrario no puede accederse. Además, de los treinta y cinco años de cotización efectiva exigidos, al menos dos deben estar comprendidos dentro de los quince años inmediatamente anteriores al hecho causante.',
+    corrective_rule: 'Voluntaria: pensión > mínima teórica a los 65 años; 2 años recientes.',
+    difficulty: 4,
+    cognitive_operations: ['application', 'exception_detection'],
+  }),
+  buildMcq({
+    id: 'item-t10-59',
+    cluster_id: 'cluster_t10_parcial_flexible_activa',
+    stem: 'Un jubilado vuelve a trabajar a tiempo parcial y, al cesar, comunica el cambio a la entidad gestora. ¿Qué efecto tienen las cotizaciones posteriores sobre la pensión que ya cobraba?',
+    prompt_before_options: 'La jubilación flexible admite una revisión al alza.',
+    correct: {
+      text: 'Recalculan la base sin bajarla y mejoran el porcentaje',
+      explanation: 'Al cesar en la jubilación flexible se practica un nuevo cálculo de la base reguladora con las reglas vigentes, salvo que reduzca la anterior, y se modifica el porcentaje aplicable y los coeficientes reductores.',
+    },
+    distractors: [
+      { text: 'No alteran ningún elemento de la pensión ya reconocida', trap_type: 'conceptual_merger', explanation: 'Es la regla de la jubilación activa, no de la flexible.', condition_if_correct: 'Si el interesado estuviera en activa.' },
+      { text: 'Sustituyen la base reguladora por la del trabajo posterior', trap_type: 'factual_misapplication', explanation: 'La base anterior se mantiene con sus revalorizaciones si el nuevo cálculo la reduciría.', condition_if_correct: 'Si el nuevo cálculo siempre prevaleciera.' },
+      { text: 'Solo sirven para suprimir los coeficientes reductores', trap_type: 'rule_exception_swap', explanation: 'También pueden recalcular la base y mejorar el porcentaje.', condition_if_correct: 'Si solo se actuara sobre los coeficientes.' },
+    ],
+    legal_basis: 'Art. 8 RD 1132/2002; art. 213.1 TRLGSS',
+    rule_statement: 'Comunicado el cese en la jubilación flexible, se restablece el percibo íntegro de la pensión: se practica un nuevo cálculo de la base reguladora con las reglas vigentes al cese, salvo que reduzca la anterior —que se mantiene con las revalorizaciones habidas—, se modifica el porcentaje aplicable según el nuevo período cotizado y se disminuyen o suprimen los coeficientes reductores por anticipación.',
+    corrective_rule: 'Flexible al cesar: BR sin bajar, % mejorable y coeficientes reductores.',
+    difficulty: 4,
+    cognitive_operations: ['micro_discrimination', 'application'],
+  }),
+  buildMcq({
+    id: 'item-t10-60',
+    cluster_id: 'cluster_t10_parcial_flexible_activa',
+    stem: 'Un trabajador demoró tres años su retiro y compatibiliza la pensión con jornada completa. Después de dos años ininterrumpidos en esa situación, ¿qué porcentaje de la pensión percibe?',
+    prompt_before_options: 'A la escala inicial se suman cinco puntos por cada año de permanencia.',
+    correct: {
+      text: 'El 75 por ciento',
+      explanation: 'Tres años de demora dan el 65 % inicial y dos años ininterrumpidos en jubilación activa añaden 5 puntos por cada uno, resultando el 75 %.',
+    },
+    distractors: [
+      { text: 'El 65 por ciento, sin incrementos por permanencia', trap_type: 'partial_rule_accuracy', explanation: 'Es el porcentaje inicial antes de sumar los dos años ininterrumpidos.', condition_if_correct: 'Si se preguntara al inicio de la activa.' },
+      { text: 'El 80 por ciento, por los dos años ininterrumpidos', trap_type: 'numeric_substitution', explanation: 'Dos años suman 10 puntos al 65 %, no 15.', condition_if_correct: 'Si el incremento fuera de 7,5 puntos.' },
+      { text: 'El 100 por ciento, por trabajar a tiempo completo', trap_type: 'overbroad_statement', explanation: 'La jornada completa no adelanta el tope: hacen falta cinco años de demora o sus incrementos.', condition_if_correct: 'Si el tope se alcanzara por la jornada.' },
+    ],
+    legal_basis: 'Art. 214.2 TRLGSS',
+    rule_statement: 'En la jubilación activa, la demora de tres años fija el porcentaje inicial en el 65 %, que se incrementa en cinco puntos porcentuales por cada doce meses ininterrumpidos en esa situación, con el máximo del 100 %; por tanto, tras dos años ininterrumpidos el porcentaje es del 75 %.',
+    corrective_rule: '3 años → 65 %; +2 × 5 puntos = 75 %.',
+    difficulty: 4,
+    cognitive_operations: ['numeric_precision', 'application'],
+  }),
+  buildMcq({
+    id: 'item-t10-61',
+    cluster_id: 'cluster_t10_parcial_flexible_activa',
+    stem: 'La ley permite cobrar íntegramente la pensión con algunas actividades que no generan nuevos derechos. ¿Cuál de estas actividades se encuentra entre ellas?',
+    prompt_before_options: 'No todas las compatibilidades exigen reducir la jornada.',
+    correct: {
+      text: 'La creación artística, también por cuenta ajena',
+      explanation: 'El art. 213 TRLGSS declara compatible el percibo íntegro con las actividades de creación artística, tanto por cuenta propia como por cuenta ajena.',
+    },
+    distractors: [
+      { text: 'Cualquier trabajo por cuenta propia con ingresos superiores al SMI', trap_type: 'overbroad_statement', explanation: 'La cuenta propia solo se tolera sin obligación de cotizar cuando los ingresos anuales no superan el SMI.', condition_if_correct: 'Si no hubiera límite de ingresos.' },
+      { text: 'El trabajo a tiempo parcial por cuenta ajena sin límite de jornada', trap_type: 'factual_misapplication', explanation: 'Ese trabajo propio de la flexible exige una reducción de jornada del 25 % al 75 %.', condition_if_correct: 'Si cualquier jornada parcial fuera compatible al 100 %.' },
+      { text: 'Las actividades agrarias en situación de inactividad', trap_type: 'wrong_legal_object', explanation: 'La inactividad agraria aparece en las reglas del hecho causante, no en esta compatibilidad.', condition_if_correct: 'Si se aplicara el art. 3.2.a RD 453/2022.' },
+    ],
+    legal_basis: 'Art. 213 TRLGSS',
+    rule_statement: 'Sin pérdida de la pensión y sin generar nuevos derechos pueden realizarse actividades por cuenta propia con ingresos anuales totales no superiores al salario mínimo interprofesional en cómputo anual, sin obligación de cotizar; los profesionales colegiados por cuenta propia exonerados de causar alta en el RETA; y las actividades de creación artística, tanto por cuenta propia como por cuenta ajena.',
+    corrective_rule: '100 % compatible: cuenta propia ≤ SMI, colegiados exonerados y creación artística.',
+    difficulty: 3,
+    cognitive_operations: ['institutional_discrimination', 'generative_retrieval'],
+  }),
+  buildMcq({
+    id: 'item-t10-62',
+    cluster_id: 'cluster_t10_brecha_genero',
+    stem: 'Cuando la resolución que reconoce el complemento a la otra progenitora se dicta pasados seis meses desde la solicitud, ¿cuándo comienzan sus efectos económicos?',
+    prompt_before_options: 'El traspaso extingue el complemento reconocido al primer progenitor.',
+    correct: {
+      text: 'El primer día del séptimo mes',
+      explanation: 'Si la resolución se dicta transcurridos los seis meses siguientes a la solicitud o al reconocimiento de la pensión, los efectos del traspaso se producen desde el primer día del séptimo mes.',
+    },
+    distractors: [
+      { text: 'El primer día del mes siguiente al de la resolución', trap_type: 'partial_rule_accuracy', explanation: 'Esa es la regla cuando la resolución se dicta dentro de los seis meses.', condition_if_correct: 'Si la resolución se hubiera dictado en plazo.' },
+      { text: 'La fecha en que se presentó la solicitud de traspaso', trap_type: 'wrong_start_date', explanation: 'La solicitud no fija efectos: el cómputo se hace desde la resolución tardía.', condition_if_correct: 'Si los efectos se retrotrajeran a la instancia.' },
+      { text: 'El día en que se extingue el complemento del otro progenitor', trap_type: 'temporal_confusion', explanation: 'La extinción del primer complemento es consecuencia del reconocimiento, no el inicio de efectos.', condition_if_correct: 'Si la extinción marcara el cobro.' },
+    ],
+    legal_basis: 'Art. 60 TRLGSS',
+    rule_statement: 'El reconocimiento del complemento por reducción de la brecha de género al segundo progenitor extingue el reconocido al primero y produce efectos el primer día del mes siguiente al de la resolución cuando esta se dicte dentro de los seis meses siguientes a la solicitud o al reconocimiento de la pensión que lo cause; pasado ese plazo, los efectos se producen desde el primer día del séptimo mes.',
+    corrective_rule: 'Traspaso: mes siguiente si se resuelve en 6 meses; si no, séptimo mes.',
+    difficulty: 4,
+    cognitive_operations: ['application', 'micro_discrimination'],
+  }),
+];

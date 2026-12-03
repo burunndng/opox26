@@ -27,13 +27,13 @@ las semillas de los catorce temas incluidos: Tema 7 (Régimen General), Tema 1 C
 Tema 16 (Ley 39/2015), Tema 9 específico (nacimiento y cuidado), Tema 3 general (Tribunal Constitucional),
 Tema 4 específico (cotización), Tema 10 específico (jubilación), Tema 4 general (La Corona),
 Tema 5 general (Poder Legislativo, parte 1) y Tema 17 general (procedimiento administrativo común, lotes 1 y 2).
-En total, 799 ítems sembrados y 805 ítems elegibles para práctica (incluye retrieval/pretest).
+En total, 817 ítems sembrados y 817 ítems elegibles para práctica (incluye retrieval/pretest), más 2 supuestos prácticos integradores.
 
 Otros comandos:
 
 ```bash
 npm run lint     # tsc --noEmit (0 errores exigido)
-npm test         # 430 pruebas / 57 suites (node:test vía tsx)
+npm test         # 435 pruebas / 58 suites (node:test vía tsx)
 npm run build    # bundle de producción; npm start lo sirve
 ```
 
