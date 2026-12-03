@@ -18,3 +18,4 @@ data/*.audit-backup-*
 .commandcode/
 .superpowers/
 command-code-session-*.html
+session-*.md
