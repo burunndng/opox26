@@ -2,7 +2,7 @@ import express from 'express';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
 import { z } from 'zod';
-import { ContentSetSaveError, db } from './server/db.ts';
+import { BackupValidationError, ContentSetSaveError, db } from './server/db.ts';
 import { SchedulingEngine, InterleavingEngine } from './server/scheduler.ts';
 import { DataExporter } from './server/exporter.ts';
 import { AiAssistant } from './server/ai.ts';
@@ -509,8 +509,15 @@ async function startServer() {
     try {
       const success = db.restoreData(body as any);
       res.json({ success });
-    } catch (err: any) {
-      res.status(400).json({ error: err.message || 'Invalid backup' });
+    } catch (err) {
+      if (err instanceof BackupValidationError) {
+        res.status(400).json({ error: err.message });
+        return;
+      }
+      // Persistence failures (including an unusable data directory) must
+      // never be reported as a successful restore, and must not leak internals.
+      console.error('Backup restore failed:', err);
+      res.status(500).json({ error: 'No se pudo persistir la copia de seguridad' });
     }
   });
 

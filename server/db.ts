@@ -74,6 +74,22 @@ export class ContentSetSaveError extends Error {
   }
 }
 
+/** Backup payload failed the structural contract enforced by restoreData. */
+export class BackupValidationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'BackupValidationError';
+  }
+}
+
+/** The restored snapshot could not be written to SQLite. */
+export class BackupPersistenceError extends Error {
+  constructor() {
+    super('No se pudo persistir la copia de seguridad');
+    this.name = 'BackupPersistenceError';
+  }
+}
+
 class LocalDatabase {
   private data: DatabaseSchema;
   /** Internal readiness flag (public only for the lazy-init proxy below). */
@@ -1214,10 +1230,19 @@ class LocalDatabase {
 
   public restoreData(backup: DatabaseSchema): boolean {
     if (!backup || !Array.isArray(backup.items) || !Array.isArray(backup.topics)) {
-      throw new Error('Invalid backup format');
+      throw new BackupValidationError('Invalid backup format');
     }
+    const previous = this.data;
     this.data = backup;
-    this.saveSync();
+    try {
+      // throwOnError=true: a failed write must never be reported as a success.
+      this.saveSync(true);
+    } catch (err) {
+      // persistAll() is transactional, so SQLite is unchanged; keep the
+      // in-memory snapshot in sync with what is actually on disk.
+      this.data = previous;
+      throw new BackupPersistenceError();
+    }
     return true;
   }
 }
