@@ -32,3 +32,12 @@
    - **Keyboard & Form A11y:** Replace the 24 placeholder-stuffed `aria-label`s with real `<label htmlFor>` associations; add `Cambiar respuesta` in `confidence` stage; manage focus across stage transitions; fix mobile overflows (`ErrorRepairStudio.tsx`, `contrast_card`, `AiChatbot.tsx`).
 4. **Audit Phase 4 — Syllabus Content Execution:**
    - Next ready material on disk: `GENERAL/Tema 2 general/TEMA 2.pdf` + `TEST 2.1.pdf`, followed by `Tema 5G parte 2`, `Tema 17G arts. 84–104`, and high-weight Specific *Anexo I.B* gaps (Temas 5, 6, 11, 12).
+
+---
+
+## Decisión registrada — purga de `data/oposilab.db` (2026-12-03)
+
+- **Decisión:** ratificar la purga ejecutada por el otro agente. Conservar la BD en vivo con `805` ítems / `9` intentos reales / `0` errores. Mantener `data/oposilab.db.audit-backup-2026-12-03` en disco, sin plazo de borrado (gitignored).
+- **Motivo:** verificación en solo lectura confirmó que la purga eliminó exactamente 12 intentos sintéticos `2026-09-23`, 4 errores atascados y 2 ítems huérfanos; backup retenido. El backup de las 16:37 tiene `648` ítems / `21` intentos / `4` errores, así que restaurarlo reintroduciría la contaminación **y perdería ~157 ítems sembrados después**, sin beneficio para el entrenamiento.
+- **Alternativas consideradas:** (A) ratificar — elegida; (B) restaurar el backup — rechazada por pérdida de contenido y reintroducción de ruido de test; (C) borrar el backup — descartada, rompe la pista de auditoría y requiere aprobación explícita.
+- **Aprobada por:** owner, 2026-12-03, tras presentar los conteos verificados de ambas BDs.
