@@ -46,7 +46,7 @@ The app is a complete local-first implementation: P1–P6 are closed and the tab
 | Activity surfaces | All required formats wired to production scorers; cognitive-state / near-miss / quadrant evaluation complete (P4) | `src/components/ActivityRunner.tsx`, `src/scoring/evaluateItem.ts`, `tests/non-mcq-evaluation.test.ts`, `tests/scorer-hardening.test.ts` |
 | Content pipeline | Text/PDF import, offline atom suggestions, eligibility filter, quality-gated promotion and atomic/idempotent full-set saving enforced (P3) | `server/pdfImport.ts`, `server/heuristics.ts`, `server/validationWarnings.ts`, `ContentStudio.tsx`, `server/db.ts:createContentSet`, `tests/content-set-save.test.ts` |
 | Scheduler | Due filter, daily new-item cap, graduation flags, maintenance and deterministic interleaving covered (P5) | `server/scheduler.ts`, `server/queueOrder.ts`, `tests/queue-order.test.ts` G1–G7, `tests/srs-graduation.test.ts`, `tests/interleaving-hardening.test.ts` |
-| Seed | 845 seeded items / 845 practice-eligible across 14 topics + retrieval/pretest + 2 supuestos prácticos | `server/seedData*.ts`, `src/data/supuestosPracticos.ts`, `tests/seed-integrity.test.ts` F11–F12, `tests/seed-reconcile.test.ts` R1/R18 |
+| Seed | 849 seeded items / 849 practice-eligible across 14 topics + retrieval/pretest + 2 supuestos prácticos | `server/seedData*.ts`, `src/data/supuestosPracticos.ts`, `tests/seed-integrity.test.ts` F11–F12, `tests/seed-reconcile.test.ts` R1/R18 |
 | Export/import | Anki/CSV/Quizlet/Markdown/backup plus validated JSON/CSV item import (P6) | `server/exporter.ts`, `server/importItems.ts`, `tests/oposilab.test.ts` 12, 15–15d |
 
 ### 1.19 Content — Tema 4 (cotización) new bank from class 16-11 (2026-11-19)
@@ -148,7 +148,7 @@ Micro-lote (Tier B) para cerrar la fila «Ámbito subjetivo de la Ley 39/2015 (a
 - `npm run lint`: `tsc --noEmit` limpio (2026-12-11).
 - `npm test`: **440/440 en 59 suites** (44 ficheros `tests/*.test.ts`, 0 fallos, ~6 s, 2026-12-11).
 - `npm run build`: OK (2026-12-11, `vite build` + `esbuild server.ts` → `dist/server.cjs`; aviso no bloqueante de chunk >500 kB).
-- Contenido: `tests/seed-reconcile.test.ts` R1 confirma 845 sembrados / 845 elegibles; `tests/doc-freshness.test.ts` X1/X3 verdes (conteos y matriz alineados). Integridad de bancos/semillas y puertas de validación/a11y verdes en la suite completa.
+- Contenido: `tests/seed-reconcile.test.ts` R1 confirma 849 sembrados / 849 elegibles; `tests/doc-freshness.test.ts` X1/X3 verdes (conteos y matriz alineados). Integridad de bancos/semillas y puertas de validación/a11y verdes en la suite completa.
 
 > **Nota histórica:** las verificaciones registradas en §1.3–§1.12, §1.14–§1.15 corresponden a sus fechas/lotes respectivos (p.ej. §1.15: 347/347 en 45 suites el 2026-11-11). Este apartado refleja la línea base verificada más reciente.
 
@@ -867,5 +867,33 @@ header/notes updated to the Test II layer. Diario `docs/sessions/2026-12-11-t17g
 
 **Verificación:** `npm run lint` limpio; `npx tsx --test tests/tema17g-bank.test.ts` 12/12;
 `npx tsx --test tests/seed-reconcile.test.ts` 19/19 (R1 845/845);
+`tests/doc-freshness.test.ts` X1/X3 verdes; `npm test` **440/440 en 59 suites**;
+`npm run build` OK (aviso no bloqueante de chunk >500 kB).
+
+### 1.32 Content — Tema 17 General lote 4, variantes enriquecidas del Test II (2026-12-11)
+
+Verification pass over lote 4 (§1.31) plus owner-approved enrichment: the Test II PDF's 20 core
+rules are already covered by lotes 1-4, so its questions were **not** copied verbatim (that would
+duplicate items 36/47/50/64/67-73/75-78). Instead, 4 enriched variants on angles never keyed
+standalone were added as `item-t17g-91…94`: 91 art. 90.2 ejecutividad sancionadora aplicada por
+fechas (notificación 5 de junio → ejecutiva el 6 de julio), 92 art. 96.1 regreso discrecional a la
+ordinaria (solo el órgano de tramitación, en cualquier momento anterior a la resolución),
+93 art. 96.5 ámbito negativo (nunca en graves ni muy graves) y 94 art. 104.2 vía administrativa
+de liquidación en compulsión (frente al apremio de la subsidiaria). All in
+`cluster_t17g_garantias`; anchors 90.2/96.1/96.5 already in the bank, 104.2 new apartado on an
+existing article (internal-source, §3 BOE 26-11-2026 as in §1.31). Canonical display balance now
+23/23/24/24 over 94.
+
+**Deferred (unchanged):** paired ejecutividad single-item and ausencia-de-plazo conformidad item
+(duplicate/brittle), verbatim Test II duplicates, plus §1.31 deferrals.
+
+**Files:** `server/seedDataTema17General.ts` (90→94), `tests/tema17g-bank.test.ts` (T1/T2 90→94),
+`tests/seed-reconcile.test.ts` R1 845→849, README, docs/ACCEPTANCE.md (criterio 21),
+docs/CONTENT-COVERAGE.md (fila 90→94 + Tier B), §1 table/baseline here, adenda in
+`docs/sessions/2026-12-11-t17g-lote4.md`. Outside the repo: integrated resumen §11.G/H status and
+fichas note updated (items 79-94).
+
+**Verificación:** `npm run lint` limpio; `npx tsx --test tests/tema17g-bank.test.ts` 12/12;
+`npx tsx --test tests/seed-reconcile.test.ts` 19/19 (R1 849/849);
 `tests/doc-freshness.test.ts` X1/X3 verdes; `npm test` **440/440 en 59 suites**;
 `npm run build` OK (aviso no bloqueante de chunk >500 kB).

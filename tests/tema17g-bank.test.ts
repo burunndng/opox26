@@ -13,9 +13,9 @@ import type { Item } from '../src/types.ts';
  * Lote 2 adds 12 MCQs from the 2026-11-25 Test 1 correction session and
  * enriches lote 1 explanations. Lote 3 adds 16 MCQs for terminación y
  * ejecución forzosa (arts. 84-104, PDF+BOE only; no continuation transcript).
- * Lote 4 adds 12 MCQs from the 2026-12-09 Test II correction session
- * (arts. 80-102 gaps closed against the integrated resumen §11).
- * 90 standard MCQs; no item encodes a teacher slip.
+ * Lote 4 adds 16 MCQs from the 2026-12-09 Test II correction session
+ * (12 gap items + 4 enriched variants, arts. 80-104, integrated resumen §11).
+ * 94 standard MCQs; no item encodes a teacher slip.
  */
 const TOPIC = 'topic_procedimiento_tema_17';
 const tema17g = seedItems.filter((item) => item.topic_id === TOPIC);
@@ -48,17 +48,17 @@ function longestPositionRun(items: Item[]): { position: number; length: number; 
 }
 
 describe('Tema 17 General (procedimiento administrativo) bank integrity', () => {
-  test('T1: the bank holds the audited 90 items', () => {
-    assert.equal(tema17g.length, 90, 'Tema 17 General must hold 90 items');
-    assert.equal(batch.length, 90, 'seedItemsTema17General must export 90 items');
+  test('T1: the bank holds the audited 94 items', () => {
+    assert.equal(tema17g.length, 94, 'Tema 17 General must hold 94 items');
+    assert.equal(batch.length, 94, 'seedItemsTema17General must export 94 items');
   });
 
-  test('T2: unique contiguous id series item-t17g-1..90', () => {
+  test('T2: unique contiguous id series item-t17g-1..94', () => {
     const ids = tema17g.map((item) => item.id);
     assert.equal(new Set(ids).size, ids.length, 'duplicate ids');
     const numbers = ids.map((id) => Number(id.split('-').pop())).sort((a, b) => a - b);
     assert.equal(numbers[0], 1);
-    assert.equal(numbers[numbers.length - 1], 90);
+    assert.equal(numbers[numbers.length - 1], 94);
     numbers.forEach((value, i) => assert.equal(value, i + 1, `gap at ${i + 1}`));
   });
 

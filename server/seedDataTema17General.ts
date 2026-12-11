@@ -3557,6 +3557,126 @@ const questionBank: Question[] = [
     cluster: 'cluster_t17g_garantias',
     difficulty: 4,
   },
+  // 91 — art. 90.2/90.3 ejecutividad sancionadora: aplicación por fechas (Test II P6, variante enriquecida)
+  {
+    stem: 'Una resolución sancionadora se notifica el 5 de junio y nadie interpone recurso. ¿Desde cuándo puede la Administración ejecutarla por la vía administrativa?',
+    prompt: 'Día siguiente al fin del mes de recurso administrativo.',
+    key: 'A',
+    correct: {
+      text: 'Desde el 6 de julio siguiente.',
+      rule: 'La resolución sancionadora será ejecutiva cuando no quepa contra ella ningún recurso ordinario en vía administrativa (art. 90 LPAC): el plazo de recurso es de un mes desde el día siguiente a la notificación, de modo que, notificada el 5 de junio, el recurso cabe del 6 de junio al 5 de julio y la ejecutividad —con la firmeza— llega el 6 de julio. No hay que esperar a un eventual recurso contencioso-administrativo posterior.',
+    },
+    distractors: [
+      {
+        text: 'Desde la misma notificación del 5 de junio, porque la resolución ya ha sido dictada.',
+        trap: 'temporal_confusion',
+        why: 'Mientras quepa recurso ordinario en vía administrativa la resolución no es ejecutiva, aunque esté notificada.',
+      },
+      {
+        text: 'Solo cuando se resuelva el recurso contencioso-administrativo que llegue a interponerse contra ella.',
+        trap: 'factual_misapplication',
+        why: 'La ejecutividad depende de que no quepa recurso ordinario administrativo, no de un contencioso posterior.',
+      },
+      {
+        text: 'Desde el día siguiente a que el interesado desista expresamente de todo recurso administrativo.',
+        trap: 'rule_exception_swap',
+        why: 'Basta con que el plazo de recurso transcurra sin que quepa ya interponerlo; no se exige desistimiento expreso.',
+      },
+    ],
+    legal: 'Art. 90.2 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 3,
+  },
+  // 92 — art. 96.1 regreso discrecional a la ordinaria (Test II P16, variante enriquecida)
+  {
+    stem: 'La tramitación abreviada ya está acordada y el órgano que tramita estima oportuno seguir por el cauce ordinario, sin que falte ningún trámite previsto. El interesado prefiere mantener la abreviada. ¿Quién puede acordar el cambio de cauce?',
+    prompt: 'Solo la Administración decide el regreso, en cualquier momento previo a resolver.',
+    key: 'A',
+    correct: {
+      text: 'Solo la Administración, en cualquier momento previo a resolver.',
+      rule: 'El art. 96.1 in fine LPAC permite al órgano competente para la tramitación acordar, en cualquier momento del procedimiento anterior a la resolución, continuar con arreglo a la tramitación ordinaria: acordada la simplificada no hay obligación de seguir por ella y el interesado no puede imponer ni vetar el regreso. Es distinto de la oposición expresa del art. 96.2 (acordada de oficio, si un interesado se opone se sigue la ordinaria) y de la conversión obligatoria del art. 96.7.',
+    },
+    distractors: [
+      {
+        text: 'El interesado, si lo solicita expresamente y la Administración accede a su petición de cambio.',
+        trap: 'wrong_competent_body',
+        why: 'El interesado no puede pedir ni imponer la vuelta: solo el órgano competente para la tramitación puede acordarla.',
+      },
+      {
+        text: 'Ambas partes de común acuerdo, de modo que sin consenso debe mantenerse la vía abreviada hasta resolver.',
+        trap: 'conceptual_merger',
+        why: 'El regreso discrecional no exige acuerdo del interesado, y acordada la simplificada no hay obligación de continuar por ella.',
+      },
+      {
+        text: 'Nadie una vez acordada la vía abreviada, porque debe tramitarse así hasta la resolución.',
+        trap: 'overbroad_statement',
+        why: 'El art. 96.1 permite volver a la ordinaria en cualquier momento anterior a la resolución por decisión del órgano de tramitación.',
+      },
+    ],
+    legal: 'Art. 96.1 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 4,
+  },
+  // 93 — art. 96.5 ámbito negativo sancionador (Test II P12, variante enriquecida)
+  {
+    stem: 'En vía sancionadora se plantea abrir el cauce abreviado para una infracción ya calificada como grave. ¿Qué cabe decidir sobre esa apertura?',
+    prompt: 'En sancionador, la simplificada solo cabe para infracciones leves.',
+    key: 'A',
+    correct: {
+      text: 'Nada: no cabe en graves ni muy graves.',
+      rule: 'El art. 96.5 LPAC solo permite la tramitación simplificada sancionadora cuando el órgano competente para iniciar considere que existen elementos de juicio suficientes para calificar la infracción como leve, sin que quepa oposición expresa del interesado. En infracciones graves o muy graves nunca cabe, aunque el interesado preste conformidad.',
+    },
+    distractors: [
+      {
+        text: 'Abrirla si el interesado presta su conformidad expresa a la tramitación abreviada del expediente.',
+        trap: 'factual_misapplication',
+        why: 'La conformidad no habilita la simplificada en infracciones graves: en sancionador solo cabe para leves y sin oposición expresa.',
+      },
+      {
+        text: 'Abrirla sin oposición si el órgano que tramita aprecia falta de complejidad en el expediente.',
+        trap: 'wrong_competent_body',
+        why: 'Decide el órgano competente para iniciar y solo ante elementos para calificar como leve; la falta de complejidad no basta en graves.',
+      },
+      {
+        text: 'Abrirla solo por el plazo breve si la sanción grave prevista fuera únicamente pecuniaria.',
+        trap: 'overbroad_statement',
+        why: 'El límite es la calificación de la infracción (leve), no el tipo o la cuantía de la sanción prevista.',
+      },
+    ],
+    legal: 'Art. 96.5 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 3,
+  },
+  // 94 — art. 104.2 vía de liquidación en compulsión (Test II P20, variante enriquecida)
+  {
+    stem: 'Una obligación personalísima de hacer no se realiza y el obligado debe resarcir los daños y perjuicios causados. ¿Por qué cauce se liquidan y cobran esos daños?',
+    prompt: 'En compulsión, la liquidación es administrativa; en subsidiaria, el gasto va por apremio.',
+    key: 'A',
+    correct: {
+      text: 'Por vía administrativa previa.',
+      rule: 'El art. 104.2 LPAC dispone que, si tratándose de obligaciones personalísimas de hacer no se realizase la prestación, el obligado deberá resarcir los daños y perjuicios, a cuya liquidación y cobro se procederá en vía administrativa. Es la vía inversa a la ejecución subsidiaria (art. 102), cuyos gastos se exigen conforme al art. 101 por apremio sobre el patrimonio.',
+    },
+    distractors: [
+      {
+        text: 'Por vía ejecutiva directa mediante apremio, igual que los gastos de la ejecución subsidiaria.',
+        trap: 'rule_exception_swap',
+        why: 'El apremio rige para los gastos de la subsidiaria (art. 102.3); los daños por compulsión incumplida se liquidan en vía administrativa (art. 104.2).',
+      },
+      {
+        text: 'Solo cuando esa falta de realización perjudique al patrimonio público, y también por vía ejecutiva.',
+        trap: 'factual_misapplication',
+        why: 'El art. 104.2 no condiciona el resarcimiento a un perjuicio patrimonial ni lo remite a la vía ejecutiva.',
+      },
+      {
+        text: 'Podrá exigirse el resarcimiento si la Administración lo estima conveniente, sin liquidación previa alguna.',
+        trap: 'absolute_relative_confusion',
+        why: 'El literal es «deberá resarcir»: es obligación del obligado, con liquidación y cobro en vía administrativa.',
+      },
+    ],
+    legal: 'Art. 104.2 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 3,
+  },
 ];
 
 function buildOptions(question: Question): MCQOption[] {
