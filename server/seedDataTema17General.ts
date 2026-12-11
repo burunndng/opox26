@@ -3197,6 +3197,366 @@ const questionBank: Question[] = [
     cluster: 'cluster_t17g_garantias',
     difficulty: 3,
   },
+  // 79 — art. 80.4 informe de otra Administración sobre competencias (Test II, 9-12)
+  {
+    stem: 'Una Administración pide a otra que se pronuncie sobre si una competencia discutida es suya, pero vence el plazo sin contestación. ¿Qué puede hacer la solicitante?',
+    prompt: 'Podrán proseguirse: facultad, no obligación.',
+    key: 'A',
+    correct: {
+      text: 'Continuar libremente sin esa respuesta.',
+      rule: 'El art. 80.4 LPAC dispone que, si el informe debe ser emitido por una Administración Pública distinta para expresar el punto de vista correspondiente a sus competencias y transcurre el plazo sin emitirse, se podrán proseguir las actuaciones. Es una facultad: la solicitante puede continuar entendiendo que la otra Administración declina opinar o esperar a que el informe llegue fuera de plazo.',
+    },
+    distractors: [
+      {
+        text: 'Debe continuar en todo caso, aunque la otra Administración advierta después que el informe está en camino.',
+        trap: 'absolute_relative_confusion',
+        why: '«Se podrán proseguir» es una facultad, no una obligación de continuar en todo caso.',
+      },
+      {
+        text: 'Ha de suspender el cómputo para resolver hasta que un juez determine qué Administración es competente.',
+        trap: 'wrong_legal_object',
+        why: 'La ley no impone esa suspensión judicial: vencido el plazo, se podrán proseguir las actuaciones.',
+      },
+      {
+        text: 'Tiene que requerir formalmente a la otra Administración para que informe en un nuevo plazo improrrogable de diez días.',
+        trap: 'factual_misapplication',
+        why: 'No existe ese requerimiento formal como paso necesario; la administración solicitante puede proseguir libremente.',
+      },
+    ],
+    legal: 'Art. 80.4 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 4,
+  },
+  // 80 — art. 80 informes fuera de plazo (Test II, 9-12)
+  {
+    stem: 'Un informe facultativo llega cuando ya expiró el plazo general para emitirlo. Al decidir el fondo, ¿qué puede hacer con ese documento el órgano solicitante?',
+    prompt: 'Fuera de plazo, su incorporación al expediente es discrecional.',
+    key: 'A',
+    correct: {
+      text: 'Puede prescindirse de ese informe tardío.',
+      rule: 'El plazo general de emisión de los informes es de diez días, salvo que una disposición o el cumplimiento del resto de plazos permita o exija otro mayor o menor (art. 80 LPAC). El informe emitido fuera de plazo podrá no ser tenido en cuenta al adoptar la resolución: la administración solicitante decide libremente si lo incorpora al expediente.',
+    },
+    distractors: [
+      {
+        text: 'Debe incorporarlo siempre y seguir su contenido aunque discrepe de él al resolver el expediente.',
+        trap: 'overbroad_statement',
+        why: 'El informe fuera de plazo podrá no ser tenido en cuenta; no hay incorporación obligatoria.',
+      },
+      {
+        text: 'Debe esperar en todo caso hasta que otro informe posterior sustituya al recibido fuera de plazo.',
+        trap: 'factual_misapplication',
+        why: 'La ley permite resolver sin tener en cuenta el informe tardío; no exige esperar a un informe sustitutivo.',
+      },
+      {
+        text: 'Debe suspender obligatoriamente el plazo máximo para resolver hasta recibir un nuevo informe en plazo.',
+        trap: 'exception_ignored',
+        why: 'La demora permite proseguir las actuaciones; la suspensión del art. 22.1.d se reserva al informe preceptivo.',
+      },
+    ],
+    legal: 'Art. 80 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 3,
+  },
+  // 81 — art. 81.3 informe del CGPJ (Test II P3, 9-12)
+  {
+    stem: 'Se reclama una indemnización por el modo anormal de funcionar la Justicia. ¿Qué informe corresponde pedir y qué efecto tiene sobre el cómputo para resolver?',
+    prompt: 'En la Justicia no pide el Consejo de Estado: pide siempre el CGPJ y detiene el plazo.',
+    key: 'A',
+    correct: {
+      text: 'El del CGPJ, siempre pedido; el plazo se detiene.',
+      rule: 'El art. 81.3 LPAC exige, en las reclamaciones por funcionamiento anormal de la Administración de Justicia (procedimiento especial de la LOPJ), el informe preceptivo del Consejo General del Poder Judicial, evacuado en el plazo máximo de dos meses, y el plazo para dictar resolución queda suspendido entre la solicitud y su recepción sin exceder de ese plazo. En la responsabilidad patrimonial ordinaria, el dictamen del Consejo de Estado (art. 81.2) solo es preceptivo si la indemnización reclamada es igual o superior a 50.000 euros, sin que el art. 81 le atribuya esa suspensión.',
+    },
+    distractors: [
+      {
+        text: 'El dictamen del Consejo de Estado en dos meses, solo si la indemnización alcanza el umbral legal.',
+        trap: 'partial_rule_accuracy',
+        why: 'Ese es el dictamen de la responsabilidad patrimonial ordinaria (art. 81.2), no el informe de la Justicia (art. 81.3).',
+      },
+      {
+        text: 'El informe del Consejo de Ministros en dos meses, sin detener el plazo para resolver.',
+        trap: 'wrong_competent_body',
+        why: 'El órgano informante en este supuesto especial es el Consejo General del Poder Judicial, no el Consejo de Ministros.',
+      },
+      {
+        text: 'El informe del CGPJ solo si se alcanza el umbral de 50.000 euros y sin detener el plazo para resolver.',
+        trap: 'rule_exception_swap',
+        why: 'El informe del CGPJ es preceptivo siempre en este procedimiento y suspende el plazo; el umbral de 50.000 euros es del dictamen del art. 81.2.',
+      },
+    ],
+    legal: 'Art. 81.3 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 4,
+  },
+  // 82 — art. 84 formas de terminación (Test II P4, 9-12)
+  {
+    stem: 'Además de la decisión ordinaria, el procedimiento puede cerrarse por otras vías tasadas. ¿Cuál de estos conjuntos coincide con la ley?',
+    prompt: 'Cinco formas tasadas de terminación, incluida la imposibilidad sobrevenida motivada.',
+    key: 'A',
+    correct: {
+      text: 'Resolución, desistimiento, renuncia, caducidad e imposibilidad sobrevenida.',
+      rule: 'El art. 84 LPAC enumera cinco formas de terminación: la resolución; el desistimiento; la renuncia al derecho en que se funde la solicitud, cuando tal renuncia no esté prohibida por el ordenamiento jurídico; la declaración de caducidad; y la imposibilidad material de continuarlo por causas sobrevenidas, cuya resolución deberá ser motivada en todo caso. Ejemplo clásico: en un sancionador, el fallecimiento del interesado impide continuar («las sanciones no se heredan»).',
+    },
+    distractors: [
+      {
+        text: 'Resolución, desistimiento, caducidad y estimación por silencio al vencer el plazo para resolver.',
+        trap: 'factual_misapplication',
+        why: 'El silencio estimatorio no es una de las formas de terminación del art. 84 y faltan la renuncia y la imposibilidad sobrevenida.',
+      },
+      {
+        text: 'Resolución, renuncia siempre permitida, caducidad e imposibilidad sobrevenida sin necesidad de motivar.',
+        trap: 'exception_ignored',
+        why: 'La renuncia cabe solo cuando no está prohibida y la resolución por imposibilidad sobrevenida debe ser motivada en todo caso.',
+      },
+      {
+        text: 'Desistimiento, renuncia, prescripción e imposibilidad sobrevenida, quedando fuera la resolución.',
+        trap: 'conceptual_merger',
+        why: 'La prescripción no es una forma de terminación del art. 84 y la resolución es la forma ordinaria, que no puede omitirse.',
+      },
+    ],
+    legal: 'Art. 84 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 3,
+  },
+  // 83 — art. 87 qué plazo suspende (Test II P5, 9-12)
+  {
+    stem: 'Han concluido las diligencias adicionales acordadas y se notifica a los interesados para que aleguen sobre ellas. ¿Qué efecto tiene ese turno sobre el cómputo para resolver y notificar?',
+    prompt: 'La suspensión va unida a practicarlas, no al turno posterior de alegaciones.',
+    key: 'A',
+    correct: {
+      text: 'Ninguno: no lo paraliza.',
+      rule: 'El art. 87 LPAC exige practicar las actuaciones complementarias en un plazo no superior a quince días y concede siete días para alegaciones tras finalizarlas. El plazo para resolver queda suspendido durante la realización de las actuaciones, pero el turno posterior de alegaciones no lo paraliza.',
+    },
+    distractors: [
+      {
+        text: 'Lo detiene durante el turno de alegaciones, igual que durante la práctica de las diligencias adicionales.',
+        trap: 'rule_exception_swap',
+        why: 'Solo la realización de las actuaciones suspende el plazo para resolver; las alegaciones posteriores no lo paralizan.',
+      },
+      {
+        text: 'Lo prorroga quince días hábiles contados desde la notificación del acuerdo inicial.',
+        trap: 'numeric_substitution',
+        why: 'Quince días es el tope para practicar las actuaciones, no una prórroga del plazo para resolver.',
+      },
+      {
+        text: 'Lo suspende solo si el interesado pide expresamente que se detenga el cómputo para resolver.',
+        trap: 'factual_misapplication',
+        why: 'La suspensión nace de la realización de las actuaciones complementarias, no de una petición del interesado.',
+      },
+    ],
+    legal: 'Art. 87 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 4,
+  },
+  // 84 — art. 92 competencia en responsabilidad patrimonial (Test II P9, 9-12)
+  {
+    stem: 'Una reclamación patrimonial se dirige contra un departamento ministerial y ninguna ley atribuye el conocimiento al Consejo de Ministros. ¿Quién resuelve en principio?',
+    prompt: 'Regla general ministerial, con dos supuestos tasados de Consejo de Ministros.',
+    key: 'A',
+    correct: {
+      text: 'Al ministro del departamento respectivo.',
+      rule: 'El art. 92 LPAC atribuye la resolución en la AGE al ministro respectivo, salvo los casos del art. 32.3 LRJSP (responsabilidad del Estado legislador) o cuando una ley disponga que resuelva el Consejo de Ministros. Para las entidades de Derecho Público mandan las normas que determinen su régimen jurídico y, en su defecto, las normas del propio art. 92.',
+    },
+    distractors: [
+      {
+        text: 'Al Consejo de Ministros en todos los casos, aunque ninguna norma especial lo atribuya.',
+        trap: 'overbroad_statement',
+        why: 'Con carácter general resuelve el ministro; el Consejo de Ministros solo interviene en los casos tasados del art. 92.',
+      },
+      {
+        text: 'Al secretario de Estado del departamento, salvo que una ley lo atribuya al ministro.',
+        trap: 'wrong_competent_body',
+        why: 'El art. 92 designa al ministro respectivo (o al Consejo de Ministros en sus dos supuestos), no al secretario de Estado.',
+      },
+      {
+        text: 'Al presidente del organismo público, aunque el caso afecte a un departamento ministerial.',
+        trap: 'true_but_irrelevant',
+        why: 'Las reglas de creación de un organismo solo gobiernan a ese organismo; un departamento ministerial sigue la regla ministerial del art. 92.',
+      },
+    ],
+    legal: 'Art. 92 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 3,
+  },
+  // 85 — art. 94.4 desistimiento y terceros personados (Test II P10, 9-12)
+  {
+    stem: 'Quien inició un expediente desiste de su solicitud y hay terceros personados que, en plazo, piden seguir adelante. ¿Qué debe hacer la Administración?',
+    prompt: 'Aceptación de plano, salvo que terceros personados insten la continuación en diez días.',
+    key: 'A',
+    correct: {
+      text: 'No concluir todavía: continúan en el procedimiento.',
+      rule: 'El art. 94.4 LPAC ordena aceptar de plano el desistimiento o la renuncia y declarar concluso el procedimiento, salvo que, habiéndose personado terceros interesados, insten su continuación en el plazo de diez días desde que fueron notificados. La aceptación se formaliza con resolución expresa y archivo; en pluralidad de interesados, el desistimiento solo afecta a quienes lo formularon.',
+    },
+    distractors: [
+      {
+        text: 'Archivar siempre el expediente en cuanto conste el desistimiento, aunque los terceros pidan seguir.',
+        trap: 'exception_ignored',
+        why: 'La aceptación de plano cede si terceros personados insten la continuación en diez días (art. 94.4).',
+      },
+      {
+        text: 'Mantener la continuación solo si los terceros la piden en quince días desde la publicación de la solicitud.',
+        trap: 'numeric_substitution',
+        why: 'El plazo es de diez días desde la notificación del desistimiento o la renuncia, no de quince desde la publicación.',
+      },
+      {
+        text: 'Continuar de oficio en todo caso, aunque nadie personado lo inste y la cuestión no revista interés general.',
+        trap: 'overbroad_statement',
+        why: 'Sin terceros que insten la continuación solo cabe proseguir en el supuesto tasado de interés general del art. 94.5.',
+      },
+    ],
+    legal: 'Art. 94.4 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 4,
+  },
+  // 86 — art. 94.5 interés general (Test II P11, 9-12)
+  {
+    stem: 'No hay terceros personados, pero la cuestión iniciada reviste interés público claro y conviene sustanciarla para aclararla. La persona promotora abandona el procedimiento. ¿Qué puede acordarse?',
+    prompt: 'Interés general o conveniencia de sustanciar: la Administración puede limitar efectos y seguir.',
+    key: 'A',
+    correct: {
+      text: 'Limitar efectos a quien desiste y proseguir.',
+      rule: 'El art. 94.5 LPAC permite a la Administración, si la cuestión entraña interés general o fuera conveniente sustanciarla para su definición y esclarecimiento, limitar los efectos del desistimiento o la renuncia al interesado y seguir el procedimiento, aun sin terceros personados. Es una excepción distinta de la del art. 94.4 (terceros personados en diez días).',
+    },
+    distractors: [
+      {
+        text: 'Archivar el procedimiento siempre, aunque la cuestión revista interés público y convenga aclararla.',
+        trap: 'exception_ignored',
+        why: 'El art. 94.5 permite precisamente limitar los efectos y seguir cuando concurre interés general o conveniencia de sustanciar.',
+      },
+      {
+        text: 'Continuar solo si se suman terceros personados que lo pidan dentro del plazo de diez días.',
+        trap: 'rule_exception_swap',
+        why: 'Esa es la excepción del art. 94.4; el art. 94.5 no exige terceros personados.',
+      },
+      {
+        text: 'Obligar al promotor a mantener su solicitud hasta la resolución definitiva del expediente.',
+        trap: 'factual_misapplication',
+        why: 'Nadie puede ser obligado a mantener su solicitud: la Administración limita los efectos del desistimiento y continúa ella.',
+      },
+    ],
+    legal: 'Art. 94.5 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 4,
+  },
+  // 87 — art. 96.6 cómputo del plazo en simplificada (Test II P15, 9-12)
+  {
+    stem: 'Al acordarse la vía abreviada, al cauce ordinario le queda menos tiempo del que dure esa vía abreviada. ¿Qué límite gobierna entonces la resolución?',
+    prompt: 'Treinta días desde el día siguiente, salvo que reste menos de tramitación ordinaria.',
+    key: 'A',
+    correct: {
+      text: 'El resto ordinario, que es menor.',
+      rule: 'El art. 96.6 LPAC ordena resolver los procedimientos tramitados de manera simplificada en treinta días a contar desde el siguiente a la notificación del acuerdo, salvo que reste menos para su tramitación ordinaria. Si al acordar la simplificación quedaran, por ejemplo, quince días de plazo ordinario, no cabe irse a treinta: el límite es el tiempo que reste.',
+    },
+    distractors: [
+      {
+        text: 'Treinta días exactos desde la misma notificación, aunque el cauce ordinario venza antes.',
+        trap: 'temporal_confusion',
+        why: 'El cómputo va desde el día siguiente a la notificación y cede si resta menos de tramitación ordinaria.',
+      },
+      {
+        text: 'Un mes desde el día siguiente a la notificación, sin atender al tiempo ordinario restante.',
+        trap: 'numeric_substitution',
+        why: 'El plazo es de treinta días, no de un mes, y además opera la salvedad del tiempo ordinario restante.',
+      },
+      {
+        text: 'El plazo ordinario inicial completo, contado desde la incoación del expediente de origen.',
+        trap: 'wrong_start_date',
+        why: 'El cómputo de la simplificada arranca del día siguiente a notificar el acuerdo, no de la incoación.',
+      },
+    ],
+    legal: 'Art. 96.6 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 4,
+  },
+  // 88 — art. 96.7 conversión obligatoria (Test II P16, 9-12)
+  {
+    stem: 'Acordada la tramitación abreviada, aparece la necesidad de practicar una prueba que su articulado no regula. ¿Qué corresponde hacer?',
+    prompt: 'Trámite no previsto en el art. 96: vuelta obligatoria a la ordinaria.',
+    key: 'A',
+    correct: {
+      text: 'Volver al cauce común de forma obligada.',
+      rule: 'El art. 96.7 LPAC dispone que, si el procedimiento exigiera un trámite no previsto en el art. 96.6 (como la práctica de prueba, que la simplificada no regula), deberá tramitarse de manera ordinaria. Distinto es el regreso discrecional del art. 96.1 in fine: solo el órgano competente para la tramitación puede acordarlo, en cualquier momento anterior a la resolución.',
+    },
+    distractors: [
+      {
+        text: 'Seguir en la vía abreviada omitiendo esa prueba para no alterar el plazo de resolución.',
+        trap: 'exception_ignored',
+        why: 'Ante un trámite no previsto la vuelta a la ordinaria es obligatoria; no cabe omitir la prueba para seguir en simplificada.',
+      },
+      {
+        text: 'Permitir que el interesado decida si se practica la prueba dentro de la vía abreviada.',
+        trap: 'wrong_competent_body',
+        why: 'Ni practicarla en simplificada ni volver a la ordinaria queda al arbitrio del interesado: decide la Administración.',
+      },
+      {
+        text: 'Suspender la abreviada hasta practicar la prueba y seguir después por esa misma vía.',
+        trap: 'factual_misapplication',
+        why: 'La ley no prevé esa suspensión con retorno a la simplificada: exige tramitar de manera ordinaria.',
+      },
+    ],
+    legal: 'Art. 96.7 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 4,
+  },
+  // 89 — art. 99 ejecución forzosa (Test II P17, 9-12)
+  {
+    stem: 'La Administración va a compeler el cumplimiento de un acto sin que conste suspensión vigente ni exigencia de acudir a un juez. ¿Qué paso debe preceder y qué excepciones prevé la ley?',
+    prompt: 'Siempre previo apercibimiento, salvo suspensión o intervención judicial exigida.',
+    key: 'A',
+    correct: {
+      text: 'Apercibimiento previo, salvo esos dos supuestos.',
+      rule: 'El art. 99 LPAC permite a las Administraciones Públicas, a través de sus órganos competentes, proceder previo apercibimiento a la ejecución forzosa de los actos administrativos, salvo en los supuestos en que se suspenda la ejecución de acuerdo con la Ley, o cuando la Constitución o la Ley exijan la intervención de un órgano judicial.',
+    },
+    distractors: [
+      {
+        text: 'Ejecución inmediata sin aviso, salvo que exista ya un recurso contencioso-administrativo presentado.',
+        trap: 'factual_misapplication',
+        why: 'La regla exige apercibimiento previo y las salvedades son la suspensión legal y la intervención judicial exigida, no la mera presentación de un recurso.',
+      },
+      {
+        text: 'Apercibimiento solo en procedimientos sancionadores, sin excepciones de suspensión ni judiciales.',
+        trap: 'hyper_narrow_statement',
+        why: 'El apercibimiento previo rige para la ejecución forzosa en general, con las dos salvedades legales.',
+      },
+      {
+        text: 'Autorización judicial siempre previa, aunque no exista suspensión ni la Constitución o una ley la exijan.',
+        trap: 'overbroad_statement',
+        why: 'La intervención judicial solo se exige donde la Constitución o la ley la requieren; la regla general es el apercibimiento previo.',
+      },
+    ],
+    legal: 'Art. 99 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 3,
+  },
+  // 90 — art. 102 ejecución subsidiaria (Test II P18, 9-12)
+  {
+    stem: 'El obligado no derriba un inmueble ilegal y la Administración encarga el trabajo a una empresa a su costa, valorando exigirle antes una cantidad a cuenta. ¿Qué régimen sigue esa ejecución?',
+    prompt: 'Actos no personalísimos a costa del obligado; el cobro anticipado es potestativo.',
+    key: 'A',
+    correct: {
+      text: 'Encargo a tercero; cobro anticipado potestativo por apremio.',
+      rule: 'El art. 102 LPAC admite la ejecución subsidiaria en actos que, por no ser personalísimos, puedan realizarse por sujeto distinto del obligado, a costa de este, por sí o a través de las personas que determinen las Administraciones. Los gastos, daños y perjuicios se exigirán conforme al art. 101 (apremio sobre el patrimonio), pudiendo liquidarse provisionalmente antes de la ejecución, a reserva de la definitiva: la liquidación previa es potestativa, no obligatoria.',
+    },
+    distractors: [
+      {
+        text: 'Solo el obligado puede derribarlo por ser un acto personalísimo y la cantidad se liquida siempre después por vía administrativa.',
+        trap: 'rule_exception_swap',
+        why: 'La subsidiaria cabe justo en actos no personalísimos realizables por otro, y el cobro sigue el apremio del art. 101.',
+      },
+      {
+        text: 'Debe fijarse siempre una liquidación definitiva antes de encargar el derribo, sin posibilidad de cobro por apremio posterior.',
+        trap: 'exception_ignored',
+        why: 'La liquidación provisional previa es potestativa y el importe se exige conforme al art. 101, no en vía administrativa.',
+      },
+      {
+        text: 'La Administración asume el coste si encarga el trabajo a una empresa, aunque el obligado sea quien incumplió.',
+        trap: 'factual_misapplication',
+        why: 'La ejecución subsidiaria se realiza a costa del obligado; el gasto se repercute y se exige por apremio.',
+      },
+    ],
+    legal: 'Art. 102 LPAC',
+    cluster: 'cluster_t17g_garantias',
+    difficulty: 4,
+  },
 ];
 
 function buildOptions(question: Question): MCQOption[] {

@@ -6,14 +6,16 @@ import { detectAnswerInStem } from '../src/utils/learningDesignValidator.ts';
 import type { Item } from '../src/types.ts';
 
 /**
- * Tema 17 General lotes 1, 2 y 3 ("Fases del procedimiento administrativo común")
+ * Tema 17 General lotes 1-4 ("Fases del procedimiento administrativo común")
  * bank integrity. Lote 1 authored from the 2026-11-26 integrated resumen:
  * 44-slide PDF + class transcript covering diapositivas 1-22 (arts. 54-78),
  * verified against the consolidated Ley 39/2015 (BOE-A-2015-10565).
  * Lote 2 adds 12 MCQs from the 2026-11-25 Test 1 correction session and
  * enriches lote 1 explanations. Lote 3 adds 16 MCQs for terminación y
  * ejecución forzosa (arts. 84-104, PDF+BOE only; no continuation transcript).
- * 78 standard MCQs; no item encodes a teacher slip.
+ * Lote 4 adds 12 MCQs from the 2026-12-09 Test II correction session
+ * (arts. 80-102 gaps closed against the integrated resumen §11).
+ * 90 standard MCQs; no item encodes a teacher slip.
  */
 const TOPIC = 'topic_procedimiento_tema_17';
 const tema17g = seedItems.filter((item) => item.topic_id === TOPIC);
@@ -46,17 +48,17 @@ function longestPositionRun(items: Item[]): { position: number; length: number; 
 }
 
 describe('Tema 17 General (procedimiento administrativo) bank integrity', () => {
-  test('T1: the bank holds the audited 78 items', () => {
-    assert.equal(tema17g.length, 78, 'Tema 17 General must hold 78 items');
-    assert.equal(batch.length, 78, 'seedItemsTema17General must export 78 items');
+  test('T1: the bank holds the audited 90 items', () => {
+    assert.equal(tema17g.length, 90, 'Tema 17 General must hold 90 items');
+    assert.equal(batch.length, 90, 'seedItemsTema17General must export 90 items');
   });
 
-  test('T2: unique contiguous id series item-t17g-1..78', () => {
+  test('T2: unique contiguous id series item-t17g-1..90', () => {
     const ids = tema17g.map((item) => item.id);
     assert.equal(new Set(ids).size, ids.length, 'duplicate ids');
     const numbers = ids.map((id) => Number(id.split('-').pop())).sort((a, b) => a - b);
     assert.equal(numbers[0], 1);
-    assert.equal(numbers[numbers.length - 1], 78);
+    assert.equal(numbers[numbers.length - 1], 90);
     numbers.forEach((value, i) => assert.equal(value, i + 1, `gap at ${i + 1}`));
   });
 
