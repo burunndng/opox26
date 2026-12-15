@@ -97,6 +97,14 @@ import {
   seedAtomsTema17General,
   seedItemsTema17General,
 } from './seedDataTema17General.ts';
+import {
+  seedTopicTema18General,
+  seedSourceChunksTema18General,
+  seedClustersTema18General,
+  seedConfusionPairsTema18General,
+  seedAtomsTema18General,
+  seedItemsTema18General,
+} from './seedDataTema18General.ts';
 
 export const seedTopic: Topic = {
   "id": "topic_seguridad_social_tema_7",
@@ -108,7 +116,7 @@ export const seedTopic: Topic = {
   "updated_at": "2026-03-01T10:00:00Z"
 };
 
-export const seedTopics: Topic[] = [seedTopic, seedTopicTema1, seedTopicTema3, seedTopicTema8, seedTopicTema8IP, seedTopicTema15, seedTopicTema16, seedTopicTema3General, seedTopicTema9, seedTopicTema4, seedTopicTema10, seedTopicTema4General, seedTopicTema5General, seedTopicTema17General];
+export const seedTopics: Topic[] = [seedTopic, seedTopicTema1, seedTopicTema3, seedTopicTema8, seedTopicTema8IP, seedTopicTema15, seedTopicTema16, seedTopicTema3General, seedTopicTema9, seedTopicTema4, seedTopicTema10, seedTopicTema4General, seedTopicTema5General, seedTopicTema17General, seedTopicTema18General];
 
 const seedSourceChunksTema7: SourceChunk[] = [
   {
@@ -170,6 +178,7 @@ export const seedSourceChunks: SourceChunk[] = [
   ...seedSourceChunksTema4General,
   ...seedSourceChunksTema5General,
   ...seedSourceChunksTema17General,
+  ...seedSourceChunksTema18General,
 ];
 
 const seedClustersTema7: Cluster[] = [
@@ -294,6 +303,7 @@ export const seedClusters: Cluster[] = [
   ...seedClustersTema4General,
   ...seedClustersTema5General,
   ...seedClustersTema17General,
+  ...seedClustersTema18General,
 ];
 
 const seedConfusionPairsTema7: ConfusionPair[] = [
@@ -557,6 +567,7 @@ export const seedConfusionPairs: ConfusionPair[] = [
   ...seedConfusionPairsTema4General,
   ...seedConfusionPairsTema5General,
   ...seedConfusionPairsTema17General,
+  ...seedConfusionPairsTema18General,
 ];
 
 const seedAtomsTema7: Atom[] = [
@@ -1284,6 +1295,7 @@ export const seedAtoms: Atom[] = [
   ...seedAtomsTema4General,
   ...seedAtomsTema5General,
   ...seedAtomsTema17General,
+  ...seedAtomsTema18General,
 ];
 
 const seedItemsTema7: Item[] = [
@@ -6686,4 +6698,8 @@ export const seedItems: Item[] = rebalanceCanonicalMcqOptions([
   // (clase hasta la diapositiva 22), appended last for the same
   // canonical-position reason as above.
   ...seedItemsTema17General,
+  // Tema 18 General lote 1 — impugnación y revisión (clase 2026-12-10:
+  // recursos arts. 112-126 y revisión de oficio arts. 106-111 LPAC),
+  // appended last for the same canonical-position reason as above.
+  ...seedItemsTema18General,
 ]);

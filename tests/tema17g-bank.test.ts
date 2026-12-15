@@ -137,8 +137,19 @@ describe('Tema 17 General (procedimiento administrativo) bank integrity', () => 
       assert.equal(item.status, 'validated', `${item.id} must be practice-eligible`);
       assert.ok(item.cluster_id?.startsWith('cluster_t17g_'), `${item.id} needs a Tema 17 cluster`);
     }
-    const tail = seedItems.slice(-batch.length).map((item) => item.id);
-    assert.deepEqual(tail, batch.map((item) => item.id), 'Tema 17 General batch must be appended last');
+    // Appended after every pre-existing bank; since 2026-12-15 the only
+    // batch behind it is Tema 18 General lote 1 (appended last of all).
+    const start = seedItems.findIndex((item) => item.id === batch[0].id);
+    assert.deepEqual(
+      seedItems.slice(start, start + batch.length).map((item) => item.id),
+      batch.map((item) => item.id),
+      'Tema 17 General batch must stay contiguous in seedItems',
+    );
+    const after = seedItems.slice(start + batch.length);
+    assert.ok(
+      after.every((item) => item.topic_id === 'topic_procedimiento_tema_18'),
+      'only the later Tema 18 General batch may follow Tema 17 General',
+    );
   });
 
   test('T10: the batch covers the six clusters and the six confusion pairs', () => {

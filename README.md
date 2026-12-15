@@ -27,13 +27,13 @@ las semillas de los catorce temas incluidos: Tema 7 (Régimen General), Tema 1 C
 Tema 16 (Ley 39/2015), Tema 9 específico (nacimiento y cuidado), Tema 3 general (Tribunal Constitucional),
 Tema 4 específico (cotización), Tema 10 específico (jubilación), Tema 4 general (La Corona),
 Tema 5 general (Poder Legislativo, parte 1) y Tema 17 general (procedimiento administrativo común, lotes 1-4).
-En total, 849 ítems sembrados y 849 ítems elegibles para práctica (incluye retrieval/pretest), más 2 supuestos prácticos integradores.
+En total, 873 ítems sembrados y 873 ítems elegibles para práctica (incluye retrieval/pretest), más 2 supuestos prácticos integradores.
 
 Otros comandos:
 
 ```bash
 npm run lint     # tsc --noEmit (0 errores exigido)
-npm test         # 440 pruebas / 59 suites (node:test vía tsx)
+npm test         # 452 pruebas / 60 suites (node:test vía tsx)
 npm run build    # bundle de producción; npm start lo sirve
 ```
 
@@ -125,7 +125,7 @@ sesión y calidad del banco. Activa el **alto contraste** con el botón del Navb
 - **SQLite con `node:sqlite`** (sin dependencias nativas) en lugar de better-sqlite3: cero compilación,
   una promesa de "un comando" real.
 - **Sin Drizzle** y **sin Vitest**: repositorios tipados sobre `node:sqlite` con transacciones por entidad y las 440 pruebas en
-  59 suites con `node:test` cubren lo necesario con menos machinery.
+  60 suites con `node:test` cubren lo necesario con menos machinery.
 - **Módulos puros y testeados**: `server/scheduler.ts` (SRS + intercalado), `server/queueOrder.ts`
   (cola diaria), `server/validationWarnings.ts`, `server/importItems.ts`, `server/heuristics.ts`
   (sugerencias offline), `server/pdfImport.ts`, `src/scoring/evaluateItem.ts`,
@@ -146,7 +146,7 @@ src/components/         Dashboard, StudySetup, ActivityRunner, OnboardingModal, 
 src/utils/              analytics, retrievalMatch, learningDesignValidator, drillSelectors,
                         repairRouting, optionOrder, practicePools, useFocusTrap
 src/scoring/            evaluateItem (cloze, spot-error, two-tier, number-sort…)
-tests/                  440 pruebas en 59 suites (unit + integración)
+tests/                  452 pruebas en 60 suites (unit + integración)
 data/                   SQLite local (no versionado)
 examples/               exportaciones reales de ejemplo
 docs/                   ACCEPTANCE.md, AUDIT-UX-LEARNING.md, audit/, plans/
