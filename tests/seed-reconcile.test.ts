@@ -62,15 +62,16 @@ function runProbe(dir: string, mode: string, itemId?: string): SeedState {
 describe('Boot reconciliation for untouched seed items (isolated)', () => {
   after(() => fs.rmSync(isolatedRoot, { recursive: true, force: true }));
 
-  test('R1: fresh database seeds 873 practice-eligible items and no drafts', () => {
+  test('R1: fresh database seeds 966 practice-eligible items and no drafts', () => {
     const state = runProbe(freshCaseDir('fresh'), 'snapshot');
     // Per-topic breakdown lives in docs/CONTENT-COVERAGE.md (single source of truth);
     // the totals below are: 113 core + 69 T3 + 70 T8 + 52 T8 II + 76 T15 + 77 T16
     // + 24 T3 General + 61 T9 + 48 T4 + 62 T10 + 47 T4 General
-    // + 50 Tema 5 General (parte 1) + 94 Tema 17 General (lotes 1-4)
-    // + 24 Tema 18 General (lote 1) + 2 digest Tema 10 + 6 retrieval/pretest = 873.
-    assert.equal(state.seedCount, 873, '873 practice-eligible items; see docs/CONTENT-COVERAGE.md for the per-topic breakdown');
-    assert.equal(state.eligibleCount, 873);
+    // + 115 Tema 5 General (partes 1-2) + 94 Tema 17 General (lotes 1-4)
+    // + 24 Tema 18 General (lote 1) + 28 Tema 2 General
+    // + 2 digest Tema 10 + 6 retrieval/pretest = 966.
+    assert.equal(state.seedCount, 966, '966 practice-eligible items; see docs/CONTENT-COVERAGE.md for the per-topic breakdown');
+    assert.equal(state.eligibleCount, 966);
     assert.deepEqual(state.draftIds, []);
   });
 
@@ -334,8 +335,12 @@ describe('Audited seed content stays corrected (bank-vs-PDF audit)', () => {
 
   test('R17: imprescriptible benefits are cited to arts. 212/230, never art. 53.3', () => {
     for (const seed of seedItems as any[]) {
+      // Scoped to the TRLGSS prescription guard this test was written for:
+      // a CE anchor legitimately citing art. 53.3 CE (Tema 2 General,
+      // principles-rectors alegabilidad) is a different norm, not the
+      // imprescriptibility rule for benefits, and stays allowed.
       assert.ok(
-        !/Art\. 53\.3/.test(seed.legal_basis ?? ''),
+        !/Art\. 53\.3(?!\s+CE\b)/.test(seed.legal_basis ?? ''),
         `${seed.id} still cites Art. 53.3 TRLGSS`
       );
     }

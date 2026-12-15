@@ -22,18 +22,20 @@ npm run dev
 ```
 
 Abre **http://localhost:3000**. La base de datos se inicializa sola en el primer arranque y se cargan
-las semillas de los catorce temas incluidos: Tema 7 (Régimen General), Tema 1 CE, Tema 3 específico
+las semillas de los dieciséis temas incluidos: Tema 7 (Régimen General), Tema 1 CE, Tema 3 específico
 (afiliación), Tema 8 específico (IT), Tema 8 II (incapacidad permanente), Tema 15 (Ley 40/2015),
 Tema 16 (Ley 39/2015), Tema 9 específico (nacimiento y cuidado), Tema 3 general (Tribunal Constitucional),
 Tema 4 específico (cotización), Tema 10 específico (jubilación), Tema 4 general (La Corona),
-Tema 5 general (Poder Legislativo, parte 1) y Tema 17 general (procedimiento administrativo común, lotes 1-4).
-En total, 873 ítems sembrados y 873 ítems elegibles para práctica (incluye retrieval/pretest), más 2 supuestos prácticos integradores.
+Tema 5 general (Poder Legislativo y Defensor del Pueblo, partes 1-2), Tema 17 general (procedimiento
+administrativo común, lotes 1-4), Tema 18 general (impugnación y revisión, lote 1) y Tema 2 general
+(derechos y deberes fundamentales).
+En total, 966 ítems sembrados y 966 ítems elegibles para práctica (incluye retrieval/pretest), más 2 supuestos prácticos integradores.
 
 Otros comandos:
 
 ```bash
 npm run lint     # tsc --noEmit (0 errores exigido)
-npm test         # 452 pruebas / 60 suites (node:test vía tsx)
+npm test         # 464 pruebas / 61 suites (node:test vía tsx)
 npm run build    # bundle de producción; npm start lo sirve
 ```
 
@@ -124,8 +126,8 @@ sesión y calidad del banco. Activa el **alto contraste** con el botón del Navb
   framework no aportaba nada pedagógicamente y el proyecto ya funcionaba).
 - **SQLite con `node:sqlite`** (sin dependencias nativas) en lugar de better-sqlite3: cero compilación,
   una promesa de "un comando" real.
-- **Sin Drizzle** y **sin Vitest**: repositorios tipados sobre `node:sqlite` con transacciones por entidad y las 440 pruebas en
-  60 suites con `node:test` cubren lo necesario con menos machinery.
+- **Sin Drizzle** y **sin Vitest**: repositorios tipados sobre `node:sqlite` con transacciones por entidad y las 464 pruebas en
+  61 suites con `node:test` cubren lo necesario con menos machinery.
 - **Módulos puros y testeados**: `server/scheduler.ts` (SRS + intercalado), `server/queueOrder.ts`
   (cola diaria), `server/validationWarnings.ts`, `server/importItems.ts`, `server/heuristics.ts`
   (sugerencias offline), `server/pdfImport.ts`, `src/scoring/evaluateItem.ts`,
@@ -146,7 +148,7 @@ src/components/         Dashboard, StudySetup, ActivityRunner, OnboardingModal, 
 src/utils/              analytics, retrievalMatch, learningDesignValidator, drillSelectors,
                         repairRouting, optionOrder, practicePools, useFocusTrap
 src/scoring/            evaluateItem (cloze, spot-error, two-tier, number-sort…)
-tests/                  452 pruebas en 60 suites (unit + integración)
+tests/                  464 pruebas en 61 suites (unit + integración)
 data/                   SQLite local (no versionado)
 examples/               exportaciones reales de ejemplo
 docs/                   ACCEPTANCE.md, AUDIT-UX-LEARNING.md, audit/, plans/

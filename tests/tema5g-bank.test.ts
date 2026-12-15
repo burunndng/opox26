@@ -6,12 +6,16 @@ import { detectAnswerInStem } from '../src/utils/learningDesignValidator.ts';
 import type { Item } from '../src/types.ts';
 
 /**
- * Tema 5 General parte 1 ("Poder Legislativo y Defensor del Pueblo") bank integrity.
- * Batch authored from the 2026-11-23 class transcript (signal 100.000 onward),
+ * Tema 5 General partes 1-2 ("Poder Legislativo y Defensor del Pueblo") bank integrity.
+ * Parte 1 authored from the 2026-11-23 class transcript (signal 100.000 onward),
  * the class resumen and the SOLO-del-pdf resumen, plus the BOE anchors documented
  * in the file header: CE Title III (arts. 66-80) and art. 134, LOREG and the
  * 2026 reforms of art. 69.3 CE and the Congreso Reglamento art. 23.1.
- * 50 standard MCQs; no item encodes a deferred or unverified teacher claim.
+ * Parte 2 (item-t5g-51..115) authored from the 2026-11-30 class transcript and
+ * its resumen (§§1-8, §7 avisos de rigor): rest of 1.13, art. 135 CE, 1.15-1.16,
+ * Block 2 (arts. 81-92), Block 3 (arts. 93-96) and Block 4 (Defensor, LO 3/1981
+ * internal-source anchors). 115 standard MCQs; no item encodes a deferred or
+ * unverified teacher claim (CGPJ simplification, art. 126 slip, etc.).
  */
 const TOPIC = 'topic_constitucion_tema_5';
 const tema5g = seedItems.filter((item) => item.topic_id === TOPIC);
@@ -44,17 +48,17 @@ function longestPositionRun(items: Item[]): { position: number; length: number; 
 }
 
 describe('Tema 5 General (Poder Legislativo) bank integrity', () => {
-  test('T1: the bank holds the audited 50 items', () => {
-    assert.equal(tema5g.length, 50, 'Tema 5 General must hold 50 items');
-    assert.equal(batch.length, 50, 'seedItemsTema5General must export 50 items');
+  test('T1: the bank holds the audited 115 items', () => {
+    assert.equal(tema5g.length, 115, 'Tema 5 General must hold 115 items');
+    assert.equal(batch.length, 115, 'seedItemsTema5General must export 115 items');
   });
 
-  test('T2: unique contiguous id series item-t5g-1..50', () => {
+  test('T2: unique contiguous id series item-t5g-1..115', () => {
     const ids = tema5g.map((item) => item.id);
     assert.equal(new Set(ids).size, ids.length, 'duplicate ids');
     const numbers = ids.map((id) => Number(id.split('-').pop())).sort((a, b) => a - b);
     assert.equal(numbers[0], 1);
-    assert.equal(numbers[numbers.length - 1], 50);
+    assert.equal(numbers[numbers.length - 1], 115);
     numbers.forEach((value, i) => assert.equal(value, i + 1, `gap at ${i + 1}`));
   });
 
@@ -142,20 +146,28 @@ describe('Tema 5 General (Poder Legislativo) bank integrity', () => {
     );
   });
 
-  test('T10: the batch covers the eight clusters and the five confusion pairs', () => {
+  test('T10: the batch covers the twelve clusters and the thirteen confusion pairs', () => {
     const clusters = new Set(tema5g.map((item) => item.cluster_id));
-    assert.equal(clusters.size, 8, `expected 8 clusters, found ${[...clusters].join(', ')}`);
+    assert.equal(clusters.size, 12, `expected 12 clusters, found ${[...clusters].join(', ')}`);
     const pairs = new Set(tema5g.map((item) => item.confusion_pair_id).filter(Boolean));
     assert.deepEqual(
       [...pairs].sort(),
       [
         'pair_t5g_autonomica_congreso_vs_senado',
+        'pair_t5g_bases_vs_refundido',
         'pair_t5g_delegacion_vs_decreto_ley',
         'pair_t5g_grupos_antes_vs_despues',
+        'pair_t5g_iniciativa_congreso_vs_senado',
         'pair_t5g_mocion_vs_confianza',
+        'pair_t5g_org_vs_ordinaria',
         'pair_t5g_perdida_diputado_vs_senador',
+        'pair_t5g_permanentes_vs_especiales',
+        'pair_t5g_proyecto_vs_proposicion',
+        'pair_t5g_rechazo_obligatorio_vs_facultativo',
+        'pair_t5g_titular_vs_adjuntos',
+        'pair_t5g_veto_vs_enmiendas',
       ],
-      'the five audited confusion pairs must be exercised',
+      'the thirteen audited confusion pairs must be exercised',
     );
   });
 
@@ -177,5 +189,23 @@ describe('Tema 5 General (Poder Legislativo) bank integrity', () => {
     assert.match(grupos.legal_basis ?? '', /BOE-A-2026-16353/, 'group thresholds must cite the 2026 Reglamento reform');
     const decretoLey = byId.get('item-t5g-43')!;
     assert.match(decretoLey.legal_basis ?? '', /Art\. 86 CE/, 'decree-law control must anchor art. 86 CE');
+    // Parte 2 (clase 30-11) rigor anchors: consolidated CE numbering and teacher-slip corrections.
+    const superacion135 = byId.get('item-t5g-54')!;
+    assert.match(superacion135.legal_basis ?? '', /135\.4 CE/, 'limit override must anchor the consolidated art. 135.4 CE');
+    assert.match(superacion135.why_correct ?? '', /mayoría absoluta de los miembros del Congreso/, 'the override appreciation must stay with Congress');
+    const tcuentas = byId.get('item-t5g-59')!;
+    assert.match(tcuentas.legal_basis ?? '', /136\./, 'Tribunal de Cuentas must anchor art. 136 CE, not the teacher slip art. 126');
+    const bases83 = byId.get('item-t5g-84')!;
+    assert.match(bases83.legal_basis ?? '', /Art\. 83 CE/, 'leyes de bases prohibitions must anchor art. 83 CE');
+    assert.match(bases83.why_correct ?? '', /retroactivo/, 'art. 83 must keep the retroactivity ban');
+    const fuerzaPasiva = byId.get('item-t5g-89')!;
+    assert.match(fuerzaPasiva.legal_basis ?? '', /96\.1 CE/, 'treaty passive force must anchor art. 96.1 CE');
+    assert.match(fuerzaPasiva.why_correct ?? '', /Derecho internacional/, 'derogation must follow the treaty or general international law');
+    assert.doesNotMatch(fuerzaPasiva.why_correct ?? '', /de acuerdo con las normas de la Constitución/, 'the exam-trap wording must not be the key rule');
+    const rechazo = byId.get('item-t5g-104')!;
+    assert.match(rechazo.rule_statement ?? '', /anónimas/, 'mandatory rejection must keep anonymous complaints');
+    const cese = byId.get('item-t5g-95')!;
+    assert.match(cese.why_correct ?? '', /notoria negligencia/, 'cessation must use notoria negligencia, not the oral slip diligencia');
+    assert.doesNotMatch(cese.why_correct ?? '', /notoria diligencia(?!a)/, 'the oral slip must not be encoded');
   });
 });

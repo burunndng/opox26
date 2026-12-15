@@ -23,7 +23,7 @@
 | Verificar | `npm run lint` (= `tsc --noEmit`), `npm test`, `npm run build`; `npm start` sirve `dist/` sin `NODE_ENV` |
 | Aislamiento | `OPOSILAB_DATA_DIR`, `OPOSILAB_OFFLINE=1`, `isolateDataDir()` en tests que tocan `server/db.ts` |
 
-**Verificado en 2026-12-15:** lint limpio (`tsc --noEmit`); `npm test` **452/452 en 60 suites**; `npm run build` OK (`dist/assets/index-*.js` = `490.5 kB` tras code-splitting y Firebase opt-in). Smoke aislado: PDF válido 200 y corrupto 422 con `fallback:'paste'`.
+**Verificado en 2026-12-15:** lint limpio (`tsc --noEmit`); `npm test` **464/464 en 61 suites**; `npm run build` OK (`dist/assets/index-*.js` = `490.5 kB` tras code-splitting y Firebase opt-in). Smoke aislado: PDF válido 200 y corrupto 422 con `fallback:'paste'`.
 
 ## 3. Mapa de módulos
 

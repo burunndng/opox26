@@ -62,6 +62,7 @@ test('X3: CONTENT-COVERAGE matrix rows equal re-derived per-topic item counts', 
   const t5g = stemCount(read('server/seedDataTema5General.ts'));
   const t17g = stemCount(read('server/seedDataTema17General.ts'));
   const t18g = stemCount(read('server/seedDataTema18General.ts'));
+  const t2g = stemCount(read('server/seedDataTema2General.ts'));
   const t7 = firstNumber(/seedData\.ts` \((\d+) ítems/, acceptance, 'ACCEPTANCE Tema 7 count');
   const retrieval = firstNumber(/\+ (\d+) de retrieval\/pretest/, acceptance, 'ACCEPTANCE retrieval count');
 
@@ -85,8 +86,9 @@ test('X3: CONTENT-COVERAGE matrix rows equal re-derived per-topic item counts', 
   assert.equal(cell('Tema 5 General'), t5g);
   assert.equal(cell('Tema 17 General'), t17g);
   assert.equal(cell('Tema 18 General'), t18g);
+  assert.equal(cell('Tema 2 General'), t2g);
   assert.equal(cell('retrieval/pretest'), retrieval);
 
   const seeded = firstNumber(/(\d+) ítems sembrados/, read('README.md'), 'README sembrados');
-  assert.equal(t7 + t1 + t3 + t8 + t8ip + t15all + t3g + t9 + t4 + t10 + t4g + t5g + t17g + t18g + retrieval, seeded, 'matrix topics sum != README seeded');
+  assert.equal(t7 + t1 + t2g + t3 + t8 + t8ip + t15all + t3g + t9 + t4 + t10 + t4g + t5g + t17g + t18g + retrieval, seeded, 'matrix topics sum != README seeded');
 });

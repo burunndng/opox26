@@ -137,8 +137,19 @@ describe('Tema 18 General (impugnación y revisión) bank integrity', () => {
       assert.equal(item.status, 'validated', `${item.id} must be practice-eligible`);
       assert.ok(item.cluster_id?.startsWith('cluster_t18g_'), `${item.id} needs a Tema 18 cluster`);
     }
-    const tail = seedItems.slice(-batch.length).map((item) => item.id);
-    assert.deepEqual(tail, batch.map((item) => item.id), 'Tema 18 General batch must be appended last');
+    // Appended after every pre-existing bank; since 2026-12-15 the only
+    // batch behind it is Tema 2 General (appended last of all).
+    const start = seedItems.findIndex((item) => item.id === batch[0].id);
+    assert.deepEqual(
+      seedItems.slice(start, start + batch.length).map((item) => item.id),
+      batch.map((item) => item.id),
+      'Tema 18 General batch must stay contiguous in seedItems',
+    );
+    const after = seedItems.slice(start + batch.length);
+    assert.ok(
+      after.every((item) => item.topic_id === 'topic_constitucion_tema_2'),
+      'only the later Tema 2 General batch may follow Tema 18 General',
+    );
   });
 
   test('T10: the batch covers the five clusters and the five confusion pairs', () => {

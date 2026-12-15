@@ -34,19 +34,19 @@
 
 The app is a complete local-first implementation: P1–P6 are closed and the table below records verified behavior with its evidence. Historical phase notes are audit trail, not acceptance evidence.
 
-> **Próximos pasos:** latest session diary `docs/sessions/2026-12-15-closeout.md`; execution diary `docs/sessions/2026-12-15-tema18g-lote1.md`; previous closeout `docs/sessions/2026-12-11-closeout.md`. **Cerrado hoy (2026-12-15):** Tema 18 General lote 1 completo — nuevo banco `topic_procedimiento_tema_18` con 24 ítems `item-t18g-1…24` desde la clase del 10-12 (recursos arts. 112-126 + revisión de oficio arts. 106-111, §1.33; commits `735ca52`+`5bee989`); R1 873/873, 452/452 en 60 suites. El bloque contencioso-administrativo (LJCA, diapositivas 18-31) no se impartió el 10-12 y abre la siguiente clase con el test del Tema 18 y el Tema 19, aún no celebrada a 2026-12-15. **Abiertos:** Fase 3 WCAG/light mode (aplazada), Fase 4 contenido (Tema 5G pt2 → Anexo I.B Temas 5, 6, 11, 12; Tema 2 General aparcado tras extraer su PDF en `/tmp`, sin resumen aún), Tema 18G pt2 (LJCA + test de clase) y art. 116.a sin ítem, contraste BOE de jubilación flexible (Tema 10) y orfandad RDL 31/2026 (ventana anunciada 22-12 → 7/8-01), y diferidos T17G (arts. 86/89/97/101, pregunta paireada y ausencia-de-plazo, resto de conversión del Test II, tercera causa art. 22.2; la lista del art. 24 ya contrastada en T18G §7.8). Auditoría whole-repo 2026-12-02 en `docs/audit/2026-12-02-whole-repo-audit/REPORT.md`. BD en vivo purgada y ratificada por el owner el 2026-12-03 (ver handover).
+> **Próximos pasos:** latest session diary `docs/sessions/2026-12-15-closeout.md`; execution diaries `docs/sessions/2026-12-15-tema18g-lote1.md`, `docs/sessions/2026-12-15-tema5g-parte2.md` y `docs/sessions/2026-12-15-tema2g-bank.md`; previous closeout `docs/sessions/2026-12-11-closeout.md`. **Cerrado hoy (2026-12-15):** Tema 5 General parte 2 completo — 65 ítems `item-t5g-51…115` desde la clase del 30-11 (resto de 1.13 + art. 135 CE, Comisiones y Tribunal de Cuentas, Bloques 2‑4 con el Defensor del Pueblo, §1.34); **Tema 2 General completo** — banco nuevo `topic_constitucion_tema_2` con 28 ítems `item-t2g-1…28` solo-del-PDF (Título I arts. 10-55, TEST 2.1 P4/P6 reescritos en positivo, art. 49 en redacción de 2024, §1.35); R1 966/966; `npm run lint` limpio, `npm test` 464/464 en 61 suites y `npm run build` OK. Sigue cerrado lo anterior: Tema 18 General lote 1 (`topic_procedimiento_tema_18`, 24 ítems `item-t18g-1…24`, §1.33; commits `735ca52`+`5bee989`). El bloque contencioso-administrativo (LJCA, diapositivas 18-31) no se impartió el 10-12 y abre la siguiente clase con el test del Tema 18 y el Tema 19, aún no celebrada a 2026-12-15. **Abiertos:** Fase 3 WCAG/light mode (aplazada), Fase 4 contenido (Anexo I.B Temas 5, 6, 11, 12 cuando exista material fuente; Tema 5G pt2 cerrado en §1.34 y Tema 2 General en §1.35), Tema 18G pt2 (LJCA + test de clase) y art. 116.a sin ítem, contraste BOE de jubilación flexible (Tema 10) y orfandad RDL 31/2026 (ventana anunciada 22-12 → 7/8-01), y diferidos T17G (arts. 86/89/97/101, pregunta paireada y ausencia-de-plazo, resto de conversión del Test II, tercera causa art. 22.2; la lista del art. 24 ya contrastada en T18G §7.8). Auditoría whole-repo 2026-12-02 en `docs/audit/2026-12-02-whole-repo-audit/REPORT.md`. BD en vivo purgada y ratificada por el owner el 2026-12-03 (ver handover).
 > Diary entry = source of truth; update this pointer in the same commit as the next diary entry.
 
 | Area | Current status | Evidence / next focus |
 |---|---|---|
 | Stack | Vite 8 + React 19 + Express 4 + TypeScript, `npm run dev` = `tsx server.ts` | `package.json` |
 | Persistence | SQLite exists; restart behavior now covered by an isolated two-boot regression test | `server/db.ts`, `tests/persistence.test.ts` |
-| Tests | Full suite green — **452 tests / 60 suites** (2026-12-15; `npm run lint`, `npm test`, `npm run build` OK) | `npm test`, `tests/helpers/isolation.ts`, P2.3 regression guard |
+| Tests | Full suite green — **464 tests / 61 suites** (2026-12-15; `npm run lint`, `npm test`, `npm run build` OK) | `npm test`, `tests/helpers/isolation.ts`, P2.3 regression guard |
 | Data model | Core types and SQLite tables stable; seed relationships are guarded by the integrity/reconcile suites | `src/types.ts`, `server/sqlite/connection.ts`, `tests/seed-integrity.test.ts` F1–F12, `tests/seed-reconcile.test.ts` R1–R18 |
 | Activity surfaces | All required formats wired to production scorers; cognitive-state / near-miss / quadrant evaluation complete (P4) | `src/components/ActivityRunner.tsx`, `src/scoring/evaluateItem.ts`, `tests/non-mcq-evaluation.test.ts`, `tests/scorer-hardening.test.ts` |
 | Content pipeline | Text/PDF import, offline atom suggestions, eligibility filter, quality-gated promotion and atomic/idempotent full-set saving enforced (P3) | `server/pdfImport.ts`, `server/heuristics.ts`, `server/validationWarnings.ts`, `ContentStudio.tsx`, `server/db.ts:createContentSet`, `tests/content-set-save.test.ts` |
 | Scheduler | Due filter, daily new-item cap, graduation flags, maintenance and deterministic interleaving covered (P5) | `server/scheduler.ts`, `server/queueOrder.ts`, `tests/queue-order.test.ts` G1–G7, `tests/srs-graduation.test.ts`, `tests/interleaving-hardening.test.ts` |
-| Seed | 873 seeded items / 873 practice-eligible across 15 topics + retrieval/pretest + 2 supuestos prácticos | `server/seedData*.ts`, `src/data/supuestosPracticos.ts`, `tests/seed-integrity.test.ts` F11–F12, `tests/seed-reconcile.test.ts` R1/R18 |
+| Seed | 966 seeded items / 966 practice-eligible across 16 topics + retrieval/pretest + 2 supuestos prácticos | `server/seedData*.ts`, `src/data/supuestosPracticos.ts`, `tests/seed-integrity.test.ts` F11–F12, `tests/seed-reconcile.test.ts` R1/R18 |
 | Export/import | Anki/CSV/Quizlet/Markdown/backup plus validated JSON/CSV item import (P6) | `server/exporter.ts`, `server/importItems.ts`, `tests/oposilab.test.ts` 12, 15–15d |
 
 ### 1.19 Content — Tema 4 (cotización) new bank from class 16-11 (2026-11-19)
@@ -146,9 +146,9 @@ Micro-lote (Tier B) para cerrar la fila «Ámbito subjetivo de la Ley 39/2015 (a
 ### 1.13 Verification Evidence (current verified baseline)
 
 - `npm run lint`: `tsc --noEmit` limpio (2026-12-15).
-- `npm test`: **452/452 en 60 suites** (45 ficheros `tests/*.test.ts`, 0 fallos, ~6 s, 2026-12-15).
+- `npm test`: **464/464 en 61 suites** (46 ficheros `tests/*.test.ts`, 0 fallos, ~6 s, 2026-12-15).
 - `npm run build`: OK (2026-12-15, `vite build` + `esbuild server.ts` → `dist/server.cjs`; aviso no bloqueante de chunk >500 kB).
-- Contenido: `tests/seed-reconcile.test.ts` R1 confirma 873 sembrados / 873 elegibles; `tests/doc-freshness.test.ts` X1/X3 verdes (conteos y matriz alineados). Integridad de bancos/semillas y puertas de validación/a11y verdes en la suite completa.
+- Contenido: `tests/seed-reconcile.test.ts` R1 confirma 966 sembrados / 966 elegibles; `tests/doc-freshness.test.ts` X1/X3 verdes (conteos y matriz alineados). Integridad de bancos/semillas y puertas de validación/a11y verdes en la suite completa.
 
 > **Nota histórica:** las verificaciones registradas en §1.3–§1.12, §1.14–§1.15 corresponden a sus fechas/lotes respectivos (p.ej. §1.15: 347/347 en 45 suites el 2026-11-11). Este apartado refleja la línea base verificada más reciente.
 
@@ -930,3 +930,93 @@ suites** (new `tests/tema18g-bank.test.ts` T1-T12); `npm run build` OK.
 > `.opencode/agent/oposilab-pm.md`, `CODEBASE.md`; `docs/sessions/2026-12-15-tema18g-lote1.md`.
 > Fuera del repo: resumen de la clase 10-12 en `GENERAL/Tema 18 general/` (+ copia en
 > `subtitles/10-12-2026 pt2 T18G/`).
+
+### 1.34 Content — Tema 5 General parte 2 (clase 30-11) (2026-12-15)
+
+Parte 2 del banco `topic_constitucion_tema_5`: **65 ítems nuevos
+(`item-t5g-51…115`)** en `server/seedDataTema5General.ts` (50→115), authored from the
+2026-11-30 class transcript + new resumen `GENERAL/Tema 5 general/resumen clase
+30-11-2026 T5G parte 2.txt` (§§1-8, §7 avisos de rigor), verified against the
+consolidated CE (BOE-A-1978-31229, re-consultado 2026-12-15: arts. 81-96, 122,
+135, 136, 150). Scope: rest of 1.13 not already in Tema 4G/3G (art. 135 CE
+135.1-135.4 and transferencias 150.2), 1.15 Comisiones Permanentes del Senado,
+1.16 Tribunal de Cuentas (art. 136), Block 2 (arts. 81-92: iniciativa/proyecto/
+proposición/ILP, veto/enmiendas with 2-month / 20-day / 30-day traps, LO vs
+ordinaria, decreto‑ley, delegación arts. 82-83, referéndum), Block 3 (arts. 93-96)
+and Block 4 (Defensor del Pueblo, LO 3/1981 **internal-source**: elección 3/5 and
+second round, Adjuntos proposed by the titular, cese/vacante, prerrogativas,
+incompatibilidades, queja and instrucción, resoluciones no vinculantes e informes).
+New: 3 clusters (`comisiones_tcuentas`, `elaboracion_leyes`, `tratados`,
+`defensor` — 4 in total with the existing 8 = 12), 8 pairs (13 exercised in total),
+atoms 27-40 and chunks 9-15. **Teacher slips NOT encoded:** Tribunal de Cuentas
+«art. 126» (es 136), delegation product «Real Decreto‑ley» (es decreto
+legislativo), «notoria diligencia» (es negligencia), dotación en Presupuestos
+Generales del Estado (es Cortes), respuesta «superior a un mes» (es máximo un
+mes); test 5.1 P7 errata acknowledged in class. **Deferred:** CGPJ completo to
+Tema 6 (slide «20 vocales elegidos por las Cortes» vs art. 122.3 CE, item-T3G
+already covers TC-8), Tribunal de Cuentas annual report (136.2, rule only),
+135.3 payment priority and 135.5 development, 82.6 extra control and art. 84
+opposition, treaty denunciation 96.2, and minor LO 3/1981 detail listed in the
+bank header; the private-entity-with-public-funds edge (student query) stays
+uncoded pending BOE closure. Coverage row Tema 5 General 50→115; Tier B item
+«Tema 5 General parte 2» closed. Totals: R1 873→**938**; `tests/tema5g-bank.test.ts`
+T1/T2/T10/T11 updated (115, 12 clusters, 13 pairs, new rigor anchors 135.4/136/
+83/96.1/rechazo/cese). Verification in the session diary
+`docs/sessions/2026-12-15-tema5g-parte2.md` (lint + targeted + full suite).
+
+> **Actualizado:** `server/seedDataTema5General.ts` (65 ítems + chunks 9-15,
+> 4 clústeres, 8 pares, átomos 27-40, cabecera y descripción);
+> `tests/tema5g-bank.test.ts` (T1/T2 50→115, T10 8/5→12/13, T11 anclas parte 2);
+> `tests/seed-reconcile.test.ts` R1 (873→938); `README.md`, `docs/ACCEPTANCE.md`
+> (938, Tema 5 partes 1-2 (115)), `docs/CONTENT-COVERAGE.md` (fila Tema 5 +
+> Tier B cerrado), `implementation_plan.md` §1/§1.13/§1.34;
+> `docs/sessions/2026-12-15-tema5g-parte2.md`. Fuera del repo: resumen de la
+> clase 30-11 en `GENERAL/Tema 5 general/`.
+
+### 1.35 Content — Tema 2 General, banco nuevo solo-del-PDF (2026-12-15)
+
+Nuevo banco `topic_constitucion_tema_2`: **28 ítems (`item-t2g-1…28`)** en
+`server/seedDataTema2General.ts`, authored solo-del-PDF from `TEMA 2.pdf`
+(18 pp.) + `TEST 2.1.pdf` vía `GENERAL/Tema 2 general/resumen T2G (SOLO del
+pdf).txt` (§§1-8 + §9, §7 avisos de rigor), verified against the consolidated
+CE (BOE-A-1978-31229, arts. 10-55) and the art. 49 reform (BOE-A-2024-3099).
+Scope: Título I structure (Cap. II: art. 14 + Sección 1ª 15-29 + Sección 2ª
+30-38), arts. 10-14, Sección 1ª nuclear (15, 17 detención 72 h, 18 domicilio/
+flagrante delito, 20 expresión sin censura previa, 21 reunión/comunicación
+previa, 22 asociación, 24 tutela vs. 25 legalidad penal/penados —TEST 2.1
+P2-P5—, 27 educación, 28.1 sindicación y 28.2 huelga como ítems separados
+—P6 reescrito sin «todas correctas»—), Sección 2ª nuclear (30 objeción y
+prestación sustitutoria, 31 tributos nunca confiscatorios, 33 expropiación
+indemnizada solo en contenido, 37 negociación colectiva), principios rectores
+del test (41 Seguridad Social, 49 discapacidad **en redacción vigente de
+2024** —la del deck/Test P8 está derogada y queda solo como distractor de
+trampa léxica—, 50 pensiones periódicas) y garantías/suspensión (53.1
+contenido esencial, 53.2 preferencia/sumariedad/amparo, 53.3 alegabilidad
+condicionada, 55.1 excepción del 17.3 solo en excepción, 55.2 intervención
+judicial necesaria + control parlamentario adecuado **sin codificar el
+«+48 horas» del deck**, que no es tenor del art. 55.2 CE). New: 6 chunks,
+5 clusters (`estructura_base`, `fundamentales`, `ciudadanos`, `principios`,
+`garantias`), 5 pairs and 12 atoms; batch appended last in `seedData.ts`.
+**Rigour:** ningún stem negativo en el lote (P4 negativa reescrita en
+positivo 24-vs-25); deduplicado Tema 1 (reforma/cronología y procedimiento
+del art. 33), Tema 3G (amparo procesal LOTC) y Tema 5G pt2 (Defensor,
+art. 54). **Guard adjustment:** `seed-reconcile` R17 queda acotado a su
+ámbito TRLGSS (`Art. 53.3` sin sufijo `CE`) para no confundir el art. 53.3 CE
+con la regla de imprescriptibilidad. **Deferred:** arts. 16, 19, 23 como
+contenido, 26, 29, 32, 34, 35, 36, 38, 39, 40, 42-48, 51 y 52, listados en la
+cabecera del banco. Coverage: nueva fila «Tema 2 General» (28) en la matriz
++ Tier B cerrado. Totals: R1 938→**966** (16 topics); `tests/tema2g-bank.test.ts`
+nuevo (T1-T12); T9 de T17G/T18G ajustados a la nueva cola (T2G último).
+Verification in `docs/sessions/2026-12-15-tema2g-bank.md` (lint limpio,
+focales, `npm test` 464/464 en 61 suites, build).
+
+> **Actualizado:** `server/seedDataTema2General.ts` (nuevo: topic, 6 chunks,
+> 5 clústeres, 5 pares, 12 átomos, 28 ítems); `server/seedData.ts` (registro
+> completo, ítems al final); `tests/tema2g-bank.test.ts` (nuevo, T1-T12);
+> `tests/doc-freshness.test.ts` (X3 suma T2G); `tests/seed-reconcile.test.ts`
+> R1 (938→966) y R17 acotado; `tests/tema17g-bank.test.ts` y
+> `tests/tema18g-bank.test.ts` T9 (cola T2G); `README.md` (966);
+> `docs/ACCEPTANCE.md` (966, 464/61, 46 ficheros, refs T2G);
+> `docs/CONTENT-COVERAGE.md` (fila Tema 2 General + Tier B cerrado);
+> `implementation_plan.md` §1/§1.13/§1.35;
+> `docs/sessions/2026-12-15-tema2g-bank.md`.
