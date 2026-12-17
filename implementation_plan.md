@@ -32,21 +32,22 @@
 
 ## 1. Current State (verified 2026-09-23 · refreshed 2026-11-27)
 
+**2026-12-17 · T11E.** Parte 1 y supuesto I, 88 preguntas en 12 grupos. Véase docs/sessions/2026-12-17-tema11.md.
 The app is a complete local-first implementation: P1–P6 are closed and the table below records verified behavior with its evidence. Historical phase notes are audit trail, not acceptance evidence.
 
-> **Próximos pasos:** latest session diary `docs/sessions/2026-12-17-closeout.md`; execution diaries `docs/sessions/2026-12-17-tema4-parte2.md`, `docs/sessions/2026-12-15-tema18g-lote1.md`, `docs/sessions/2026-12-15-tema5g-parte2.md` y `docs/sessions/2026-12-15-tema2g-bank.md`; previous closeout `docs/sessions/2026-12-16-closeout.md`. **Cerrado hoy (2026-12-15):** Tema 5 General parte 2 completo — 65 ítems `item-t5g-51…115` desde la clase del 30-11 (resto de 1.13 + art. 135 CE, Comisiones y Tribunal de Cuentas, Bloques 2‑4 con el Defensor del Pueblo, §1.34); **Tema 2 General completo** — banco nuevo `topic_constitucion_tema_2` con 28 ítems `item-t2g-1…28` solo-del-PDF (Título I arts. 10-55, TEST 2.1 P4/P6 reescritos en positivo, art. 49 en redacción de 2024, §1.35); **Tema 4 específico parte 2 completo (2026-12-17)** — 47 ítems `item-t4-49…95` desde la clase 14-12 + TEST 4 (§1.36), R1 1013/1013; commit `e12c13a` publicado en `origin/main` (cierre 2026-12-16); `npm run lint` limpio, `npm test` 464/464 en 61 suites y `npm run build` OK. Sigue cerrado lo anterior: Tema 18 General lote 1 (`topic_procedimiento_tema_18`, 24 ítems `item-t18g-1…24`, §1.33; commits `735ca52`+`5bee989`). El bloque contencioso-administrativo (LJCA, diapositivas 18-31) no se impartió el 10-12 y abre la siguiente clase con el test del Tema 18 y el Tema 19, aún no celebrada a 2026-12-15. **Abiertos:** Fase 3 WCAG/light mode (aplazada), Fase 4 contenido (Anexo I.B Temas 5, 6, 11, 12 cuando exista material fuente; Tema 5G pt2 cerrado en §1.34 y Tema 2 General en §1.35), Tema 18G pt2 (LJCA + test de clase) y art. 116.a sin ítem, contraste BOE de jubilación flexible (Tema 10) y orfandad RDL 31/2026 (ventana anunciada 22-12 → 7/8-01), y diferidos T17G (arts. 86/89/97/101, pregunta paireada y ausencia-de-plazo, resto de conversión del Test II, tercera causa art. 22.2; la lista del art. 24 ya contrastada en T18G §7.8). Auditoría whole-repo 2026-12-02 en `docs/audit/2026-12-02-whole-repo-audit/REPORT.md`. BD en vivo purgada y ratificada por el owner el 2026-12-03 (ver handover).
+> **Próximos pasos:** latest session diary `docs/sessions/2026-12-17-tema11.md`, cierre anterior `docs/sessions/2026-12-17-closeout.md`. Tema 11 específico parte 1 y repaso en `2117591`. Retomar al final de la p. 22 cuando llegue la continuación. **Abiertos:** Fase 3 WCAG/light mode (aplazada), Fase 4 contenido (Anexo I.B Temas 5, 6, 12 cuando exista material fuente; Tema 5G pt2 cerrado en §1.34 y Tema 2 General en §1.35), Tema 18G pt2 (LJCA + test de clase) y art. 116.a sin ítem, contraste BOE de jubilación flexible (Tema 10) y orfandad RDL 31/2026 (ventana anunciada 22-12 → 7/8-01), y diferidos T17G (arts. 86/89/97/101, pregunta paireada y ausencia-de-plazo, resto de conversión del Test II, tercera causa art. 22.2; la lista del art. 24 ya contrastada en T18G §7.8). Auditoría whole-repo 2026-12-02 en `docs/audit/2026-12-02-whole-repo-audit/REPORT.md`. BD en vivo purgada y ratificada por el owner el 2026-12-03 (ver handover).
 > Diary entry = source of truth; update this pointer in the same commit as the next diary entry.
 
 | Area | Current status | Evidence / next focus |
 |---|---|---|
 | Stack | Vite 8 + React 19 + Express 4 + TypeScript, `npm run dev` = `tsx server.ts` | `package.json` |
 | Persistence | SQLite exists; restart behavior now covered by an isolated two-boot regression test | `server/db.ts`, `tests/persistence.test.ts` |
-| Tests | Full suite green — **464 tests / 61 suites** (2026-12-15; `npm run lint`, `npm test`, `npm run build` OK) | `npm test`, `tests/helpers/isolation.ts`, P2.3 regression guard |
+| Tests | Full suite green — **467 tests / 61 suites** (2026-12-17; `npm run lint`, `npm test`, `npm run build` OK) | `npm test`, `tests/helpers/isolation.ts`, P2.3 regression guard |
 | Data model | Core types and SQLite tables stable; seed relationships are guarded by the integrity/reconcile suites | `src/types.ts`, `server/sqlite/connection.ts`, `tests/seed-integrity.test.ts` F1–F12, `tests/seed-reconcile.test.ts` R1–R18 |
 | Activity surfaces | All required formats wired to production scorers; cognitive-state / near-miss / quadrant evaluation complete (P4) | `src/components/ActivityRunner.tsx`, `src/scoring/evaluateItem.ts`, `tests/non-mcq-evaluation.test.ts`, `tests/scorer-hardening.test.ts` |
 | Content pipeline | Text/PDF import, offline atom suggestions, eligibility filter, quality-gated promotion and atomic/idempotent full-set saving enforced (P3) | `server/pdfImport.ts`, `server/heuristics.ts`, `server/validationWarnings.ts`, `ContentStudio.tsx`, `server/db.ts:createContentSet`, `tests/content-set-save.test.ts` |
 | Scheduler | Due filter, daily new-item cap, graduation flags, maintenance and deterministic interleaving covered (P5) | `server/scheduler.ts`, `server/queueOrder.ts`, `tests/queue-order.test.ts` G1–G7, `tests/srs-graduation.test.ts`, `tests/interleaving-hardening.test.ts` |
-| Seed | 1013 seeded items / 1013 practice-eligible across 16 topics + retrieval/pretest + 2 supuestos prácticos | `server/seedData*.ts`, `src/data/supuestosPracticos.ts`, `tests/seed-integrity.test.ts` F11–F12, `tests/seed-reconcile.test.ts` R1/R18 |
+| Seed | 1101 seeded items / 1101 practice-eligible across 17 topics + retrieval/pretest + 2 supuestos prácticos | `server/seedData*.ts`, `src/data/supuestosPracticos.ts`, `tests/seed-integrity.test.ts` F11–F12, `tests/seed-reconcile.test.ts` R1/R18 |
 | Export/import | Anki/CSV/Quizlet/Markdown/backup plus validated JSON/CSV item import (P6) | `server/exporter.ts`, `server/importItems.ts`, `tests/oposilab.test.ts` 12, 15–15d |
 
 ### 1.19 Content — Tema 4 (cotización) new bank from class 16-11 (2026-11-19)
@@ -145,10 +146,10 @@ Micro-lote (Tier B) para cerrar la fila «Ámbito subjetivo de la Ley 39/2015 (a
 
 ### 1.13 Verification Evidence (current verified baseline)
 
-- `npm run lint`: `tsc --noEmit` limpio (2026-12-15).
-- `npm test`: **464/464 en 61 suites** (46 ficheros `tests/*.test.ts`, 0 fallos, ~6 s, 2026-12-15).
-- `npm run build`: OK (2026-12-15, `vite build` + `esbuild server.ts` → `dist/server.cjs`; aviso no bloqueante de chunk >500 kB).
-- Contenido: `tests/seed-reconcile.test.ts` R1 confirma 1013 sembrados / 1013 elegibles; `tests/doc-freshness.test.ts` X1/X3 verdes (conteos y matriz alineados). Integridad de bancos/semillas y puertas de validación/a11y verdes en la suite completa.
+- `npm run lint`: `tsc --noEmit` limpio (2026-12-17).
+- `npm test`: **467/467 en 61 suites** (47 ficheros `tests/*.test.ts`, 0 fallos, ~6 s, 2026-12-17).
+- `npm run build`: OK (2026-12-17, `vite build` + `esbuild server.ts` → `dist/server.cjs`; aviso no bloqueante de chunk >500 kB).
+- Contenido: `tests/seed-reconcile.test.ts` R1 confirma 1101 sembrados / 1101 elegibles; `tests/doc-freshness.test.ts` X1/X3 verdes (conteos y matriz alineados). Integridad de bancos/semillas y puertas de validación/a11y verdes en la suite completa.
 
 > **Nota histórica:** las verificaciones registradas en §1.3–§1.12, §1.14–§1.15 corresponden a sus fechas/lotes respectivos (p.ej. §1.15: 347/347 en 45 suites el 2026-11-11). Este apartado refleja la línea base verificada más reciente.
 
