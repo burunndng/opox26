@@ -149,6 +149,7 @@ export const itemInput = z
     topic_id: idLike,
     cluster_id: optionalId,
     confusion_pair_id: optionalId,
+    rule_family_id: optionalId,
     item_type: z.enum([
       'cover_and_generate_mcq',
       'cloze',
@@ -178,11 +179,19 @@ export const itemInput = z
   })
   .passthrough();
 
+export const practiceInput = z.object({
+  kind: z.enum(['topic','daily','weak','mixed']),
+  topicIds: z.array(idLike).min(1).optional(),
+  limit: z.union([z.literal(0), z.literal(10), z.literal(20), z.literal(40), z.literal(60)]),
+  includeUntouched: z.boolean().optional(),
+  itemIds: z.array(idLike).min(1).optional(),
+});
 export const attemptInput = z
   .object({
     id: idLike.optional(),
     item_id: idLike,
     session_id: optionalId,
+    context: z.enum(['initial','review','reinforcement','case']).optional(),
     activity_type: z.string().min(1).max(60),
     user_response: z.string().max(20000).optional(),
     generated_answer_before_options: z.string().max(20000).optional(),
@@ -204,6 +213,7 @@ export const attemptInput = z
 
 export const errorLogUpdateInput = z
   .object({
+    acknowledged_at: z.string().datetime().optional(),
     user_explanation: z.string().max(20000).optional(),
     error_type_code: z.string().max(10).optional(),
     trap_type: z.string().max(60).optional(),

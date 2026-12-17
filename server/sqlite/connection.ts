@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS confusion_pairs (
 );
 CREATE TABLE IF NOT EXISTS items (
   id TEXT PRIMARY KEY, topic_id TEXT NOT NULL, cluster_id TEXT, confusion_pair_id TEXT,
-  item_type TEXT NOT NULL, stem TEXT NOT NULL, prompt_before_options TEXT,
+  rule_family_id TEXT, item_type TEXT NOT NULL, stem TEXT NOT NULL, prompt_before_options TEXT,
   options TEXT, correct_answer TEXT, legal_basis TEXT, rule_statement TEXT,
   why_correct TEXT, distractor_analysis TEXT, trap_types TEXT, corrective_rule TEXT,
   condition_if_distractor_correct TEXT, difficulty INTEGER, cognitive_operations TEXT,
@@ -57,7 +57,7 @@ CREATE TABLE IF NOT EXISTS items (
   figure_status TEXT, created_at TEXT, updated_at TEXT
 );
 CREATE TABLE IF NOT EXISTS activity_attempts (
-  id TEXT PRIMARY KEY, item_id TEXT NOT NULL, session_id TEXT, activity_type TEXT,
+  id TEXT PRIMARY KEY, item_id TEXT NOT NULL, session_id TEXT, context TEXT, activity_type TEXT,
   user_response TEXT, generated_answer_before_options TEXT, selected_option TEXT,
   reasoning_response TEXT, confidence INTEGER, correct INTEGER NOT NULL DEFAULT 0,
   used_hint INTEGER DEFAULT 0, hints_revealed TEXT, error_type_code TEXT,
@@ -76,7 +76,7 @@ CREATE TABLE IF NOT EXISTS review_schedules (
 CREATE TABLE IF NOT EXISTS error_logs (
   id TEXT PRIMARY KEY, attempt_id TEXT, item_id TEXT NOT NULL, topic_id TEXT,
   cluster_id TEXT, confusion_pair_id TEXT, error_type_code TEXT, confidence INTEGER,
-  user_explanation TEXT, corrective_rule TEXT, legal_basis TEXT, trap_type TEXT,
+  acknowledged_at TEXT, user_explanation TEXT, corrective_rule TEXT, legal_basis TEXT, trap_type TEXT,
   status TEXT DEFAULT 'open', next_review_date TEXT, created_at TEXT, updated_at TEXT
 );
 CREATE TABLE IF NOT EXISTS sessions (

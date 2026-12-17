@@ -30,6 +30,13 @@ const SupuestoPracticoRunner = lazy(() =>
     default: m.SupuestoPracticoRunner,
   }))
 );
+import { PracticeSetup, labels, preferences } from './components/PracticeSetup.tsx';
+import { PracticeRunner } from './components/PracticeRunner.tsx';
+import { familyCase } from './data/familyCase.ts';
+import { caseQuestions } from './data/caseQuestions.ts';
+import { examItem } from './utils/practice.ts';
+import { savePractice, startPractice, type PracticeSession } from './utils/practiceSession.ts';
+import type { CaseVignette, PracticeRequest } from './types.ts';
 import { api } from './api.ts';
 import { selectSniperItems } from './utils/sniperFilter.ts';
 import { selectPlazosDrillItems, selectDuelDrillItems } from './utils/drillSelectors.ts';
@@ -293,33 +300,73 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Launch SRS Due Queue
-  const handleStartDueSession = async (explicitTopicId?: string) => {
+  const [practice, setPractice] = useState<PracticeSession>();
+  const [preparing, setPreparing] = useState(false);
+  const practiceBank = React.useMemo(() => new Map([...items, ...caseQuestions].filter(examItem).map(i => [i.id, i])), [items]);
+  const t11case = React.useMemo(() => familyCase(practiceBank), [practiceBank]);
+  const openPractice = (s: PracticeSession) => {
+    const suspended = new Set(reviewSchedules.filter(r => r.state === 'suspended').map(r => r.item_id));
+    if (s.queue.some(e => !practiceBank.has(e.id) || suspended.has(e.id))) {
+      setToast({message:'Una pregunta ya no está disponible. Inicia una tanda nueva.', kind:'info'});
+      return;
+    }
     try {
-      const topicScope = explicitTopicId || (selectedTopicId !== 'all' ? selectedTopicId : undefined);
-      let queue = await api.getDueQueue(15, topicScope);
-      if (queue.length === 0) {
-        queue = eligibleForPractice(
-          topicScope ? items.filter(i => i.topic_id === topicScope) : items
-        ).slice(0, 10);
+      savePractice(s);
+    } catch {
+      setToast({message:'No se puede guardar la pausa en este navegador.',kind:'error'});
+      return false;
+    }
+    setPractice(s);
+    setShowSupuestoMode(false);
+    setMicroLessonTopic(null);
+    setRunnerItems([]);
+    setActiveTab('runner');
+    return true;
+  };
+  const launch = async (request: PracticeRequest, previous?: PracticeSession) => {
+    if (preparing) return;
+    setPreparing(true);
+    try {
+      const block = await api.practice(request);
+      if (!block.queue.length) {
+        setToast({message: request.kind === 'daily' ? 'Al día. Puedes practicar libremente desde el temario.' :
+          'No hay preguntas disponibles en esta selección.', kind:'info'});
+        return;
       }
-      if (queue.length === 0) {
-        setSelectedTopicId(topicScope ?? 'all');
-        const topicName = topics.find((topic) => topic.id === topicScope)?.name;
-        setToast({ message: `No hay preguntas disponibles para practicar en ${topicName ?? 'este ámbito'}. Añádelas desde Contenidos.`, kind: 'info' });
+      const topic = request.topicIds?.length === 1 && topics.find(t => t.id === request.topicIds![0]);
+      const title = request.itemIds ? 'Repaso de fallos y dudas' : topic ? topic.name : labels[request.kind];
+      if (!request.itemIds) localStorage.setItem('oposilab.preferences', JSON.stringify(request));
+      if (topic) setSelectedTopicId(topic.id);
+      const opened = openPractice(startPractice(request, block, title));
+      if (opened && previous) savePractice(previous,true);
+    } catch {
+      setToast({message:'No se pudo preparar la tanda. Comprueba el servidor y el almacenamiento local.',kind:'error'});
+    } finally { setPreparing(false); }
+  };
+  const startCase = (c: CaseVignette, deferred: boolean) => {
+    const queue = c.questions.map(q => {
+      const id = c.id === t11case?.id ? q.id : 'case-' + q.id;
+      return {id, encounter:attempts.filter(a => a.item_id === id).length};
+    });
+    const block = {queue, mixed:false, available:queue.length, total:queue.length, due:0, unseen:0};
+    openPractice({ ...startPractice({kind:'topic',limit:0,itemIds:queue.map(e => e.id)}, block,c.title),
+      caseId:c.id, deferred, deadline:Date.now() + c.time_budget_minutes * 60000 });
+  };
+  const setup = <PracticeSetup topics={topics} launch={launch} resume={openPractice} busy={preparing}
+    cases={() => {setShowSupuestoMode(true); setActiveTab('runner');}}/>;
+
+  const startSpecialistReview = async () => {
+    try {
+      const queue = await api.getDueQueue(20, selectedTopicId === 'all' ? undefined : selectedTopicId);
+      if (!queue.length) {
+        setToast({message:'No hay actividades pendientes en este ámbito.',kind:'info'});
         return;
       }
       setRunnerItems(queue);
-      const matchedTopic = topicScope ? topics.find(t => t.id === topicScope) : null;
-      setRunnerTitle(
-        matchedTopic ? `Test: ${matchedTopic.name}` : 'Test de repaso'
-      );
+      setRunnerTitle('Repaso de todos los formatos');
       setRunnerMode('srs');
-      setRunnerBaremoPenalty(0.25);
       setActiveTab('runner');
-    } catch (err) {
-      console.error('Failed to get due queue:', err);
-    }
+    } catch { setToast({message:'No se pudo cargar el repaso.',kind:'error'}); }
   };
 
   // Launch Interleaved Block
@@ -364,7 +411,11 @@ export default function App() {
 
   // Launch Targeted Repair
   const handleLaunchRepairSession = (itemIds: string[]) => {
-    const repairItems = eligibleForPractice(items).filter((i) => itemIds.includes(i.id));
+    if (itemIds.length && itemIds.every(id => practiceBank.has(id))) {
+      void launch({kind:'topic', limit:0, itemIds});
+      return;
+    }
+    const repairItems = eligibleForPractice([...items, ...caseQuestions]).filter((i) => itemIds.includes(i.id));
     if (repairItems.length === 0) return;
     setRunnerItems(repairItems);
     setRunnerTitle(`Repaso de fallos (${repairItems.length})`);
@@ -547,6 +598,11 @@ export default function App() {
             setToast({ message: 'Confirma el guardado del intento antes de cambiar de pantalla.', kind: 'error' });
             return;
           }
+          if (activeTab === 'runner' && tab !== 'runner') {
+            setPractice(undefined);
+            setMicroLessonTopic(null);
+            void loadData();
+          }
           if (activeTab === 'runner' && tab !== 'runner' && runnerItems.length > 0) {
             // ActivityRunner unmounts and saves progress cleanly to localStorage;
             // clearing runnerItems ensures returning to 'Estudiar' opens StudySetup
@@ -576,7 +632,7 @@ export default function App() {
       {/* Main Content Area */}
       <main id="main" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         {activeTab === 'dashboard' && (
-          <Dashboard
+          <Dashboard setup={setup}
             dueStats={dueStats}
             clusters={clusters}
             confusionPairs={confusionPairs}
@@ -586,7 +642,7 @@ export default function App() {
             schedules={reviewSchedules}
             topics={topics}
             onOpenCreateTopic={() => setIsCreateTopicModalOpen(true)}
-            onStartTopicDue={(topicId) => handleStartDueSession(topicId)}
+            onStartTopicDue={(topicId) => launch({ ...preferences(), kind: 'topic', topicIds: [topicId] })}
             onResumeSession={handleResumeSession}
             onGoToErrors={() => setActiveTab('errors')}
             onGoToStudy={() => setActiveTab('runner')}
@@ -594,16 +650,19 @@ export default function App() {
         )}
 
         {activeTab === 'runner' && (
-          showSupuestoMode ? (
+          practice ? (
+            <PracticeRunner extraCase={t11case} key={practice.id} initial={practice} bank={practiceBank} onBusy={setAttemptPending}
+              exit={() => { setPractice(undefined); setActiveTab('dashboard'); void loadData(); }} launch={launch}/>
+          ) : showSupuestoMode ? (
             <Suspense fallback={<div className="py-12 text-center text-xs text-slate-400">Cargando Supuesto Práctico…</div>}>
-              <SupuestoPracticoRunner
+              <SupuestoPracticoRunner extraCase={t11case} start={startCase}
                 onExit={() => {
                   setShowSupuestoMode(false);
                 }}
               />
             </Suspense>
           ) : !microLessonTopic && runnerItems.length === 0 ? (
-            <StudySetup
+            <StudySetup setup={setup}
               topics={topics}
               selectedTopicId={selectedTopicId}
               onSelectTopic={(topicId) => setSelectedTopicId(topicId)}
@@ -612,7 +671,7 @@ export default function App() {
               eligibleCount={eligibleForPractice(selectedTopicId === 'all' ? items : items.filter((item) => item.topic_id === selectedTopicId)).length}
               onGoToContent={() => setActiveTab('content')}
               openErrorsCount={dueStats.openErrors}
-              onStartDue={() => handleStartDueSession()}
+              onStartDue={startSpecialistReview}
               onGoToErrors={() => setActiveTab('errors')}
               onStartSimulacro={handleStartSimulacro}
               onOpenInterleaved={() => setIsInterleavedModalOpen(true)}
@@ -644,6 +703,7 @@ export default function App() {
             initialResults={runnerInitialResults}
             initialSessionId={runnerSessionId}
             initialAttemptLogs={runnerInitialAttemptLogs}
+            previousAttempts={attempts}
             clusters={clusters}
             confusionPairs={confusionPairs}
             onLaunchRepair={handleLaunchRepairSession}
@@ -654,6 +714,7 @@ export default function App() {
               setRunnerBaremoPenalty(0.25);
               setRunnerInitialIndex(0);
               setRunnerInitialResults(undefined);
+              setRunnerInitialAttemptLogs(undefined);
               setRunnerSessionId(undefined);
               setActiveTab('dashboard');
               loadData();
@@ -665,6 +726,7 @@ export default function App() {
               setRunnerBaremoPenalty(0.25);
               setRunnerInitialIndex(0);
               setRunnerInitialResults(undefined);
+              setRunnerInitialAttemptLogs(undefined);
               setRunnerSessionId(undefined);
               loadData();
             }}
@@ -677,7 +739,7 @@ export default function App() {
         {activeTab === 'errors' && (
           <ErrorRepairStudio
             errors={openErrors}
-            items={items}
+            items={[...items, ...caseQuestions]}
             topics={topics}
             onRefresh={loadData}
             onLaunchRepairSession={handleLaunchRepairSession}

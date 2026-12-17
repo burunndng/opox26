@@ -29,13 +29,13 @@ Tema 4 específico (cotización), Tema 10 específico (jubilación), Tema 11 esp
 Tema 5 general (Poder Legislativo y Defensor del Pueblo, partes 1-2), Tema 17 general (procedimiento
 administrativo común, lotes 1-4), Tema 18 general (impugnación y revisión, lote 1) y Tema 2 general
 (derechos y deberes fundamentales).
-En total, 1101 ítems sembrados y 1101 ítems elegibles para práctica (incluye retrieval/pretest), más 2 supuestos prácticos integradores.
+En total, 1101 ítems sembrados y 1101 ítems elegibles para práctica (incluye retrieval/pretest), con 1012 preguntas de cuatro opciones. Hay también 8 borradores pendientes de revisión humana y 3 supuestos prácticos. El tercero reutiliza 15 preguntas del Tema 11 sin duplicar su historial.
 
 Otros comandos:
 
 ```bash
 npm run lint     # tsc --noEmit (0 errores exigido)
-npm test         # 467 pruebas / 61 suites (node:test vía tsx)
+npm test         # 486 pruebas / 61 suites (node:test vía tsx)
 npm run build    # bundle de producción; npm start lo sirve
 ```
 
@@ -69,29 +69,41 @@ npm run build    # bundle de producción; npm start lo sirve
 
 ## Modos de estudio
 
-En el primer arranque, una bienvenida de 4 pasos explica el baremo (+1 / −0,25) y la calificación de
-confianza (0–3). Se puede saltar y no vuelve a aparecer (`localStorage: oposilab_onboarding_completed`).
+En **Práctica tipo test**, elige un tema, varios temas, un bloque o todo el temario.
+Puedes hacer 10, 20, 40, 60 preguntas o todas las restantes. La aplicación recuerda
+la última selección en este navegador.
 
-| Modo | Para qué |
+| Modalidad | Cómo se eligen las preguntas |
 |---|---|
-| **Empezar test** | Punto de entrada recomendado: mezcla el repaso pendiente (SRS) con preguntas nuevas y aplica −0,25 por fallo. |
-| **Simulacro con penalización** | 15 preguntas difíciles con −0,25 por fallo, como en el examen. No es un examen completo (decisión metodológica). |
-| **Supuesto práctico (Parte 2)** | Expediente fáctico compartido visible en todo momento con preguntas encadenadas, baremo −0,25 y nota proyectada sobre 50 puntos (mínimo 25). |
-| **Repaso espaciado (SRS)** | Cola diaria con reaprendizaje sucesivo: 3 aciertos seguidos sin pistas, confianza ≥ 2, éxito intercalado y sin errores E8 abiertos/en reparación para graduar (intervalo máximo acotado a 90 días). |
-| **Test de nivel (pretest)** | 10 ítems sin etiquetas; al terminar: mapa de clústeres fuertes/débiles, pares de confusión probables, enfoque recomendado y botón **"Reparar ahora"**. |
-| **Estudio guiado (micro-lección)** | Lee un fragmento → escribe la regla de memoria → se revela → se compara con los átomos clave; cada fallo genera un ítem de repaso. |
-| **Modo A / Modo B** | Codificación con andamiaje (Modo A) antes del reconocimiento baremo −0,25 (Modo B), con requeue de los fallos. |
-| **Mezclar temas (bloque intercalado)** | 10–30 ítems mezclando temas, formatos y mantenimiento; nunca más de 2 seguidos del mismo clúster. |
-| **Repasar fallos (taller de reparación)** | Errores abiertos, confident-wrong y conocimiento frágil; cada tipo de error (E1–E20) se repara con la actividad que lo corrige. |
-| **Drill Sniper** | Anti-trampa: solo números, solo confident-wrong o alta interferencia. |
-| **Plazos y cuantías** | Drill formativo de cifras, plazos y porcentajes (ítems numéricos/temporales, errores E6 propios primero). Sin penalización. |
-| **Duelo de conceptos** | Rondas contiguas de pares de confusión (A vs. B); la pista discriminante y la trampa común solo se revelan en el feedback. Sin penalización. |
+| **Practicar tema** | Empieza por las que nunca has visto. Puede intercalar un fallo pendiente cada cinco preguntas. Al completar la primera vuelta da prioridad a las menos practicadas. |
+| **Repaso de hoy** | Primero las vencidas. Completa con nuevas hasta el límite diario configurado. Puedes seguir por libre aunque hayas agotado el repaso. |
+| **Fallos y dudas** | Revisa errores abiertos, aciertos con pista y respuestas inseguras. Se priorizan los fallos con confianza alta. |
+| **Test mixto** | Alterna temas y conceptos. Por defecto incluye solo temas ya empezados. |
+| **Supuestos prácticos** | Consulta el expediente y elige corrección inmediata o al final. El tiempo es orientativo. La proyección sobre 50 es una estimación de práctica. |
 
-Los selectores de tema están agrupados en **General** y **Específico**; al cambiar de bloque se conserva el tema seleccionado aunque no figure en el bloque activo.
+Elige una opción y confirma tu confianza. Puedes cambiar de respuesta antes de confirmar.
+La nota inicial suma 1 por acierto, resta 0,25 por fallo y deja a cero los blancos.
+La corrección muestra la regla, su fundamento y el motivo del error. Si quieres
+intentar recordar antes de leer las alternativas, activa la casilla antes de empezar.
+
+En el test ordinario, cada fallo, blanco, duda o pista vuelve una vez después de otras
+cinco preguntas, si caben. Al final puedes completar los refuerzos pendientes.
+Los refuerzos se puntúan aparte. **Pausar** conserva la tanda en el navegador.
+Cada respuesta se guarda en SQLite. Si se corta la conexión, **Reintentar guardado**
+envía el mismo intento. El backup de la base no incluye las pausas del navegador.
+
+Para consolidar una pregunta hacen falta aciertos sin pista en tres días distintos,
+con confianza suficiente y los requisitos de mezcla configurados. Dos días de aciertos
+posteriores a un fallo permiten repararlo. El calendario por defecto avanza por
+1, 3, 7, 14, 30, 60 y 90 días. Los ajustes anteriores se conservan.
+
+Desde la sección de estudio se mantienen los formatos especializados, los ejercicios
+de plazos y cuantías, el duelo de conceptos, el pretest y las microlecciones.
 
 ### Atajos de teclado
 
-`Espacio` revelar/seguir · `H` pedir pista · `1–4` elegir opción · `0–3` confianza · `Esc` salir/cerrar · `?` ayuda · `Alt+1/2/3` ir a Panel / Test / Reparación.
+En el test, usa `1–4` para elegir, `0–3` para confirmar, `B` para dejar en blanco y
+`Esc` para deshacer la selección o pausar. En los demás formatos, `Espacio` revelar/seguir · `H` pedir pista · `1–4` elegir opción · `0–3` confianza · `Esc` salir/cerrar · `?` ayuda · `Alt+1/2/3` ir a Panel / Test / Reparación.
 
 ### Confianza (0–3)
 
@@ -126,7 +138,7 @@ sesión y calidad del banco. Activa el **alto contraste** con el botón del Navb
   framework no aportaba nada pedagógicamente y el proyecto ya funcionaba).
 - **SQLite con `node:sqlite`** (sin dependencias nativas) en lugar de better-sqlite3: cero compilación,
   una promesa de "un comando" real.
-- **Sin Drizzle** y **sin Vitest**: repositorios tipados sobre `node:sqlite` con transacciones por entidad y las 467 pruebas en
+- **Sin Drizzle** y **sin Vitest**: repositorios tipados sobre `node:sqlite` con transacciones por entidad y las 486 pruebas en
   61 suites con `node:test` cubren lo necesario con menos machinery.
 - **Módulos puros y testeados**: `server/scheduler.ts` (SRS + intercalado), `server/queueOrder.ts`
   (cola diaria), `server/validationWarnings.ts`, `server/importItems.ts`, `server/heuristics.ts`
@@ -134,7 +146,7 @@ sesión y calidad del banco. Activa el **alto contraste** con el botón del Navb
   `src/utils/analytics.ts`, `src/utils/retrievalMatch.ts`, `src/utils/drillSelectors.ts`,
   `src/utils/repairRouting.ts`, `src/utils/optionOrder.ts` y `src/utils/useFocusTrap.ts`.
 - `docs/ACCEPTANCE.md` traza los 23 criterios de la spec §18 más las extensiones del proyecto
-  (35 criterios en total) a su evidencia.
+  (38 criterios en total) a su evidencia.
 
 ## Estructura (resumen)
 
@@ -148,7 +160,7 @@ src/components/         Dashboard, StudySetup, ActivityRunner, OnboardingModal, 
 src/utils/              analytics, retrievalMatch, learningDesignValidator, drillSelectors,
                         repairRouting, optionOrder, practicePools, useFocusTrap
 src/scoring/            evaluateItem (cloze, spot-error, two-tier, number-sort…)
-tests/                  467 pruebas en 61 suites (unit + integración)
+tests/                  486 pruebas en 61 suites (unit + integración)
 data/                   SQLite local (no versionado)
 examples/               exportaciones reales de ejemplo
 docs/                   ACCEPTANCE.md, AUDIT-UX-LEARNING.md, audit/, plans/

@@ -6,7 +6,7 @@ export const defaultSettings: AppSettings = {
   ai_model: 'gemini-3.8-flash',
   default_language: 'es',
   srs_algorithm: 'successive_relearning',
-  graduating_interval: 21, // days
+  graduating_interval: 7, // days
   max_new_items_per_day: 15,
   confidence_required_for_graduation: 2,
   require_two_formats_for_graduation: true,

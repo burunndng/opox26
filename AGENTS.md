@@ -28,6 +28,10 @@ npm run build                    # vite build + esbuild server bundle → dist/s
 - Single test file: `npx tsx --test tests/sqlite.test.ts`. Filter by name: add `--test-name-pattern="<pattern>"`.
 - Node ≥ 22.5 required (uses built-in `node:sqlite`).
 
+## Question coverage
+
+No minimum, maximum, fixed quota or count approval per topic. Use distinct exam-relevant gaps supported by available teaching materials. Test counts track the current inventory only. Keep human validation separate from authoring.
+
 ## Hard constraints
 
 - **The spec's stack is stale.** `docs/SPEC.md` says Next.js/Drizzle/better-sqlite3/Vitest. The implementation deliberately uses **Vite + React 19 + Express + `node:sqlite` + Zod + `node:test`** (rationale in README *Arquitectura*). Never migrate frameworks or add those deps "to match the spec".

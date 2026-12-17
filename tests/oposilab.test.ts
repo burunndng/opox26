@@ -215,7 +215,9 @@ describe('OposiLab Cognitive Engine Test Suite', () => {
   });
 
   // 9. SRS Scheduling State Transitions
-  test('9. SRS Scheduling Engine: calculates intervals, lapses and graduation criteria', () => {
+  test('9. SRS Scheduling Engine: calculates intervals, lapses and graduation criteria', (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: new Date(2026, 0, 5, 12).getTime() });
+    const tomorrow = () => t.mock.timers.tick(86400000);
     const item = db.getItems()[0];
     assert.ok(item, 'Should have test item');
 
@@ -236,6 +238,7 @@ describe('OposiLab Cognitive Engine Test Suite', () => {
     assert.ok(res1.schedule.interval_days >= 1);
 
     // Step 3: Attempt 2 - Correct in second format (cloze, confidence 3)
+    tomorrow();
     const res2 = db.recordAttempt({
       item_id: item.id,
       session_id: 'sess_test',
@@ -251,6 +254,7 @@ describe('OposiLab Cognitive Engine Test Suite', () => {
     assert.ok(res2.schedule.formats_completed.includes('cloze'));
 
     // Step 4: Attempt 3 - Correct (confidence 3) -> Triggers graduation!
+    tomorrow();
     const res3 = db.recordAttempt({
       item_id: item.id,
       session_id: 'sess_test',

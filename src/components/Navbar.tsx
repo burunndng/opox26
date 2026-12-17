@@ -89,7 +89,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleKey);
     };
-  }, []);
+  }, [setActiveTab]);
 
   const isMoreActive = ['content', 'items', 'chat', 'export'].includes(activeTab);
 
@@ -434,7 +434,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       {/* Compact Secondary Bar for Mobile & Tablet screens */}
-      <nav aria-label="Navegación rápida en pantallas pequeñas" className="md:hidden flex overflow-x-auto px-4 py-1.5 bg-[#0c0f17] border-t border-[#20293a] space-x-2 no-scrollbar">
+      <nav aria-label="Navegación rápida en pantallas pequeñas" className="md:hidden flex overflow-x-auto px-1 py-1 bg-[#0c0f17] border-t border-[#20293a] space-x-0.5 no-scrollbar">
         {primaryNavItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -442,7 +442,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               key={item.id}
               onClick={() => setActiveTab(item.id as ActiveTab)}
-              className={`flex items-center space-x-1.5 px-2.5 py-1 rounded text-xs whitespace-nowrap font-medium transition-colors ${
+              className={`flex items-center space-x-1.5 min-h-11 px-2 py-1 rounded text-xs whitespace-nowrap font-medium transition-colors ${
                 isActive ? 'bg-[#182030] text-blue-400 font-semibold' : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -462,7 +462,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           onClick={() => setShowMobileMore(!showMobileMore)}
           aria-expanded={showMobileMore}
           aria-controls={showMobileMore ? 'more-tools-drawer-mobile' : undefined}
-          className={`flex items-center space-x-1 px-2.5 py-1 rounded text-xs whitespace-nowrap font-medium transition-colors ${
+          className={`flex items-center space-x-1 min-h-11 px-2 py-1 rounded text-xs whitespace-nowrap font-medium transition-colors ${
             isMoreActive ? 'bg-[#182030] text-blue-400 font-semibold' : 'text-slate-400 hover:text-white'
           }`}
         >

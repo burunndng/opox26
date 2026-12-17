@@ -4,6 +4,7 @@ import App from './App.tsx';
 import { AuthProvider } from './context/AuthContext.tsx';
 import './index.css';
 
+document.documentElement.dataset.theme = localStorage.getItem('oposilab.theme') || 'dark';
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <AuthProvider>

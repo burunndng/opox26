@@ -6,6 +6,7 @@ import {
   ItemFsrsInfo,
   isPracticeEligible,
 } from '../src/types.ts';
+import { caseQuestions } from '../src/data/caseQuestions.ts';
 import { db } from './db.ts';
 import { interleaveByType, countNewItemsSeenToday, capNewItems } from './queueOrder.ts';
 
@@ -113,9 +114,10 @@ export class SchedulingEngine {
 
   public static getDueStats(topicId?: string): DueStats {
     const schedules = db.getReviewSchedules();
-    const items = db.getItems(topicId ? { topic_id: topicId } : undefined).filter(isPracticeEligible);
+    const items = [...db.getItems(topicId ? { topic_id: topicId } : undefined),
+      ...caseQuestions.filter(i => !topicId || i.topic_id === topicId)].filter(isPracticeEligible);
     const itemMap = new Map(items.map((i) => [i.id, i]));
-    const errorLogs = db.getErrorLogs({ status: 'open' });
+    const errorLogs = db.getErrorLogs().filter(e => itemMap.has(e.item_id) && (e.status === 'open' || e.status === 'repairing'));
 
     const now = new Date();
     let dueToday = 0;
@@ -136,12 +138,14 @@ export class SchedulingEngine {
         maintenance++;
       }
 
-      if (s.due_date && new Date(s.due_date) <= now) {
+      if (s.state !== 'new' && s.state !== 'suspended' && s.due_date && new Date(s.due_date) <= now) {
         dueToday++;
       }
     }
 
-    const confidentWrong = errorLogs.filter((e) => e.error_type_code === 'E8' || e.confidence === 3).length;
+    const confidentWrong = new Set(
+      errorLogs.filter((e) => e.error_type_code === 'E8' || e.confidence === 3).map(e => e.item_id)
+    ).size;
 
     return {
       dueToday,
@@ -149,16 +153,17 @@ export class SchedulingEngine {
       newItems,
       graduated,
       maintenance,
-      openErrors: errorLogs.length,
+      openErrors: new Set(errorLogs.map(e => e.item_id)).size,
       confidentWrong,
     };
   }
 
   public static getDueQueue(limit = 20, topicId?: string): Item[] {
     const schedules = db.getReviewSchedules();
-    const allItems = db.getItems(topicId ? { topic_id: topicId } : undefined).filter(isPracticeEligible);
+    const allItems = [...db.getItems(topicId ? { topic_id: topicId } : undefined),
+      ...caseQuestions.filter(i => !topicId || i.topic_id === topicId)].filter(isPracticeEligible);
     const itemMap = new Map(allItems.map((i) => [i.id, i]));
-    const openErrors = db.getErrorLogs({ status: 'open' });
+    const openErrors = db.getErrorLogs().filter(e => e.status === 'open' || e.status === 'repairing');
     const errorMap = new Map(openErrors.map((e) => [e.item_id, e]));
     const confidentWrongIds = new Set(
       openErrors.filter((e) => e.error_type_code === 'E8' || e.confidence === 3).map((e) => e.item_id)
@@ -238,7 +243,7 @@ export class InterleavingEngine {
 
     const schedules = db.getReviewSchedules();
     const schedMap = new Map(schedules.map((s) => [s.item_id, s]));
-    const openErrors = db.getErrorLogs({ status: 'open' });
+    const openErrors = db.getErrorLogs().filter(e => e.status === 'open' || e.status === 'repairing');
     const errorMap = new Map(openErrors.map((e) => [e.item_id, e]));
     const weakItemIds = new Set(openErrors.map((e) => e.item_id));
 

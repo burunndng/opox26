@@ -28,7 +28,7 @@ const STEPS: OnboardingStep[] = [
   },
   {
     title: 'Listo para tu primer test',
-    body: 'Empieza con el repaso pendiente o un test de nivel. La app te guiará con pistas y un ritmo adaptado a cada pregunta.',
+    body: 'Elige un tema o retoma el repaso de hoy. Los fallos y dudas vuelven en la tanda y en días posteriores.',
     icon: Play,
   },
 ];

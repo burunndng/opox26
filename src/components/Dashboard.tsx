@@ -1,3 +1,5 @@
+import { memoryStats } from '../utils/memory.ts';
+import { examItem } from '../utils/practice.ts';
 import React, { useState, useEffect } from 'react';
 import {
   BookOpen,
@@ -7,9 +9,6 @@ import {
   Bookmark,
   CheckCircle2,
   Trash2,
-  Cloud,
-  CloudCheck,
-  LogIn,
 } from 'lucide-react';
 import {
   Item,
@@ -24,10 +23,10 @@ import {
 import { AnalyticsStrip } from './AnalyticsStrip.tsx';
 import { getTopicBadge } from '../utils/topicBadge.ts';
 import { computeTopicStats } from '../utils/topicStats.ts';
-import { useAuth } from '../context/AuthContext.tsx';
 import { ConfirmDialog } from './ConfirmDialog.tsx';
 
 interface DashboardProps {
+  setup: React.ReactNode;
   dueStats: {
     dueToday: number;
     learning: number;
@@ -52,6 +51,7 @@ interface DashboardProps {
 }
 
 export const Dashboard: React.FC<DashboardProps> = ({
+  setup,
   dueStats,
   confusionPairs,
   clusters = [],
@@ -66,7 +66,6 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onGoToErrors,
   onGoToStudy,
 }) => {
-  const { user, signInWithGoogle } = useAuth();
   const [recentSessions, setRecentSessions] = useState<SavedSessionState[]>([]);
   const [dismissConfirmOpen, setDismissConfirmOpen] = useState(false);
   const [dismissConfirmId, setDismissConfirmId] = useState<string>('');
@@ -131,6 +130,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
     computeTopicStats(items, openErrors, attempts, topicId, schedules);
 
   const activePausedSession = recentSessions[0];
+  const suspended = new Set(schedules?.filter(s => s.state === 'suspended').map(s => s.item_id));
+  const available = items.filter(i => examItem(i) && !suspended.has(i.id));
+  const overview = memoryStats(available, attempts, schedules ?? []);
+  const retention = (m: typeof overview) => m.tested >= 5 ?
+    Math.round(100*m.retained/m.tested) + '% (' + m.retained + '/' + m.tested + ')' : 'Datos insuficientes (' + m.tested + '/5)';
+
 
   return (
     <>
@@ -171,36 +176,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
       )}
 
-      {/* Cloud Persistence Notice (Unobtrusive) */}
-      {!user ? (
-        <div className="bg-[#121722]/80 border border-[#20293a] rounded-md p-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-          <div className="flex items-center space-x-2.5">
-            <Cloud className="w-4 h-4 text-slate-400 shrink-0" />
-            <div className="text-slate-300">
-              <span className="font-semibold text-slate-100">Almacenamiento Local-First</span>
-              <span className="text-slate-400 ml-1.5">
-                · Todos los datos se guardan en tu máquina. Opcionalmente conecta Google para sincronizar repasos entre dispositivos.
-              </span>
-            </div>
-          </div>
-          <button
-            onClick={() => signInWithGoogle()}
-            className="flex items-center space-x-1 px-2.5 py-1 rounded bg-[#182030] hover:bg-[#202b40] text-slate-200 text-xs font-medium border border-[#20293a] shrink-0 transition"
-          >
-            <LogIn className="w-3.5 h-3.5 text-blue-400" />
-            <span>Conectar Google</span>
-          </button>
-        </div>
-      ) : (
-        <div className="bg-[#121722]/60 border border-[#20293a] rounded-md px-3 py-2 flex items-center justify-between gap-4 text-xs text-slate-400">
-          <div className="flex items-center space-x-2">
-            <CloudCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>Sincronización en la nube activa para <strong className="text-slate-200">{user.email}</strong></span>
-          </div>
-          <span className="text-[11px] font-mono text-emerald-400 tabular-nums">Online</span>
-        </div>
-      )}
-
+      {setup}
       {/* 2. Top Header & Focus Bar */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-2 border-b border-[#20293a] pb-5">
         <div>
@@ -215,43 +191,37 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </p>
         </div>
 
-        {/* Global Summary Stats (Unboxed text with separators) */}
-        <div className="flex items-center gap-4 shrink-0 text-xs text-slate-300">
-          <div>
-            <span className="text-slate-400">Pendientes hoy: </span>
-            <strong className="text-blue-400 font-mono tabular-nums font-semibold">{dueStats.dueToday}</strong>
-          </div>
-          <span className="text-slate-700" aria-hidden="true">·</span>
-          <div>
-            <span className="text-slate-400">Total preguntas: </span>
-            <strong className="text-slate-100 font-mono tabular-nums">{items.length}</strong>
-          </div>
-          {openErrors.length > 0 && (
-            <>
-              <span className="text-slate-700" aria-hidden="true">·</span>
-              <button
-                onClick={onGoToErrors}
-                className="hover:underline text-rose-400 font-medium flex items-center space-x-1"
-              >
-                <span>Fallos abiertos:</span>
-                <strong className="font-mono tabular-nums">{openErrors.length}</strong>
-              </button>
-            </>
-          )}
-        </div>
+        <button className="practice-link" onClick={onGoToErrors}>{dueStats.openErrors} fallos pendientes →</button>
       </div>
-
+      <dl className="grid gap-4 grid-cols-2 md:grid-cols-4 text-sm">
+        {[
+          ['Cobertura', overview.seen + ' / ' + overview.total],
+          ['Retención a 7 días o más',retention(overview)],
+          ['Fallos en varios días',overview.persistent],
+          ['Dominio consolidado', overview.mastered + ' / ' + overview.total],
+        ].map(([label,value]) => <div key={label}><dt className="text-slate-400">{label}</dt>
+          <dd className="font-semibold tabular-nums mt-1">{value}</dd></div>)}
+      </dl>
+      <details><summary className="practice-link cursor-pointer">Ver rendimiento y calibración</summary>
+      <p className="text-sm text-slate-300 py-3">{overview.net.toFixed(2)} netas sobre {overview.count} respuestas sin pista a −0,25 ·
+        {overview.count ? ' ' + Math.round(overview.duration / overview.count / 1000) + ' s de media' : ' Sin tiempos'} ·
+        Variantes nuevas acertadas {overview.transferred}/{overview.variants}</p>
+      <p className="text-sm text-slate-400 pb-3">Últimos 14 días · {overview.recentCount ?
+        overview.recentCorrect + ' aciertos de ' + overview.recentCount + ' intentos independientes · ' +
+        overview.recentNew + ' nuevas · ' + overview.recentBlanks + ' en blanco · ' +
+        Math.round(overview.recentMs / (1000 * overview.recentCount)) + ' s de media' : 'Sin intentos independientes'}</p>
       {/* 3. Embedded analytics (calibration + weak points) — intentionally a
           section of the Dashboard, never its own tab (see implementation plan) */}
       <AnalyticsStrip
         items={items}
         clusters={clusters}
         confusionPairs={confusionPairs}
-        attempts={attempts}
+        attempts={attempts.filter(a => a.context !== 'reinforcement')}
         errors={openErrors}
         onOpenRepair={onGoToErrors}
       />
 
+      </details>
       {/* 4. Study Sets Grid (Temas) */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
@@ -273,6 +243,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {topics.map((topic) => {
             const stats = getTopicStats(topic.id);
+            const m = memoryStats(available.filter(i => i.topic_id === topic.id), attempts, schedules ?? []);
 
             return (
               <div
@@ -296,7 +267,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                       )}
                     </span>
                     <span className="font-mono text-[11px] text-slate-400 tabular-nums">
-                      {stats.total} preguntas
+                      {m.total} tipo test · {stats.total} actividades
                     </span>
                   </div>
 
@@ -310,28 +281,31 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     {topic.description || 'Materia legislativa estructurada en proposiciones atómicas y pares de confusión.'}
                   </p>
 
+                  <div className="text-xs text-slate-400 mt-3 leading-relaxed">
+                    Retención · {retention(m)}<br/>{m.persistent} fallos persistentes · {m.net.toFixed(2)} netas / {m.count}
+                  </div>
                   {/* Progress & Metrics */}
                   <div className="mt-4 pt-3 border-t border-[#20293a] space-y-2.5">
                     <div className="flex items-center justify-between text-xs">
                       <span className="text-slate-400 flex items-center space-x-1.5">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                        <span>Dominado</span>
+                        <span>Dominio consolidado</span>
                       </span>
                       <span className="font-medium text-slate-200 font-mono tabular-nums">
-                        {stats.graduated} / {stats.total} ({stats.progressPct}%)
+                        {m.mastered} / {m.total}
                       </span>
                     </div>
 
                     <div className="w-full h-1.5 bg-[#0c0f17] rounded-full overflow-hidden">
                       <div
                         className="h-full bg-blue-500 rounded-full transition-all duration-300"
-                        style={{ width: `${Math.max(2, stats.progressPct)}%` }}
+                        style={{ width: `${100 * m.mastered / (m.total || 1)}%` }}
                       />
                     </div>
 
                     {/* Plain progress metadata */}
                     <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1 font-mono">
-                      <span>{stats.completed} vistas</span>
+                      <span>{m.seen} vistas · {m.total - m.seen} nuevas</span>
                       <span aria-hidden="true">·</span>
                       <span className={stats.errorsCount > 0 ? 'text-rose-400 font-medium' : 'text-slate-400'}>
                         {stats.errorsCount} fallos
@@ -347,7 +321,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     className="w-full flex items-center justify-center space-x-2 py-3 px-3 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-xs transition min-h-[44px]"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
-                    <span>Empezar test</span>
+                    <span>Practicar tema</span>
                   </button>
 
                   <div className="flex items-center justify-end text-xs pt-1">

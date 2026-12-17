@@ -1,5 +1,7 @@
 # OposiLab MCQ Trainer — Implementation Plan v4
 
+**2026-12-17** · [Práctica tipo test, retención y supuestos](docs/sessions/2026-12-17-practica.md). Criterios 36–38 en [ACCEPTANCE](docs/ACCEPTANCE.md).
+
 > **For agentic workers:** Execute the priorities in order, use the listed verification commands, and stop at each acceptance gate before starting the next priority.
 
 **Date:** 2026-11-10 (rev 5)

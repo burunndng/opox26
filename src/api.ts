@@ -284,6 +284,12 @@ export const api = {
     return request<any[]>('/api/schedule/list');
   },
 
+  async practice(input: import('./types.ts').PracticeRequest) {
+    return request<import('./utils/practice.ts').PracticeBlock>('/api/schedule/practice', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input),
+    });
+  },
+
   async getDueQueue(limit = 20, topicId?: string): Promise<Item[]> {
     const url = topicId
       ? `/api/schedule/due-queue?limit=${limit}&topic_id=${topicId}`

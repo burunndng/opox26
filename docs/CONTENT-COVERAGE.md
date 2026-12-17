@@ -28,6 +28,22 @@ baseline; after each content batch, refresh the affected row here in the same co
 | Tema 18 General (impugnación y revisión, lote 1) | clase 10-12 — `GENERAL/Tema 18 general/resumen clase 10-12-2026 T18G.txt` (transcripción + diapositivas 1-17: arts. 112-126 y 106-111 Ley 39/2015, BOE-A-2015-10565) | 24 | 2026-12-15 (§1.33) | auditado (new bank, parcial) |
 | retrieval/pretest | — | 6 | — | n/a |
 
+## Práctica tipo test y supuestos · 2026-12-17
+
+De los 1101 ítems elegibles, 1012 son test de cuatro alternativas y una única correcta.
+Los dos primeros expedientes aportan 10 preguntas cada uno (T9 y T3/T4/T8/T10).
+Se programan al responderlas y mantienen su expediente en el repaso. El tercero agrupa
+15 preguntas del T11 con sus identificadores originales. El [borrador de adaptación](design/2026-12-17-t11-expediente-draft.md)
+queda fuera del banco activo. Las familias de reglas empiezan en T11. En cada lote,
+comprobar la regla, los supuestos que la cambian, la respuesta y los tres distractores.
+
+Borradores en revisión en `server/materialDrafts.ts`. La cantidad depende de la cobertura documental de cada tema, sin cupos ni aprobación previa del número.
+
+- T17 general · arts. 86, 89, 97 y 101.
+- T18 general · art. 116.a. Mantener separada la continuación de clase (diapositivas 18–31).
+- T1 general · arts. 1.2, 1.3 y 3.1.
+- Esperar materiales de clase para los temas específicos 5, 6 y 12.
+
 ## Tier B (deferred follow-up batches)
 
 - [ ] **Tema 11 específico** · Continuar desde el final de p. 22 hasta p. 33 cuando llegue la clase teórica. Contrastar adopción con art. 224.2 y revisar la mejora por pensión extranjera pequeña antes de formular preguntas. El segundo archivo es repaso del supuesto I.

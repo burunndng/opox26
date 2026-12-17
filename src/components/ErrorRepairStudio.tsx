@@ -17,6 +17,7 @@ import {
   Scale,
 } from 'lucide-react';
 import { ErrorLog, Item, Topic } from '../types.ts';
+import { routeForError } from '../utils/repairRouting.ts';
 import { api } from '../api.ts';
 import { trapLabelEs } from '../utils/trapLabels.ts';
 import { useFocusTrap } from '../utils/useFocusTrap.ts';
@@ -56,7 +57,7 @@ const ERROR_CODE_HINTS: Array<{ code: string; label: string }> = [
 ];
 
 export const ErrorRepairStudio: React.FC<ErrorRepairStudioProps> = ({
-  errors,
+  errors: history,
   items,
   topics,
   onRefresh,
@@ -73,6 +74,14 @@ export const ErrorRepairStudio: React.FC<ErrorRepairStudioProps> = ({
   useFocusTrap(isDossierOpen, () => setIsDossierOpen(false), dossierRef);
   const [copiedDossier, setCopiedDossier] = useState(false);
 
+  // Keep the most serious unresolved entry per question; retain the full log for export.
+  const grouped = new Map<string, ErrorLog>();
+  for (const e of history) {
+    const prev = grouped.get(e.item_id);
+    const rank = (x: ErrorLog) => (['open','repairing'].includes(x.status) ? 2 : 0) + Number(x.confidence === 3);
+    if (!prev || rank(e) > rank(prev) || (rank(e) === rank(prev) && e.created_at >= prev.created_at)) grouped.set(e.item_id, e);
+  }
+  const errors = [...grouped.values()];
   const itemMap = new Map(items.map((i) => [i.id, i]));
 
   /** Topic of an error: prefer the linked item's topic, fall back to the log's own. */
@@ -88,7 +97,7 @@ export const ErrorRepairStudio: React.FC<ErrorRepairStudioProps> = ({
   }
 
   const filteredErrors = errors.filter((e) => {
-    if (filterTab === 'open' && e.status !== 'open') return false;
+    if (filterTab === 'open' && !['open','repairing'].includes(e.status)) return false;
     if (filterTab === 'repaired' && e.status !== 'repaired') return false;
     if (filterTab === 'confident_wrong' && e.confidence !== 3) return false;
     if (selectedTopicId !== 'all' && topicOfError(e) !== selectedTopicId) return false;
@@ -104,12 +113,12 @@ export const ErrorRepairStudio: React.FC<ErrorRepairStudioProps> = ({
     return true;
   });
 
-  const handleMarkRepaired = async (errorId: string) => {
+  const handleAcknowledge = async (errorId: string) => {
     try {
-      await api.updateError(errorId, { status: 'repaired' });
+      await api.updateError(errorId, { acknowledged_at: new Date().toISOString() });
       onRefresh();
     } catch (err) {
-      console.error('Failed to mark error repaired:', err);
+      console.error('Failed to acknowledge correction:', err);
     }
   };
 
@@ -120,7 +129,7 @@ export const ErrorRepairStudio: React.FC<ErrorRepairStudioProps> = ({
   // Generate Markdown for Dossier
   const generateDossierMarkdown = () => {
     const confidentErrors = errors.filter((e) => e.confidence === 3);
-    const openErrors = errors.filter((e) => e.status === 'open');
+    const openErrors = errors.filter((e) => ['open','repairing'].includes(e.status));
 
     let md = `# CUADERNO DE FALLOS Y TRAMPAS — OPOSILAB (SEGURIDAD SOCIAL)\n`;
     md += `Generado: ${new Date().toLocaleDateString('es-ES')} | Total Errores Abiertos: ${openErrors.length} | Con confianza máxima (críticos): ${confidentErrors.length}\n\n`;
@@ -223,7 +232,7 @@ export const ErrorRepairStudio: React.FC<ErrorRepairStudioProps> = ({
 
       {/* Filters & Search */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div className="flex items-center space-x-2 w-full sm:w-auto">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <button
             onClick={() => setFilterTab('open')}
             className={`px-3 py-1.5 rounded-md text-xs font-medium transition ${
@@ -232,7 +241,7 @@ export const ErrorRepairStudio: React.FC<ErrorRepairStudioProps> = ({
                 : 'bg-[#121722] text-slate-400 hover:text-white'
             }`}
           >
-            Errores Abiertos ({errors.filter((e) => e.status === 'open').length})
+            Errores Abiertos ({errors.filter((e) => ['open','repairing'].includes(e.status)).length})
           </button>
           <button
             onClick={() => setFilterTab('confident_wrong')}
@@ -362,6 +371,13 @@ export const ErrorRepairStudio: React.FC<ErrorRepairStudioProps> = ({
                       <span className="font-semibold text-amber-500">Regla Correctiva: </span>
                       {err.corrective_rule || item?.corrective_rule || item?.why_correct}
                     </p>
+                    <p className="text-slate-400">
+                      {err.status === 'repairing' ? 'Un día superado. Falta confirmarlo otro día.' : ''}
+                      Intentos fallidos · {history.filter(e => e.item_id === err.item_id).length}
+                    </p>
+                    <p className="text-slate-300">
+                      {routeForError(err,item).r.replace(/ ?\(E\d+\)$/, '')}
+                    </p>
                   </div>
                 </div>
 
@@ -374,11 +390,11 @@ export const ErrorRepairStudio: React.FC<ErrorRepairStudioProps> = ({
                     <span>Reparar Ahora</span>
                   </button>
 
-                  {err.status === 'open' && (
+                  {err.acknowledged_at ? <span className="text-xs text-slate-400">Revisada</span> : err.status === 'open' && (
                     <button
-                      onClick={() => handleMarkRepaired(err.id)}
+                      onClick={() => handleAcknowledge(err.id)}
                       className="px-3 py-2 rounded-md bg-[#182030] hover:bg-[#20293a] text-slate-300 text-xs font-medium border border-[#20293a] transition"
-                      title="Marcar como reparado manualmente"
+                      title="He leído la corrección. La reparación se verifica en días distintos." aria-label="Marcar regla como revisada"
                     >
                       <CheckCircle className="w-4 h-4 text-emerald-400" />
                     </button>
@@ -508,7 +524,7 @@ export const ErrorRepairStudio: React.FC<ErrorRepairStudioProps> = ({
           setRepairConfirmOpen(false);
         }}
         title="Lanzar bloque de reparación"
-        message={`¿Lanzar el bloque de reparación con ${filteredErrors.length} fallos? Se cerrarán esos errores al completar el bloque.`}
+        message={`¿Lanzar el bloque de reparación con ${filteredErrors.length} fallos? Se necesitan dos aciertos sin ayuda en días distintos para reparar un fallo.`}
         confirmLabel="Lanzar reparación"
         variant="danger"
       />

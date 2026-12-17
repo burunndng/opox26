@@ -313,79 +313,25 @@ export const ExportSettingsMethodModal: React.FC<ExportSettingsProps> = ({
           <div className="space-y-4">
             <div className="p-4 bg-[#0c0f17] rounded-xl border border-[#20293a] space-y-1">
               <h4 className="font-bold text-indigo-300">
-                1. ¿Por qué Cover-and-Generate MCQ antes de ver opciones?
+                1. ¿Cómo avanzo por el temario?
               </h4>
-              <p className="text-slate-400 text-xs leading-relaxed">
-                El formato tipo test convencional favorece el reconocimiento pasivo y la "ilusión de
-                fluidez". Al tapar las 4 opciones y forzar la recuperación activa generativa del
-                plazo o de la regla jurídica, el cerebro consolida huellas mnésicas robustas y
-                elimina el efecto de adivinación afortunada.
-              </p>
+              <p>En Practicar tema se da prioridad a las preguntas nuevas. Puedes elegir cuántas hacer o terminar la vuelta. Test mixto combina temas que ya has empezado.</p>
             </div>
-
-            <div className="p-4 bg-[#0c0f17] rounded-xl border border-[#20293a] space-y-1">
-              <h4 className="font-bold text-indigo-300">
-                2. ¿Por qué se analizan los distractores y sus trampas?
-              </h4>
-              <p className="text-slate-400 text-xs leading-relaxed">
-                En una oposición real (Seguridad Social), los distractores no se eligen al azar: se
-                construyen mediante sustitución numérica (1,4 por 1,5), fusión conceptual
-                (prescripción por caducidad), alteración del inicio del cómputo (hecho causante por
-                notificación) o silenciamiento de excepciones. Conocer la patología del distractor
-                inmuniza al opositor frente a la trampa del tribunal.
-              </p>
+            <div>
+              <h4>2. ¿Cómo se calcula la nota?</h4>
+              <p>En el test, sumas un punto por acierto y pierdes 0,25 por fallo. Dejar en blanco vale cero. Los refuerzos se cuentan aparte. Los resultados sirven para practicar y la conversión oficial depende del tribunal.</p>
             </div>
-
-            <div className="p-4 bg-[#0c0f17] rounded-xl border border-[#20293a] space-y-1">
-              <h4 className="font-bold text-indigo-300">
-                3. ¿Por qué se evalúa la confianza (0 a 3)?
-              </h4>
-              <p className="text-slate-400 text-xs leading-relaxed">
-                El examen del Cuerpo Administrativo de la Seguridad Social (C1) castiga las respuestas
-                erróneas con un cuarto de penalización (−0,25 pts; 0 pts en blanco). El fallo más
-                destructivo no es la duda, sino la convicción falsa (error con confianza máxima,
-                código E8). OposiLab bloquea la graduación de un ítem hasta reparar los errores E8.
-              </p>
+            <div>
+              <h4>3. ¿Cuándo vuelven las preguntas?</h4>
+              <p>Los fallos, las pistas y las dudas vuelven tras otras cinco preguntas o en la ronda final. Vuelven a estar pendientes al día siguiente. Al corregir, compara tu elección con la regla y su base legal.</p>
             </div>
-
-            <div className="p-4 bg-[#0c0f17] rounded-xl border border-[#20293a] space-y-1">
-              <h4 className="font-bold text-indigo-300">
-                4. ¿Por qué los simulacros de examen completos NO están incluidos?
-              </h4>
-              <p className="text-slate-400 text-xs leading-relaxed">
-                Los simulacros masivos de 100 preguntas son herramientas de medición sumativa tardía,
-                no de aprendizaje formativo. Generan fatiga, ocultan la micro-discriminación y
-                diluyen el esfuerzo correctivo. OposiLab se centra exclusivamente en el micro-drilling
-                deliberado y el reaprendizaje sucesivo.
-              </p>
+            <div>
+              <h4>4. ¿Cómo compruebo que lo recuerdo?</h4>
+              <p>Dos días con aciertos independientes permiten reparar un fallo. Para consolidar una pregunta hacen falta tres días de aciertos seguidos con confianza suficiente y, si está activada, una prueba mezclada. Puedes ocultar las alternativas antes de leerlas para intentar recordar la regla.</p>
             </div>
-
-            <div className="p-4 bg-[#0c0f17] rounded-xl border border-[#20293a] space-y-1">
-              <h4 className="font-bold text-indigo-300">
-                5. ¿Por qué intercalamos bloques en lugar de estudiar temas bloques?
-              </h4>
-              <p className="text-slate-400 text-xs leading-relaxed">
-                Estudiar un tema entero seguido produce un efecto de bloque: el reconoces porque acabas
-                de verlo, no porque lo domines. Al alternar clústeres y formatos (y limitando a dos
-                ítems seguidos del mismo clúster) obligamos a discriminar entre reglas vecinas —
-                prescripción frente a caducidad, 1,4 frente a 1,5— que es exactamente lo que exige
-                el tipo test. Además se incluyen ítems antiguos en mantenimiento, de modo que la
-                retención se practica como ocurre en el examen real: mezcla.
-              </p>
-            </div>
-
-            <div className="p-4 bg-[#0c0f17] rounded-xl border border-[#20293a] space-y-1">
-              <h4 className="font-bold text-indigo-300">
-                6. ¿Por qué cada error se repara de forma distinta?
-              </h4>
-              <p className="text-slate-400 text-xs leading-relaxed">
-                No todos los fallos son ignorancia. Un número hecho (E6) se corrige con repetición
-                numérica; una excepción no vista (E4) con un árbol de reglas; una mezcla conceptual
-                (E5) con una tarjeta de contraste A/B; un acierto por suerte (E7) con la regla
-                explícita; y un "estaba seguro y fallé" (E8) exige reparación prioritaria y dos
-                formatos distintos antes de volver a graduar el ítem. Reparar todo igual es
-                contraproducente: subir el ítem a la cola sin atacar la causa concreta del error.
-              </p>
+            <div>
+              <h4>5. ¿Qué mide la retención?</h4>
+              <p>Se cuenta el primer intento sin ayuda tras siete días sin ver la pregunta. A partir de cinco observaciones se muestra el porcentaje. Las variantes son preguntas distintas sobre una misma regla.</p>
             </div>
           </div>
         </div>
@@ -414,7 +360,7 @@ export const ExportSettingsMethodModal: React.FC<ExportSettingsProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-slate-300">
-                Intervalo de Graduación (días)
+                Primer intervalo tras consolidar (días)
               </label>
               <input
                 aria-label="Intervalo de graduación (días)"
@@ -432,7 +378,7 @@ export const ExportSettingsMethodModal: React.FC<ExportSettingsProps> = ({
 
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-slate-300">
-                Máximo de Ítems Nuevos por Día
+                Nuevas al día en el repaso programado
               </label>
               <input
                 aria-label="Máximo de ítems nuevos por día"
@@ -605,7 +551,7 @@ export const ExportSettingsMethodModal: React.FC<ExportSettingsProps> = ({
               <div className="flex items-start space-x-2">
                 <span className="text-indigo-400 font-bold">•</span>
                 <span>
-                  <strong>Independencia del sistema principal:</strong> Todas las funciones críticas de estudio (MCQ con cobertura y generación, Repaso Espaciado FSRS, Bloques Intercalados, Taller de Reparación y Exportación a Anki) funcionan al 100% de manera nativa sin Jev.
+                  <strong>Independencia del sistema principal:</strong> Todas las funciones críticas de estudio (MCQ con cobertura y generación, repaso espaciado, Bloques Intercalados, Taller de Reparación y Exportación a Anki) funcionan al 100% de manera nativa sin Jev.
                 </span>
               </div>
             </div>

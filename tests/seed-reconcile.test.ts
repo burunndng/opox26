@@ -62,7 +62,7 @@ function runProbe(dir: string, mode: string, itemId?: string): SeedState {
 describe('Boot reconciliation for untouched seed items (isolated)', () => {
   after(() => fs.rmSync(isolatedRoot, { recursive: true, force: true }));
 
-  test('R1: fresh database seeds 1101 practice-eligible items and no drafts', () => {
+  test('R1: fresh database seeds 1101 practice-eligible items in the validated banks', () => {
     const state = runProbe(freshCaseDir('fresh'), 'snapshot');
     // Per-topic breakdown lives in docs/CONTENT-COVERAGE.md (single source of truth);
     // the totals below are: 113 core + 69 T3 + 70 T8 + 52 T8 II + 76 T15 + 77 T16

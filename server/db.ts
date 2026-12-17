@@ -1,4 +1,6 @@
 import fs from 'fs';
+import { advanceCorrect, nextReview, recallEvidence } from '../src/utils/memory.ts';
+import { caseQuestions } from '../src/data/caseQuestions.ts';
 import path from 'path';
 import { createHash } from 'node:crypto';
 import {
@@ -30,6 +32,7 @@ import {
   seedAtoms,
   seedItems,
 } from './seedData.ts';
+import { materialDrafts } from './materialDrafts.ts';
 import { seedItemsRetrieval } from './seedDataRetrieval.ts';
 import { defaultDbPath, legacyJsonPath, openDatabase } from './sqlite/connection.ts';
 import {
@@ -283,7 +286,7 @@ class LocalDatabase {
         'two_tier_data',
         'fact_variant_data',
       ] as const;
-      for (const it of [...seedItems, ...seedItemsRetrieval]) {
+      for (const it of [...seedItems, ...seedItemsRetrieval, ...structuredClone(materialDrafts)]) {
         const existingIdx = this.data.items.findIndex((existing) => existing.id === it.id);
         if (existingIdx === -1) {
           this.data.items.push(it);
@@ -305,11 +308,17 @@ class LocalDatabase {
           }
           hasNewSeeds = true;
         } else {
+          // Never overwrite human edits or validation of a review draft.
+          if (it.status === "draft") continue;
           const existing = this.data.items[existingIdx];
           // Topic placement is seed-owned syllabus metadata (same rule as the
           // atom topic_id reconciliation above), so seed topic splits — e.g.
           // the Tema 15 → Tema 16 Ley 39/2015 separation — reach existing
           // databases even for items the candidate already attempted.
+          if (it.rule_family_id && !existing.rule_family_id) {
+            existing.rule_family_id = it.rule_family_id;
+            hasNewSeeds = true;
+          }
           if (it.topic_id && existing.topic_id !== it.topic_id) {
             existing.topic_id = it.topic_id;
             hasNewSeeds = true;
@@ -347,7 +356,7 @@ class LocalDatabase {
     this.data.clusters = [...seedClusters];
     this.data.confusionPairs = [...seedConfusionPairs];
     this.data.atoms = [...seedAtoms];
-    this.data.items = [...seedItems, ...seedItemsRetrieval];
+    this.data.items = [...seedItems, ...seedItemsRetrieval, ...structuredClone(materialDrafts)];
     this.data.activityAttempts = [];
     this.data.errorLogs = [];
     this.data.sessions = [];
@@ -670,7 +679,7 @@ class LocalDatabase {
   }
 
   public getItem(id: string): Item | undefined {
-    return this.data.items.find((i) => i.id === id);
+    return this.data.items.find((i) => i.id === id) ?? caseQuestions.find(i => i.id === id);
   }
 
   public createItem(item: Omit<Item, 'id' | 'created_at' | 'updated_at'> & { id?: string }): Item {
@@ -794,7 +803,7 @@ class LocalDatabase {
     if (existing) {
       if (existing.item_id !== attempt.item_id || existing.correct !== attempt.correct ||
           existing.confidence !== attempt.confidence || existing.user_response !== attempt.user_response ||
-          existing.activity_type !== attempt.activity_type) {
+          existing.activity_type !== attempt.activity_type || existing.session_id !== attempt.session_id || existing.context !== attempt.context) {
         throw new Error('El identificador del intento ya corresponde a otra respuesta.');
       }
       const schedule = this.getReviewSchedule(existing.item_id);
@@ -826,27 +835,20 @@ class LocalDatabase {
 
       // A format counts as *completed* only on a successful attempt; failures and
       // blanks must not earn format credit toward the "2 formats" graduation rule.
-      if (isCorrect && !sched.formats_completed.includes(activityType)) {
+      if (isCorrect && !usedHint && confidence >= 2 && attempt.context !== 'reinforcement' && !sched.formats_completed.includes(activityType)) {
         sched.formats_completed.push(activityType);
       }
       sched.last_confidence = confidence;
 
       let errorLog: ErrorLog | undefined;
 
-      // P5 WP5: auto-log low-confidence correct attempts (fragile knowledge) —
-      // correct + confidence < 2 flags the item as fragile (used for repair routing,
-      // not scheduling; scheduling depends on graduation rules, not this log alone).
-      if (isCorrect && confidence < 2 && !usedHint) {
-        // Fragile-knowledge diagnostic stored in attempt; repair routing can reference it.
-        // No scheduling change unless the item also has open critical errors (WP6).
-      }
-
       if (!isCorrect) {
         // Error handling & FSRS Error Taxonomy Integration
         sched.lapses += 1;
         sched.consecutive_correct_sessions = 0;
-        sched.interval_days = 0; // Immediate repair queue (due today)
-        sched.due_date = new Date().toISOString();
+        sched.interval_days = 1;
+        sched.graduated_at = undefined;
+        sched.due_date = nextReview(new Date(newAttempt.created_at), 1);
         sched.state = 'learning';
 
         const determinedErrorCode = confidence === 3 ? 'E8' : (attempt.error_type_code ?? 'E1');
@@ -883,126 +885,24 @@ class LocalDatabase {
           legal_basis: item?.legal_basis ?? 'TRLGSS',
           trap_type: attempt.trap_selected_by_user,
           status: 'open',
-          next_review_date: new Date().toISOString(),
+          next_review_date: sched.due_date,
           created_at: new Date().toISOString(),
           updated_at: new Date().toISOString(),
         };
         this.data.errorLogs.push(errorLog);
       } else {
-        // Success logic
-        if (!usedHint) {
-          sched.consecutive_correct_sessions += 1;
-        } else {
-          // Hint was used: reset consecutive unassisted streak so graduation is not unearned
-          sched.consecutive_correct_sessions = 0;
+        const history = this.data.activityAttempts.filter(a => a.item_id === attempt.item_id)
+          .sort((a, b) => a.created_at.localeCompare(b.created_at));
+        const settings = this.getSettings();
+        const evidence = recallEvidence(history, Math.max(2, settings.confidence_required_for_graduation ?? 2));
+        const unresolved = this.data.errorLogs.filter(e =>
+          e.item_id === attempt.item_id && (e.status === 'open' || e.status === 'repairing'));
+        for (const err of unresolved) {
+          err.status = evidence.days >= 2 ? 'repaired' : evidence.days === 1 ? 'repairing' : 'open';
+          err.updated_at = newAttempt.created_at;
         }
-
-        // Adjust difficulty (FSRS formula)
-        if (confidence === 3) {
-          sched.difficulty = Math.max(1.0, (sched.difficulty || 5) - 0.4);
-        } else if (confidence === 0 || confidence === 1) {
-          sched.difficulty = Math.min(10.0, (sched.difficulty || 5) + 0.3);
-        }
-
-        // Adjust ease & stability (bounded to exam horizon)
-        const MAX_INTERVAL_DAYS = 90;
-        let bonus = confidence === 3 ? 1.35 : confidence === 2 ? 1.15 : 1.0;
-        if (usedHint) {
-          // If assisted by hint, dampen stability gain so unassisted memory is verified soon
-          bonus = 1.05;
-        }
-        sched.stability = Math.min(MAX_INTERVAL_DAYS, Math.max(1.0, (sched.stability || 1.0) * bonus));
-
-        // Bounded interval calculation (no double-exponential stability*interval compounding)
-        if (usedHint) {
-          // With hint, keep interval short (1 to 2 days)
-          sched.interval_days = 2;
-          if (sched.state === 'new') sched.state = 'learning';
-        } else if (sched.state === 'new' || sched.state === 'learning') {
-          sched.interval_days = sched.consecutive_correct_sessions === 1 ? 1 : 3;
-          sched.state = 'review';
-        } else if (sched.state === 'review') {
-          const multiplier = confidence === 3 ? 2.2 : confidence === 2 ? 1.8 : 1.3;
-          sched.interval_days = Math.min(
-            MAX_INTERVAL_DAYS,
-            Math.max(4, Math.round((sched.interval_days || 3) * multiplier))
-          );
-        } else if (sched.state === 'graduated' || sched.state === 'maintenance') {
-          sched.interval_days = Math.min(
-            MAX_INTERVAL_DAYS,
-            Math.max(30, Math.round((sched.interval_days || 21) * 1.6))
-          );
-        }
-
-        // Advance any open or repairing error logs BEFORE checking graduation blocks:
-        // 1st unassisted correct: open → repairing; 2nd+ consecutive unassisted: open/repairing → repaired.
-        if (!usedHint) {
-          const nowIso = new Date().toISOString();
-          for (const err of this.data.errorLogs) {
-            if (err.item_id !== attempt.item_id) continue;
-            if (err.status === 'open' || err.status === 'repairing') {
-              err.status = sched.consecutive_correct_sessions >= 2 ? 'repaired' : 'repairing';
-              err.updated_at = nowIso;
-            }
-          }
-        }
-
-        // Check Graduation Criteria (rule flags come from app settings):
-        // >= 3 consecutive unassisted correct, confidence >= configured threshold,
-        // >= 1 successful interleaved attempt when required, never assisted by a hint,
-        // and 0 unresolved critical confident-wrong errors.
-        // Supports both multi-format graduation and single-format mastery graduation
-        // (since each MCQ item has a single scalar item_type).
-        const {
-          confidence_required_for_graduation,
-          require_two_formats_for_graduation,
-          require_interleaved_success_for_graduation,
-          graduating_interval,
-        } = this.getSettings();
-        const hadInterleavedSuccess = this.data.activityAttempts.some(
-          (a) => a.item_id === attempt.item_id && a.correct && a.was_interleaved
-        );
-        const meetsTwoFormats = !require_two_formats_for_graduation || sched.formats_completed.length >= 2;
-        const meetsInterleaved = !require_interleaved_success_for_graduation || hadInterleavedSuccess;
-        const requiredConfidence = confidence_required_for_graduation ?? 2;
-        const meetsConfidence = confidence >= requiredConfidence;
-
-        const openCriticalErrors = this.data.errorLogs.filter(
-          (e) => e.item_id === attempt.item_id && isBlockedFromGraduation(e)
-        );
-
-        const meetsStandardGraduation =
-          !usedHint &&
-          sched.consecutive_correct_sessions >= 3 &&
-          meetsTwoFormats &&
-          meetsInterleaved &&
-          meetsConfidence &&
-          openCriticalErrors.length === 0;
-
-        const meetsSingleFormatGraduation =
-          !meetsStandardGraduation &&
-          !usedHint &&
-          sched.consecutive_correct_sessions >= 3 &&
-          sched.formats_completed.length >= 1 &&
-          meetsInterleaved &&
-          confidence >= Math.max(2, requiredConfidence) &&
-          openCriticalErrors.length === 0;
-
-        if (
-          (meetsStandardGraduation || meetsSingleFormatGraduation) &&
-          sched.state !== 'graduated' &&
-          sched.state !== 'maintenance'
-        ) {
-          sched.state = 'graduated';
-          sched.graduated_at = new Date().toISOString();
-          sched.interval_days = Math.min(
-            MAX_INTERVAL_DAYS,
-            Math.max(graduating_interval ?? 21, sched.interval_days)
-          );
-        }
-
-        sched.due_date = new Date(Date.now() + sched.interval_days * 24 * 3600 * 1000).toISOString();
-        sched.priority_score = Math.max(5, sched.priority_score - 15);
+        Object.assign(sched, advanceCorrect(sched, history, settings, unresolved.some(isBlockedFromGraduation)));
+        for (const err of unresolved) err.next_review_date = sched.due_date;
       }
 
       // Phase 0 shadow mode: compute the candidate decision alongside the real

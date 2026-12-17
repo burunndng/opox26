@@ -1,3 +1,4 @@
+import { caseByQuestion } from '../data/caseQuestions.ts';
 import React, { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import {
   ArrowLeft,
@@ -230,6 +231,7 @@ interface ActivityRunnerProps {
   };
   initialBaremoPenalty?: number;
   initialSessionId?: string;
+  previousAttempts?: ActivityAttempt[];
   initialAttemptLogs?: SessionAttemptLog[];
   /** Lookups for the pretest diagnostic map (spec §9.1) */
   clusters?: Cluster[];
@@ -252,6 +254,7 @@ export const ActivityRunner: React.FC<ActivityRunnerProps> = ({
   initialBaremoPenalty,
   initialSessionId,
   initialAttemptLogs,
+  previousAttempts = [],
   clusters,
   confusionPairs,
   onLaunchRepair,
@@ -263,6 +266,8 @@ export const ActivityRunner: React.FC<ActivityRunnerProps> = ({
   const { user } = useAuth();
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const currentItem = items[currentIndex];
+  const dossier = caseByQuestion.get(currentItem?.id);
+  const interleaved = mode === 'interleaved' && new Set(items.map(i => i.cluster_id || i.topic_id)).size > 1;
   const [currentEncounter, setCurrentEncounter] = useState(0);
 
   // Official exam scoring baremo penalty configuration
@@ -416,7 +421,9 @@ export const ActivityRunner: React.FC<ActivityRunnerProps> = ({
   const [retryingAttempt, setRetryingAttempt] = useState(false);
 
   const persistAttempt = async (attempt: Partial<ActivityAttempt>, onSaved: () => void) => {
-    const identified = { ...attempt, id: attempt.id ?? `attempt-${crypto.randomUUID()}` };
+    const identified = { session_id: sessionIdRef.current,
+      context: previousAttempts.some(a => a.item_id === attempt.item_id) ? 'review' as const : 'initial' as const,
+      ...attempt, id: attempt.id ?? `attempt-${crypto.randomUUID()}` };
     onAttemptPendingChange?.(true);
     try {
       await api.recordAttempt(identified);
@@ -485,7 +492,8 @@ export const ActivityRunner: React.FC<ActivityRunnerProps> = ({
     const lastEncounter = lastEncounterRef.current;
     if (lastEncounter?.index === currentIndex && lastEncounter.itemId === currentItem.id) return;
 
-    const encounter = encounterCountsRef.current.get(currentItem.id) ?? 0;
+    const encounter = encounterCountsRef.current.get(currentItem.id) ??
+      previousAttempts.filter(a => a.item_id === currentItem.id).length;
     encounterCountsRef.current.set(currentItem.id, encounter + 1);
     lastEncounterRef.current = { index: currentIndex, itemId: currentItem.id };
     setCurrentEncounter(encounter);
@@ -990,7 +998,7 @@ export const ActivityRunner: React.FC<ActivityRunnerProps> = ({
       error_type_code: result.errorCode || 'E9',
       time_to_generate_ms: generateTimeRef.current,
       time_to_answer_ms: Date.now() - startTimeRef.current,
-      was_interleaved: mode === 'interleaved',
+      was_interleaved: interleaved,
     };
 
     await persistAttempt(attempt, () => {
@@ -1059,7 +1067,7 @@ export const ActivityRunner: React.FC<ActivityRunnerProps> = ({
       error_type_code: result.errorCode,
       time_to_generate_ms: generateTimeRef.current,
       time_to_answer_ms: Date.now() - startTimeRef.current,
-      was_interleaved: mode === 'interleaved',
+      was_interleaved: interleaved,
     };
 
     await persistAttempt(attempt, () => {
@@ -1607,6 +1615,7 @@ export const ActivityRunner: React.FC<ActivityRunnerProps> = ({
             await persistAttempt({
                 item_id: currentItem.id,
                 activity_type: currentItem.item_type,
+                used_hint: true,
                 user_response: isRemediation ? 'REMEDIATED_MODE_A' : 'ENCODED_MODE_A',
                 confidence: 2,
                 correct: true,
@@ -1911,7 +1920,7 @@ export const ActivityRunner: React.FC<ActivityRunnerProps> = ({
 
       {/* Item Stem & Question Card */}
       <div className="bg-[#121722] border border-[#20293a] rounded-lg p-6 sm:p-8 shadow-md relative">
-        {/* Top Badges: Type, Legal Basis, Difficulty & FSRS Reason Badge */}
+        {stage === 'feedback' && <>
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#20293a] text-xs text-slate-400">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-blue-400 font-semibold uppercase text-[11px]">
@@ -2003,6 +2012,7 @@ export const ActivityRunner: React.FC<ActivityRunnerProps> = ({
           </div>
         )}
 
+        </>}
         {/* Duelo de conceptos: frame the item as a duel between two confusable concepts */}
         {duelPair && (
           <div className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-violet-500/40 bg-violet-500/10 px-3 py-2 text-xs text-violet-100">
@@ -2014,6 +2024,12 @@ export const ActivityRunner: React.FC<ActivityRunnerProps> = ({
           </div>
         )}
 
+        {dossier && (
+          <details open key={dossier.id} className="practice-panel mb-4 text-sm">
+            <summary className="cursor-pointer font-semibold">Expediente · {dossier.dossier_title}</summary>
+            {dossier.dossier_paragraphs.map(p => <p key={p}>{p}</p>)}
+          </details>
+        )}
         {/* Question Stem */}
         {displayedStem && (
           <h2 className="text-lg sm:text-xl font-semibold text-slate-100 font-legal-serif leading-relaxed tracking-normal mb-6">
@@ -3156,7 +3172,9 @@ export const ActivityRunner: React.FC<ActivityRunnerProps> = ({
         {stage === 'confidence' && (
           <div className="mt-8 pt-6 border-t border-[#20293a] animate-fadeIn">
             <h4 className="text-sm font-bold text-slate-200 mb-2">
-              ¿Con qué grado de seguridad has respondido? (Calibración metacognitiva)
+              ¿Con qué grado de seguridad has respondido?
+              {currentItem.item_type === 'cover_and_generate_mcq' &&
+                <button className="practice-link ml-3" onClick={() => setStage('answering')}>Cambiar respuesta</button>}
             </h4>
             <p className="text-xs text-slate-400 mb-4">
               En el examen real con penalización por fallo, responder con duda o error de alta

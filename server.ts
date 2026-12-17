@@ -1,4 +1,7 @@
 import express from 'express';
+import { selectPractice } from './src/utils/practice.ts';
+import { caseQuestions } from './src/data/caseQuestions.ts';
+import { countNewItemsSeenToday } from './server/queueOrder.ts';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
 import { z } from 'zod';
@@ -17,6 +20,7 @@ import {
   contentSetSaveInput,
   itemInput,
   attemptInput,
+  practiceInput,
   errorLogUpdateInput,
   settingsUpdateInput,
   sessionInput,
@@ -309,6 +313,15 @@ async function startServer() {
   app.get('/api/schedule/stats', (req, res) => {
     const topicId = req.query.topic_id as string | undefined;
     res.json(SchedulingEngine.getDueStats(topicId));
+  });
+
+  app.post('/api/schedule/practice', (req, res) => {
+    const body = validateBody(practiceInput, req.body, res);
+    if (!body) return;
+    const attempts = db.getAttempts();
+    const allowance = (db.getSettings().max_new_items_per_day ?? 15) - countNewItemsSeenToday(attempts);
+    res.json(selectPractice(body, [...db.getItems(), ...caseQuestions], attempts,
+      db.getReviewSchedules(), db.getErrorLogs(), allowance));
   });
 
   app.get('/api/schedule/due-queue', (req, res) => {

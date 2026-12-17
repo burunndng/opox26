@@ -57,6 +57,10 @@ export function interleaveByType<T extends { item: Item; score: number }>(
       break;
     }
 
+    // An all-MCQ block can still alternate concepts.
+    if (chosenIndex === -1 && runLength(ordered, entry => entry.item.cluster_id) >= maxRunPerCluster) {
+      chosenIndex = remaining.findIndex(entry => entry.item.cluster_id !== ordered.at(-1)?.item.cluster_id);
+    }
     if (chosenIndex === -1) chosenIndex = 0;
 
     ordered.push(remaining[chosenIndex]);

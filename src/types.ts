@@ -323,6 +323,7 @@ export interface NumberSortData {
 }
 
 export interface Item {
+  rule_family_id?: string;
   id: string;
   topic_id: string;
   cluster_id?: string;
@@ -385,7 +386,17 @@ export interface ItemFsrsInfo {
   selection_reason_detail?: string;
 }
 
+export type PracticeKind = 'topic' | 'daily' | 'weak' | 'mixed';
+export interface PracticeRequest {
+  kind: PracticeKind;
+  topicIds?: string[];
+  limit: number; // 0 = remaining pool
+  includeUntouched?: boolean;
+  covered?: boolean;
+  itemIds?: string[];
+}
 export interface ActivityAttempt {
+  context?: 'initial' | 'review' | 'reinforcement' | 'case';
   id: string;
   item_id: string;
   session_id?: string;
@@ -558,6 +569,7 @@ export interface ErrorLog {
   error_type_code: ErrorTypeCode | string;
   confidence: 0 | 1 | 2 | 3;
   user_explanation?: string;
+  acknowledged_at?: string;
   corrective_rule: string;
   legal_basis: string;
   trap_type?: TrapType;

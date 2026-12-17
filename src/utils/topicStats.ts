@@ -78,7 +78,7 @@ export function computeTopicStats(
 
   return {
     total,
-    errorsCount: tErrors.length,
+    errorsCount: new Set(tErrors.map(e => e.item_id)).size,
     completed,
     graduated,
     progressPct: total > 0 ? Math.round((graduated / total) * 100) : 0,

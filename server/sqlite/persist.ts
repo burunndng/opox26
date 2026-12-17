@@ -123,9 +123,9 @@ const pairMapper: TableMapper<ConfusionPair> = {
 
 const itemMapper: TableMapper<Item> = {
   name: 'items',
-  columns: ['id', 'topic_id', 'cluster_id', 'confusion_pair_id', 'item_type', 'stem', 'prompt_before_options', 'options', 'correct_answer', 'legal_basis', 'rule_statement', 'why_correct', 'distractor_analysis', 'trap_types', 'corrective_rule', 'condition_if_distractor_correct', 'difficulty', 'cognitive_operations', 'status', 'source', 'cloze_data', 'contrast_data', 'number_sort_data', 'spot_error_data', 'two_tier_data', 'exception_tree_data', 'fact_variant_data', 'fsrs_info', 'figure_status', 'created_at', 'updated_at'],
+  columns: ['id', 'topic_id', 'cluster_id', 'confusion_pair_id', 'rule_family_id', 'item_type', 'stem', 'prompt_before_options', 'options', 'correct_answer', 'legal_basis', 'rule_statement', 'why_correct', 'distractor_analysis', 'trap_types', 'corrective_rule', 'condition_if_distractor_correct', 'difficulty', 'cognitive_operations', 'status', 'source', 'cloze_data', 'contrast_data', 'number_sort_data', 'spot_error_data', 'two_tier_data', 'exception_tree_data', 'fact_variant_data', 'fsrs_info', 'figure_status', 'created_at', 'updated_at'],
   toRow: (i) => [
-    i.id, i.topic_id, nul(i.cluster_id), nul(i.confusion_pair_id), i.item_type, i.stem,
+    i.id, i.topic_id, nul(i.cluster_id), nul(i.confusion_pair_id), nul(i.rule_family_id), i.item_type, i.stem,
     nul(i.prompt_before_options), j(i.options), nul(i.correct_answer), nul(i.legal_basis),
     nul(i.rule_statement), nul(i.why_correct), j(i.distractor_analysis), j(i.trap_types),
     nul(i.corrective_rule), j(i.condition_if_distractor_correct), nul(i.difficulty),
@@ -136,7 +136,7 @@ const itemMapper: TableMapper<Item> = {
   ],
   fromRow: (r) => ({
     id: String(r.id), topic_id: String(r.topic_id), cluster_id: str(r.cluster_id),
-    confusion_pair_id: str(r.confusion_pair_id), item_type: str(r.item_type) as Item['item_type'],
+    confusion_pair_id: str(r.confusion_pair_id), rule_family_id: str(r.rule_family_id), item_type: str(r.item_type) as Item['item_type'],
     stem: String(r.stem), prompt_before_options: str(r.prompt_before_options),
     options: pj<Item['options']>(r.options), correct_answer: str(r.correct_answer),
     legal_basis: str(r.legal_basis) ?? '', rule_statement: str(r.rule_statement) ?? '',
@@ -165,9 +165,9 @@ const itemMapper: TableMapper<Item> = {
 
 const attemptMapper: TableMapper<ActivityAttempt> = {
   name: 'activity_attempts',
-  columns: ['id', 'item_id', 'session_id', 'activity_type', 'user_response', 'generated_answer_before_options', 'selected_option', 'reasoning_response', 'confidence', 'correct', 'used_hint', 'hints_revealed', 'error_type_code', 'trap_selected_by_user', 'time_to_generate_ms', 'time_to_answer_ms', 'was_interleaved', 'was_timed', 'format_version', 'created_at'],
+  columns: ['id', 'item_id', 'session_id', 'context', 'activity_type', 'user_response', 'generated_answer_before_options', 'selected_option', 'reasoning_response', 'confidence', 'correct', 'used_hint', 'hints_revealed', 'error_type_code', 'trap_selected_by_user', 'time_to_generate_ms', 'time_to_answer_ms', 'was_interleaved', 'was_timed', 'format_version', 'created_at'],
   toRow: (a) => [
-    a.id, a.item_id, nul(a.session_id), a.activity_type, nul(a.user_response),
+    a.id, a.item_id, nul(a.session_id), nul(a.context), a.activity_type, nul(a.user_response),
     nul(a.generated_answer_before_options), nul(a.selected_option), nul(a.reasoning_response),
     a.confidence, bool(a.correct), bool(a.used_hint), j(a.hints_revealed),
     nul(a.error_type_code), nul(a.trap_selected_by_user), nul(a.time_to_generate_ms),
@@ -175,7 +175,7 @@ const attemptMapper: TableMapper<ActivityAttempt> = {
     nul(a.format_version), a.created_at,
   ],
   fromRow: (r) => ({
-    id: String(r.id), item_id: String(r.item_id), session_id: str(r.session_id),
+    id: String(r.id), item_id: String(r.item_id), session_id: str(r.session_id), context: str(r.context) as ActivityAttempt['context'],
     activity_type: str(r.activity_type) as ActivityAttempt['activity_type'],
     user_response: str(r.user_response),
     generated_answer_before_options: str(r.generated_answer_before_options),
@@ -218,10 +218,10 @@ const scheduleMapper: TableMapper<ReviewSchedule> = {
 
 const errorLogMapper: TableMapper<ErrorLog> = {
   name: 'error_logs',
-  columns: ['id', 'attempt_id', 'item_id', 'topic_id', 'cluster_id', 'confusion_pair_id', 'error_type_code', 'confidence', 'user_explanation', 'corrective_rule', 'legal_basis', 'trap_type', 'status', 'next_review_date', 'created_at', 'updated_at'],
+  columns: ['id', 'attempt_id', 'item_id', 'topic_id', 'cluster_id', 'confusion_pair_id', 'error_type_code', 'confidence', 'acknowledged_at', 'user_explanation', 'corrective_rule', 'legal_basis', 'trap_type', 'status', 'next_review_date', 'created_at', 'updated_at'],
   toRow: (e) => [
     e.id, nul(e.attempt_id), e.item_id, e.topic_id, nul(e.cluster_id),
-    nul(e.confusion_pair_id), e.error_type_code ?? 'E1', e.confidence ?? 0, nul(e.user_explanation),
+    nul(e.confusion_pair_id), e.error_type_code ?? 'E1', e.confidence ?? 0, nul(e.acknowledged_at), nul(e.user_explanation),
     nul(e.corrective_rule), nul(e.legal_basis), nul(e.trap_type), e.status ?? 'open',
     nul(e.next_review_date), e.created_at ?? new Date().toISOString(), e.updated_at ?? new Date().toISOString(),
   ],
@@ -231,7 +231,7 @@ const errorLogMapper: TableMapper<ErrorLog> = {
     confusion_pair_id: str(r.confusion_pair_id),
     error_type_code: str(r.error_type_code) ?? 'E1',
     confidence: (num(r.confidence) ?? 0) as ErrorLog['confidence'],
-    user_explanation: str(r.user_explanation), corrective_rule: str(r.corrective_rule) ?? '',
+    acknowledged_at: str(r.acknowledged_at), user_explanation: str(r.user_explanation), corrective_rule: str(r.corrective_rule) ?? '',
     legal_basis: str(r.legal_basis) ?? '', trap_type: str(r.trap_type) as ErrorLog['trap_type'],
     status: (str(r.status) ?? 'open') as ErrorLog['status'],
     next_review_date: str(r.next_review_date) ?? new Date().toISOString(),

@@ -18,6 +18,7 @@ import { TopicBlockSelect } from './TopicBlockSelect.tsx';
 import { OnboardingModal } from './OnboardingModal.tsx';
 
 interface StudySetupProps {
+  setup?: React.ReactNode;
   topics: Topic[];
   selectedTopicId: string | 'all';
   onSelectTopic: (topicId: string | 'all') => void;
@@ -43,6 +44,7 @@ interface StudySetupProps {
  * explanation. Replaces choosing between opaque session modes.
  */
 export const StudySetup: React.FC<StudySetupProps> = ({
+  setup,
   topics,
   selectedTopicId,
   onSelectTopic,
@@ -91,73 +93,14 @@ export const StudySetup: React.FC<StudySetupProps> = ({
         <h1 className="text-2xl font-bold text-slate-100 tracking-tight font-legal-serif">
           ¿Qué practicamos hoy?
         </h1>
-        <p className="text-xs text-slate-400 mt-1 max-w-xl">
-          Un test al día mantiene el temario vivo. Si no sabes por dónde empezar,
-          pulsa Empezar test: la app elige el repaso pendiente y preguntas nuevas.
-        </p>
       </div>
-
-      {/* Smart default */}
-      <div className="bg-[#121722] border border-[#20293a] rounded-lg p-5">
-        {eligibleCount === 0 ? (
-          <p className="text-sm text-slate-300 mb-3">
-            No hay preguntas disponibles para practicar en {scopeName}.{' '}
-            <button type="button" onClick={onGoToContent} className="text-indigo-300 underline">
-              Ir a Contenidos
-            </button>
-          </p>
-        ) : dueError ? (
-          <p className="text-sm text-amber-300 mb-3">No se pudo cargar el repaso de {scopeName}.</p>
-        ) : dueCount === undefined ? (
-          <p className="text-sm text-slate-300 mb-3">Calculando el repaso de {scopeName}…</p>
-        ) : dueCount > 0 ? (
-          <p className="text-sm text-slate-300 mb-3">
-            Tienes <strong className="text-blue-400 font-mono tabular-nums">{dueCount}</strong>{' '}
-            preguntas pendientes de repaso{dueCount === 1 ? '' : ''} en {scopeName}.
-          </p>
-        ) : (
-          <p className="text-sm text-slate-300 mb-3">
-            No hay repaso pendiente en {scopeName}. Seguimos con preguntas nuevas.
-          </p>
-        )}
-        <button
-          onClick={onStartDue}
-          disabled={eligibleCount === 0}
-          className="w-full flex items-center justify-center space-x-2 py-3.5 px-4 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-base shadow-xs transition min-h-[52px] disabled:opacity-50"
-        >
-          <Play className="w-5 h-5 fill-current" />
-          <span>Empezar test</span>
-        </button>
-        <p className="text-[11px] text-slate-500 mt-2 text-center">
-          Repaso pendiente + preguntas nuevas, con −0,25 por fallo como en el examen.
-        </p>
-
-        {/* Scope: which syllabus slice — secondary choice, revealed under the CTA */}
-        <div className="mt-4 pt-4 border-t border-[#20293a]/60">
-          <TopicBlockSelect
-            id="study-scope"
-            topics={topics}
-            value={selectedTopicId}
-            onChange={onSelectTopic}
-            label="Ámbito del test"
-            allLabel="Todo el temario"
-          />
-        </div>
-      </div>
-
-      {/* Study-loop explainer: generative cover toggle + adaptive pacing */}
-      <div className="flex items-start gap-2.5 rounded-lg border border-[#20293a] bg-[#121722]/60 px-4 py-3">
-        <Brain className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
-        <p className="text-[11px] text-slate-400 leading-relaxed">
-          Dentro del test puedes activar{' '}
-          <strong className="text-slate-200">Generativo</strong> para escribir la regla antes de
-          ver las opciones (recuperación activa antes del reconocimiento). El{' '}
-          <Clock className="inline w-3 h-3 -mt-0.5 text-slate-400" />{' '}
-          <strong className="text-slate-200">cronómetro de ritmo</strong> se adapta al tipo y la
-          dificultad de cada pregunta.
-        </p>
-      </div>
-
+      {setup}
+      <details className="practice-panel">
+        <summary className="cursor-pointer">Ejercicios especializados y repaso de todos los formatos</summary>
+        <TopicBlockSelect id="study-scope" topics={topics} value={selectedTopicId}
+          onChange={onSelectTopic} label="Ámbito de los ejercicios específicos" allLabel="Todo el temario"/>
+        {!eligibleCount && <p>No hay preguntas disponibles para practicar en {scopeName}. <button className="practice-link" onClick={onGoToContent}>Ir a Contenidos</button></p>}
+        <button className="practice-secondary" disabled={!eligibleCount} onClick={onStartDue}>Empezar test de todos los formatos</button>
       {/* Secondary ways to practise */}
       <div>
         <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400 font-mono mb-3">
@@ -193,7 +136,7 @@ export const StudySetup: React.FC<StudySetupProps> = ({
                 <ChevronRight className="w-4 h-4 text-slate-500" />
               </div>
               <p className="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
-                Caso fáctico compartido con preguntas encadenadas y nota sobre 50 pts (mínimo 25).
+                Expediente compartido y estimación orientativa sobre 50 puntos.
               </p>
             </button>
           )}
@@ -296,12 +239,13 @@ export const StudySetup: React.FC<StudySetupProps> = ({
       </div>
 
     {/* Onboard P2: bienvenida opcional para primerizos (una sola vez). */}
+    </details>
     <OnboardingModal
       isOpen={showOnboarding}
       onClose={() => setShowOnboarding(false)}
       onComplete={() => {
         setShowOnboarding(false);
-        onStartDue();
+        document.querySelector<HTMLElement>(".practice-primary")?.focus();
       }}
     />
 

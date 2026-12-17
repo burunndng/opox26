@@ -138,15 +138,21 @@ describe('SRS graduation hardening', () => {
     );
   });
 
-  test('G2: graduation is blocked until a successful interleaved attempt exists', () => {
+  test('G2: graduation is blocked until a successful interleaved attempt exists', (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: new Date(2026, 0, 5, 12).getTime() });
+    const tomorrow = () => t.mock.timers.tick(86400000);
     const item = makeItem('g2');
+    tomorrow();
     db.recordAttempt({ item_id: item.id, activity_type: 'cover_and_generate_mcq', correct: true, confidence: 2 });
+    tomorrow();
     db.recordAttempt({ item_id: item.id, activity_type: 'cloze', correct: true, confidence: 3 });
+    tomorrow();
     const res3 = db.recordAttempt({ item_id: item.id, activity_type: 'contrast_card', correct: true, confidence: 3 });
 
     assert.equal(res3.schedule.consecutive_correct_sessions, 3);
     assert.notEqual(res3.schedule.state, 'graduated', 'no interleaved success yet → must not graduate');
 
+    tomorrow();
     const res4 = db.recordAttempt({
       item_id: item.id,
       activity_type: 'cover_and_generate_mcq',
@@ -157,12 +163,17 @@ describe('SRS graduation hardening', () => {
     assert.equal(res4.schedule.state, 'graduated', 'interleaved success unblocks graduation');
   });
 
-  test('G3: interleaved requirement can be disabled via settings', () => {
+  test('G3: interleaved requirement can be disabled via settings', (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: new Date(2026, 0, 5, 12).getTime() });
+    const tomorrow = () => t.mock.timers.tick(86400000);
     db.updateSettings({ require_interleaved_success_for_graduation: false });
     try {
       const item = makeItem('g3');
+      tomorrow();
       db.recordAttempt({ item_id: item.id, activity_type: 'cover_and_generate_mcq', correct: true, confidence: 2 });
+      tomorrow();
       db.recordAttempt({ item_id: item.id, activity_type: 'cloze', correct: true, confidence: 3 });
+      tomorrow();
       const res3 = db.recordAttempt({ item_id: item.id, activity_type: 'contrast_card', correct: true, confidence: 3 });
       assert.equal(res3.schedule.state, 'graduated', 'flag disabled → interleaved success not required');
     } finally {
@@ -170,17 +181,23 @@ describe('SRS graduation hardening', () => {
     }
   });
 
-  test('G4: confidence threshold comes from settings', () => {
+  test('G4: confidence threshold comes from settings', (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: new Date(2026, 0, 5, 12).getTime() });
+    const tomorrow = () => t.mock.timers.tick(86400000);
     db.updateSettings({ confidence_required_for_graduation: 3 });
     try {
       const item = makeItem('g4');
+      tomorrow();
       db.recordAttempt({ item_id: item.id, activity_type: 'cover_and_generate_mcq', correct: true, confidence: 1 });
+      tomorrow();
       db.recordAttempt({ item_id: item.id, activity_type: 'cloze', correct: true, confidence: 1, was_interleaved: true });
+      tomorrow();
       const res3 = db.recordAttempt({ item_id: item.id, activity_type: 'contrast_card', correct: true, confidence: 1, was_interleaved: true });
 
-      assert.equal(res3.schedule.consecutive_correct_sessions, 3);
+      assert.equal(res3.schedule.consecutive_correct_sessions, 0);
       assert.notEqual(res3.schedule.state, 'graduated', 'confidence 1 below configured threshold 3');
 
+      tomorrow();
       const res4 = db.recordAttempt({
         item_id: item.id,
         activity_type: 'cover_and_generate_mcq',
@@ -188,13 +205,16 @@ describe('SRS graduation hardening', () => {
         confidence: 3,
         was_interleaved: true,
       });
-      assert.equal(res4.schedule.state, 'graduated', 'confidence 3 meets configured threshold');
+      assert.equal(res4.schedule.consecutive_correct_sessions, 1, 'confidence 3 starts a qualifying streak');
+      assert.notEqual(res4.schedule.state, 'graduated');
     } finally {
       db.updateSettings({ confidence_required_for_graduation: 2 });
     }
   });
 
-  test('G5: interval growth is bounded to exam horizon (<=90 days) without double-exponential explosion', () => {
+  test('G5: interval growth is bounded to exam horizon (<=90 days) without double-exponential explosion', (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: new Date(2026, 0, 5, 12).getTime() });
+    const tomorrow = () => t.mock.timers.tick(86400000);
     const item = makeItem('g5-interval-cap');
     for (let i = 0; i < 12; i++) {
       const res = db.recordAttempt({
@@ -215,16 +235,23 @@ describe('SRS graduation hardening', () => {
     }
   });
 
-  test('G6: single-format MCQ item graduates after 3 unassisted confident successes (no permanent deadlock)', () => {
+  test('G6: single-format MCQ item graduates after 3 unassisted confident successes (no permanent deadlock)', (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: new Date(2026, 0, 5, 12).getTime() });
+    const tomorrow = () => t.mock.timers.tick(86400000);
     const item = makeItem('g6-single-format');
+    tomorrow();
     db.recordAttempt({ item_id: item.id, activity_type: 'cover_and_generate_mcq', correct: true, confidence: 2 });
+    tomorrow();
     db.recordAttempt({ item_id: item.id, activity_type: 'cover_and_generate_mcq', correct: true, confidence: 2, was_interleaved: true });
+    tomorrow();
     const res3 = db.recordAttempt({ item_id: item.id, activity_type: 'cover_and_generate_mcq', correct: true, confidence: 2 });
     assert.equal(res3.schedule.state, 'graduated', 'single-format MCQ must graduate after 3 unassisted hits');
-    assert.ok(res3.schedule.interval_days >= 21 && res3.schedule.interval_days <= 90);
+    assert.equal(res3.schedule.interval_days, 7);
   });
 
-  test('G7: confident-wrong E8 error transitions open -> repairing -> repaired and unblocks graduation', () => {
+  test('G7: confident-wrong E8 error transitions open -> repairing -> repaired and unblocks graduation', (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: new Date(2026, 0, 5, 12).getTime() });
+    const tomorrow = () => t.mock.timers.tick(86400000);
     const item = makeItem('g7-e8-recovery');
     const lapse = db.recordAttempt({
       item_id: item.id,
@@ -236,14 +263,17 @@ describe('SRS graduation hardening', () => {
     assert.equal(lapse.errorLog?.status, 'open');
 
     // 1st unassisted correct: open -> repairing (still blocked)
+    tomorrow();
     db.recordAttempt({ item_id: item.id, activity_type: 'cover_and_generate_mcq', correct: true, confidence: 3, was_interleaved: true });
     assert.equal(db.getErrorLogs({ item_id: item.id })[0].status, 'repairing');
 
     // 2nd unassisted correct: repairing -> repaired
+    tomorrow();
     db.recordAttempt({ item_id: item.id, activity_type: 'cover_and_generate_mcq', correct: true, confidence: 3 });
     assert.equal(db.getErrorLogs({ item_id: item.id })[0].status, 'repaired');
 
     // 3rd unassisted correct: graduates!
+    tomorrow();
     const res3 = db.recordAttempt({ item_id: item.id, activity_type: 'cover_and_generate_mcq', correct: true, confidence: 3 });
     assert.equal(res3.schedule.state, 'graduated', 'repaired E8 error must no longer block graduation');
   });

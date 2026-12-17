@@ -403,7 +403,23 @@ export function auditItemPedagogicalQuality(item: Partial<Item>): PedagogicalDia
     }
 
     if (item.options) {
-      const missingExpl = item.options.filter((o) => !o.is_correct && !o.explanation);
+      const wrong = item.options.filter(o => !o.is_correct);
+      const positions = /\b(?:(?:todas|ninguna) (?:de )?las anteriores|(?:opci[oó]n|respuesta|alternativa) [a-d]\b|[a-d] (?:y|o) [a-d] son correctas)/i;
+      if (item.options.some(o => positions.test(o.text))) {
+        warnings.push({item_id:itemId, severity:'critical', rule:'position_reference',
+          message:'Una alternativa depende del orden de presentación. Reformula antes de barajar.'});
+      }
+      const explanations = wrong.map(o => o.explanation?.trim().toLowerCase()).filter(Boolean);
+      if (wrong.length >= 3 && explanations.length === wrong.length && new Set(explanations).size === 1) {
+        warnings.push({item_id:itemId, severity:'warning', rule:'repeated_reason',
+          message:'Los distractores comparten la misma explicación. Comprueba qué error representa cada uno.'});
+      }
+      if (!item.rule_statement?.trim() && !item.why_correct?.trim() || wrong.some(o =>
+        o.explanation?.trim().toLowerCase() === o.text.trim().toLowerCase())) {
+        warnings.push({item_id:itemId, severity:'warning', rule:'unsupported_reason',
+          message:'Comprueba que la explicación justifica la respuesta mediante una regla concreta.'});
+      }
+      const missingExpl = wrong.filter(o => !o.explanation?.trim());
       if (missingExpl.length > 0) {
         warnings.push({
           item_id: itemId,

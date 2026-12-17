@@ -713,6 +713,13 @@ const cases: Case[] = [
     ] },
 ];
 
+const ruleFamilies = [
+  { id: 't11-carencia-viudedad', numbers: [9,10,11,12,13] },
+  { id: 't11-duracion-matrimonio', numbers: [14,15,16,31] },
+  { id: 't11-reparto', numbers: [21,22,23] },
+  { id: 't11-orfandad-incremento', numbers: [78,79,80] },
+  { id: 't11-limite-conjunto', numbers: [81,82] },
+];
 export const seedItemsTema11: Item[] = cases.map(({n,block,pair,basis,stem,answer,rule,errors}): Item => {
   const pos = [0,2,1,3,0,1,3,2][(n-1)%8];
   const options = errors.map(([text, mistake, trap_type]) => ({
@@ -725,6 +732,7 @@ export const seedItemsTema11: Item[] = cases.map(({n,block,pair,basis,stem,answe
   options.forEach((option,i)=>{option.id='ABCD'[i]});
   return {
     id:'item-t11-'+n, topic_id:topic.id, cluster_id:clusters[block].id,
+    rule_family_id: ruleFamilies.find(f => f.numbers.includes(n))?.id,
     ...(pair ? {confusion_pair_id:'pair_t11_'+pair} : {}),
     item_type:'cover_and_generate_mcq', stem, options, correct_answer:options[pos].id,
     legal_basis:basis, rule_statement:rule, why_correct:rule, corrective_rule:rule,
