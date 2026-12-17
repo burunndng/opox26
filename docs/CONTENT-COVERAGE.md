@@ -10,7 +10,7 @@ baseline; after each content batch, refresh the affected row here in the same co
 | Tema | Fuente (clase/resumen) | Ítems | Última auditoría | Estado |
 |---|---|---|---|---|
 | Tema 7 (Régimen General) | legacy seed | 100 | — | no recent audit entry |
-| Tema 1 (CE) | legacy seed | 13 | — | no recent audit entry |
+| Tema 1 (CE) | legacy seed | 13 | — | no recent audit entry · +3 en revisión fuera del total |
 | Tema 2 General (Derechos y deberes fundamentales) | solo PDF: `TEMA 2.pdf` (18 pp.) + `TEST 2.1.pdf` vía `resumen T2G (SOLO del pdf).txt` §§1-8 (CE arts. 10-55 contrastados BOE-A-1978-31229; art. 49 en redacción BOE-A-2024-3099) | 28 | 2026-12-15 (§1.35) | auditado (new bank, solo PDF) |
 | Tema 3 específico (afiliación) | clase 9-11 T3&T4 (`ESPECIFICO/Tema 3/resumen gemini.txt`, outside repo) | 69 | 2026-11-11 (§1.15) | auditado |
 | Tema 8 específico (IT) | legacy bank, test-guarded (`tema8-bank.test.ts`) | 70 | — | no §1.x gap audit |
@@ -24,8 +24,8 @@ baseline; after each content batch, refresh the affected row here in the same co
 | Tema 11 específico (muerte y supervivencia) | T11E · dos grabaciones, diapositivas y supuesto I | 88 | 2026-12-17 | Parte 1 y repaso. Pendiente desde el final de p. 22 hasta p. 33. |
 | Tema 4 General (La Corona) | clase 23-11 — resumen de clase + `Resumen T4g (resumen SOLO del pdf).txt` (CE arts. 56–65, RD 1368/1987, RD 434/1988) | 47 | 2026-11-25 (§1.21) | auditado (new bank) |
 | Tema 5 General (Poder Legislativo y Defensor del Pueblo, partes 1-2) | clase 23-11 (§1.22: transcript + resumen de clase + `t5g resumen (SOLO del pdf).txt`, CE arts. 66–80 y 134, LOREG, Reforma 2026) + clase 30-11 (`resumen clase 30-11-2026 T5G parte 2.txt` §§1-8, CE arts. 81-96, 135, 136 y 150 contrastados BOE-A-1978-31229 el 2026-12-15; LO 3/1981 internal-source) | 115 | 2026-12-15 (§1.34) | auditado (new bank) |
-| Tema 17 General (procedimiento común, lotes 1-4) | clases 26-11 y 25-11 — `tema17 general esson transcript .txt` (diapositivas 1-22, arts. 54-78) + Test 1 comentado de la clase 2 (`transcript T17g lesson 2.txt`, arts. 54-73 y adelanto art. 85) + `tema 17g resumen integrado (pdf + clase + test).md` (BOE-A-2015-10565) + lote 3 solo PDF+BOE (arts. 84-104) + Test II comentado de la clase 9-12 (`9-12-2026 lesson transcript.txt` + Test II PDF, arts. 74-104, ítems 79-94) | 94 | 2026-12-11 (§§1.31-1.32) | auditado (new bank, parcial) |
-| Tema 18 General (impugnación y revisión, lote 1) | clase 10-12 — `GENERAL/Tema 18 general/resumen clase 10-12-2026 T18G.txt` (transcripción + diapositivas 1-17: arts. 112-126 y 106-111 Ley 39/2015, BOE-A-2015-10565) | 24 | 2026-12-15 (§1.33) | auditado (new bank, parcial) |
+| Tema 17 General (procedimiento común, lotes 1-4) | clases 26-11 y 25-11 — `tema17 general esson transcript .txt` (diapositivas 1-22, arts. 54-78) + Test 1 comentado de la clase 2 (`transcript T17g lesson 2.txt`, arts. 54-73 y adelanto art. 85) + `tema 17g resumen integrado (pdf + clase + test).md` (BOE-A-2015-10565) + lote 3 solo PDF+BOE (arts. 84-104) + Test II comentado de la clase 9-12 (`9-12-2026 lesson transcript.txt` + Test II PDF, arts. 74-104, ítems 79-94) | 94 | 2026-12-11 (§§1.31-1.32) | auditado (new bank, parcial) · +4 en revisión fuera del total |
+| Tema 18 General (impugnación y revisión, lote 1) | clase 10-12 — `GENERAL/Tema 18 general/resumen clase 10-12-2026 T18G.txt` (transcripción + diapositivas 1-17: arts. 112-126 y 106-111 Ley 39/2015, BOE-A-2015-10565) | 24 | 2026-12-15 (§1.33) | auditado (new bank, parcial) · +1 en revisión fuera del total |
 | retrieval/pretest | — | 6 | — | n/a |
 
 ## Práctica tipo test y supuestos · 2026-12-17
@@ -45,6 +45,8 @@ Borradores en revisión en `server/materialDrafts.ts`. La cantidad depende de la
 - Esperar materiales de clase para los temas específicos 5, 6 y 12.
 
 ## Tier B (deferred follow-up batches)
+
+- [ ] Validación humana de los ocho borradores de `d035992` antes de incorporarlos al total elegible.
 
 - [ ] **Tema 11 específico** · Continuar desde el final de p. 22 hasta p. 33 cuando llegue la clase teórica. Contrastar adopción con art. 224.2 y revisar la mejora por pensión extranjera pequeña antes de formular preguntas. El segundo archivo es repaso del supuesto I.
 - [ ] Revisión de oficio por la TGSS (rectificación de errores materiales en actos de

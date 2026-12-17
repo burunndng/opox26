@@ -37,14 +37,14 @@
 **2026-12-17 · T11E.** Parte 1 y supuesto I, 88 preguntas en 12 grupos. Véase docs/sessions/2026-12-17-tema11.md.
 The app is a complete local-first implementation: P1–P6 are closed and the table below records verified behavior with its evidence. Historical phase notes are audit trail, not acceptance evidence.
 
-> **Próximos pasos:** latest session diary `docs/sessions/2026-12-17-tema11.md`, cierre anterior `docs/sessions/2026-12-17-closeout.md`. Tema 11 específico parte 1 y repaso en `2117591`. Retomar al final de la p. 22 cuando llegue la continuación. **Abiertos:** Fase 3 WCAG/light mode (aplazada), Fase 4 contenido (Anexo I.B Temas 5, 6, 12 cuando exista material fuente; Tema 5G pt2 cerrado en §1.34 y Tema 2 General en §1.35), Tema 18G pt2 (LJCA + test de clase) y art. 116.a sin ítem, contraste BOE de jubilación flexible (Tema 10) y orfandad RDL 31/2026 (ventana anunciada 22-12 → 7/8-01), y diferidos T17G (arts. 86/89/97/101, pregunta paireada y ausencia-de-plazo, resto de conversión del Test II, tercera causa art. 22.2; la lista del art. 24 ya contrastada en T18G §7.8). Auditoría whole-repo 2026-12-02 en `docs/audit/2026-12-02-whole-repo-audit/REPORT.md`. BD en vivo purgada y ratificada por el owner el 2026-12-03 (ver handover).
+> **Próximos pasos:** latest session diary `docs/sessions/2026-12-17-practica-handoff.md`. Revisar los ocho borradores de T1G, T17G y T18G. Continuaciones y evaluación de retención en el diario.
 > Diary entry = source of truth; update this pointer in the same commit as the next diary entry.
 
 | Area | Current status | Evidence / next focus |
 |---|---|---|
 | Stack | Vite 8 + React 19 + Express 4 + TypeScript, `npm run dev` = `tsx server.ts` | `package.json` |
 | Persistence | SQLite exists; restart behavior now covered by an isolated two-boot regression test | `server/db.ts`, `tests/persistence.test.ts` |
-| Tests | Full suite green — **467 tests / 61 suites** (2026-12-17; `npm run lint`, `npm test`, `npm run build` OK) | `npm test`, `tests/helpers/isolation.ts`, P2.3 regression guard |
+| Tests | Full suite green — **486 tests / 61 suites** (2026-12-17; `npm run lint`, `npm test`, `npm run build` OK) | `npm test`, `tests/helpers/isolation.ts`, P2.3 regression guard |
 | Data model | Core types and SQLite tables stable; seed relationships are guarded by the integrity/reconcile suites | `src/types.ts`, `server/sqlite/connection.ts`, `tests/seed-integrity.test.ts` F1–F12, `tests/seed-reconcile.test.ts` R1–R18 |
 | Activity surfaces | All required formats wired to production scorers; cognitive-state / near-miss / quadrant evaluation complete (P4) | `src/components/ActivityRunner.tsx`, `src/scoring/evaluateItem.ts`, `tests/non-mcq-evaluation.test.ts`, `tests/scorer-hardening.test.ts` |
 | Content pipeline | Text/PDF import, offline atom suggestions, eligibility filter, quality-gated promotion and atomic/idempotent full-set saving enforced (P3) | `server/pdfImport.ts`, `server/heuristics.ts`, `server/validationWarnings.ts`, `ContentStudio.tsx`, `server/db.ts:createContentSet`, `tests/content-set-save.test.ts` |
@@ -149,7 +149,7 @@ Micro-lote (Tier B) para cerrar la fila «Ámbito subjetivo de la Ley 39/2015 (a
 ### 1.13 Verification Evidence (current verified baseline)
 
 - `npm run lint`: `tsc --noEmit` limpio (2026-12-17).
-- `npm test`: **467/467 en 61 suites** (47 ficheros `tests/*.test.ts`, 0 fallos, ~6 s, 2026-12-17).
+- `npm test`: **486/486 en 61 suites** (48 ficheros `tests/*.test.ts`, 0 fallos, ~6 s, 2026-12-17).
 - `npm run build`: OK (2026-12-17, `vite build` + `esbuild server.ts` → `dist/server.cjs`; aviso no bloqueante de chunk >500 kB).
 - Contenido: `tests/seed-reconcile.test.ts` R1 confirma 1101 sembrados / 1101 elegibles; `tests/doc-freshness.test.ts` X1/X3 verdes (conteos y matriz alineados). Integridad de bancos/semillas y puertas de validación/a11y verdes en la suite completa.
 
