@@ -131,14 +131,12 @@ describe('Tema 17 General (procedimiento administrativo) bank integrity', () => 
     assert.ok(run.length <= 2, `run of ${run.length} at ${run.at}`);
   });
 
-  test('T9: every item is validated, anchored to a Tema 17 cluster and appended last', () => {
+  test('T9: every item is validated, anchored to a Tema 17 cluster and contiguous', () => {
     for (const item of tema17g) {
       assert.equal(item.topic_id, TOPIC, `${item.id} wrong topic`);
       assert.equal(item.status, 'validated', `${item.id} must be practice-eligible`);
       assert.ok(item.cluster_id?.startsWith('cluster_t17g_'), `${item.id} needs a Tema 17 cluster`);
     }
-    // Appended after every pre-existing bank; behind it now stand only the
-    // later batches Tema 18 General lote 1 and Tema 2 General (last of all).
     const start = seedItems.findIndex((item) => item.id === batch[0].id);
     assert.deepEqual(
       seedItems.slice(start, start + batch.length).map((item) => item.id),
@@ -147,8 +145,8 @@ describe('Tema 17 General (procedimiento administrativo) bank integrity', () => 
     );
     const after = seedItems.slice(start + batch.length);
     assert.ok(
-      after.every((item) => item.topic_id === 'topic_procedimiento_tema_18' || item.topic_id === 'topic_constitucion_tema_2'),
-      'only the later Tema 18 General and Tema 2 General batches may follow Tema 17 General',
+      after.every((item) => item.topic_id === 'topic_procedimiento_tema_18' || item.topic_id === 'topic_constitucion_tema_2' || item.topic_id === 'topic_seguridad_social_tema_11'),
+      'only the later Tema 18 General and Tema 2 General and Tema 11 batches may follow Tema 17 General',
     );
   });
 

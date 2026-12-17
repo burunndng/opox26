@@ -131,14 +131,12 @@ describe('Tema 18 General (impugnación y revisión) bank integrity', () => {
     assert.ok(run.length <= 2, `run of ${run.length} at ${run.at}`);
   });
 
-  test('T9: every item is validated, anchored to a Tema 18 cluster and appended last', () => {
+  test('T9: every item is validated, anchored to a Tema 18 cluster and contiguous', () => {
     for (const item of tema18g) {
       assert.equal(item.topic_id, TOPIC, `${item.id} wrong topic`);
       assert.equal(item.status, 'validated', `${item.id} must be practice-eligible`);
       assert.ok(item.cluster_id?.startsWith('cluster_t18g_'), `${item.id} needs a Tema 18 cluster`);
     }
-    // Appended after every pre-existing bank; since 2026-12-15 the only
-    // batch behind it is Tema 2 General (appended last of all).
     const start = seedItems.findIndex((item) => item.id === batch[0].id);
     assert.deepEqual(
       seedItems.slice(start, start + batch.length).map((item) => item.id),
@@ -147,8 +145,8 @@ describe('Tema 18 General (impugnación y revisión) bank integrity', () => {
     );
     const after = seedItems.slice(start + batch.length);
     assert.ok(
-      after.every((item) => item.topic_id === 'topic_constitucion_tema_2'),
-      'only the later Tema 2 General batch may follow Tema 18 General',
+      after.every((item) => item.topic_id === 'topic_constitucion_tema_2' || item.topic_id === 'topic_seguridad_social_tema_11'),
+      'only the later Tema 2 General and Tema 11 batches may follow Tema 18 General',
     );
   });
 

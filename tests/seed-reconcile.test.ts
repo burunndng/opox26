@@ -62,16 +62,16 @@ function runProbe(dir: string, mode: string, itemId?: string): SeedState {
 describe('Boot reconciliation for untouched seed items (isolated)', () => {
   after(() => fs.rmSync(isolatedRoot, { recursive: true, force: true }));
 
-  test('R1: fresh database seeds 1013 practice-eligible items and no drafts', () => {
+  test('R1: fresh database seeds 1101 practice-eligible items and no drafts', () => {
     const state = runProbe(freshCaseDir('fresh'), 'snapshot');
     // Per-topic breakdown lives in docs/CONTENT-COVERAGE.md (single source of truth);
     // the totals below are: 113 core + 69 T3 + 70 T8 + 52 T8 II + 76 T15 + 77 T16
     // + 24 T3 General + 61 T9 + 95 T4 + 62 T10 + 47 T4 General
     // + 115 Tema 5 General (partes 1-2) + 94 Tema 17 General (lotes 1-4)
     // + 24 Tema 18 General (lote 1) + 28 Tema 2 General
-    // + 2 digest Tema 10 + 6 retrieval/pretest = 1013.
-    assert.equal(state.seedCount, 1013, '1013 practice-eligible items; see docs/CONTENT-COVERAGE.md for the per-topic breakdown');
-    assert.equal(state.eligibleCount, 1013);
+    // + 2 digest Tema 10 + 6 retrieval/pretest + 88 Tema 11 = 1101.
+    assert.equal(state.seedCount, 1101, '1101 practice-eligible items; see docs/CONTENT-COVERAGE.md for the per-topic breakdown');
+    assert.equal(state.eligibleCount, 1101);
     assert.deepEqual(state.draftIds, []);
   });
 

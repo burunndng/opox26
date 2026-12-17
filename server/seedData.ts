@@ -73,6 +73,8 @@ import {
   seedConfusionPairsTema10,
 } from './seedDataTema10Meta.ts';
 import { seedItemsTema10 } from './seedDataTema10.ts';
+import { seedTopicTema11, seedClustersTema11, seedConfusionPairsTema11 } from './seedDataTema11Meta.ts';
+import { seedItemsTema11 } from './seedDataTema11.ts';
 import {
   seedTopicTema4General,
   seedSourceChunksTema4General,
@@ -124,7 +126,7 @@ export const seedTopic: Topic = {
   "updated_at": "2026-03-01T10:00:00Z"
 };
 
-export const seedTopics: Topic[] = [seedTopic, seedTopicTema1, seedTopicTema3, seedTopicTema8, seedTopicTema8IP, seedTopicTema15, seedTopicTema16, seedTopicTema3General, seedTopicTema9, seedTopicTema4, seedTopicTema10, seedTopicTema4General, seedTopicTema5General, seedTopicTema17General, seedTopicTema18General, seedTopicTema2General];
+export const seedTopics: Topic[] = [seedTopic, seedTopicTema1, seedTopicTema3, seedTopicTema8, seedTopicTema8IP, seedTopicTema15, seedTopicTema16, seedTopicTema3General, seedTopicTema9, seedTopicTema4, seedTopicTema10, seedTopicTema4General, seedTopicTema5General, seedTopicTema17General, seedTopicTema18General, seedTopicTema2General, seedTopicTema11];
 
 const seedSourceChunksTema7: SourceChunk[] = [
   {
@@ -309,6 +311,7 @@ export const seedClusters: Cluster[] = [
   ...seedClustersTema9,
   ...seedClustersTema4,
   ...seedClustersTema10,
+  ...seedClustersTema11,
   ...seedClustersTema4General,
   ...seedClustersTema5General,
   ...seedClustersTema17General,
@@ -574,6 +577,7 @@ export const seedConfusionPairs: ConfusionPair[] = [
   ...seedConfusionPairsTema9,
   ...seedConfusionPairsTema4,
   ...seedConfusionPairsTema10,
+  ...seedConfusionPairsTema11,
   ...seedConfusionPairsTema4General,
   ...seedConfusionPairsTema5General,
   ...seedConfusionPairsTema17General,
@@ -6718,4 +6722,5 @@ export const seedItems: Item[] = rebalanceCanonicalMcqOptions([
   // 2.1, Título I CE arts. 10-55; sin clase), appended last for the same
   // canonical-position reason as above.
   ...seedItemsTema2General,
+  ...seedItemsTema11,
 ]);

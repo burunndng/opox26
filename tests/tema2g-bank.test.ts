@@ -130,14 +130,14 @@ describe('Tema 2 General (derechos y deberes fundamentales) bank integrity', () 
     assert.ok(run.length <= 2, `run of ${run.length} at ${run.at}`);
   });
 
-  test('T9: every item is validated, anchored to a Tema 2 cluster and appended last', () => {
+  test('T9: every item is validated, anchored to a Tema 2 cluster and before Tema 11', () => {
     for (const item of tema2g) {
       assert.equal(item.topic_id, TOPIC, `${item.id} wrong topic`);
       assert.equal(item.status, 'validated', `${item.id} must be practice-eligible`);
       assert.ok(item.cluster_id?.startsWith('cluster_t2g_'), `${item.id} needs a Tema 2 cluster`);
     }
-    const tail = seedItems.slice(-batch.length).map((item) => item.id);
-    assert.deepEqual(tail, batch.map((item) => item.id), 'Tema 2 General batch must be appended last');
+    const end = seedItems.findIndex(i => i.id === 'item-t11-1');
+    assert.deepEqual(seedItems.slice(end - batch.length, end).map(i => i.id), batch.map(i => i.id));
   });
 
   test('T10: the batch covers the five clusters and the five confusion pairs', () => {

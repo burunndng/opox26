@@ -25,11 +25,11 @@ Abre **http://localhost:3000**. La base de datos se inicializa sola en el primer
 las semillas de los dieciséis temas incluidos: Tema 7 (Régimen General), Tema 1 CE, Tema 3 específico
 (afiliación), Tema 8 específico (IT), Tema 8 II (incapacidad permanente), Tema 15 (Ley 40/2015),
 Tema 16 (Ley 39/2015), Tema 9 específico (nacimiento y cuidado), Tema 3 general (Tribunal Constitucional),
-Tema 4 específico (cotización), Tema 10 específico (jubilación), Tema 4 general (La Corona),
+Tema 4 específico (cotización), Tema 10 específico (jubilación), Tema 11 específico (muerte y supervivencia), Tema 4 general (La Corona),
 Tema 5 general (Poder Legislativo y Defensor del Pueblo, partes 1-2), Tema 17 general (procedimiento
 administrativo común, lotes 1-4), Tema 18 general (impugnación y revisión, lote 1) y Tema 2 general
 (derechos y deberes fundamentales).
-En total, 1013 ítems sembrados y 1013 ítems elegibles para práctica (incluye retrieval/pretest), más 2 supuestos prácticos integradores.
+En total, 1101 ítems sembrados y 1101 ítems elegibles para práctica (incluye retrieval/pretest), más 2 supuestos prácticos integradores.
 
 Otros comandos:
 
