@@ -10,6 +10,9 @@ import type { Item } from '../src/types.ts';
  * Batch authored from the 2026-11-16 class summary (transcript + deck +
  * NORMATIVA) plus BOE-verified anchors. 48 standard MCQs: 38 from the
  * substantive pools + 10 from the class test (tema 3) resolved in session.
+ * Continuation batch (2026-12-17, items 49-95) from the 2026-12-14 class
+ * continuation summary (parte 2: derivacion de responsabilidad, supuestos
+ * especiales, otras deudas) + TEST 4 resolution, BOE-verified 2026-12-17.
  */
 const TOPIC = 'topic_seguridad_social_tema_4';
 const tema4 = seedItems.filter((item) => item.topic_id === TOPIC);
@@ -42,17 +45,17 @@ function longestPositionRun(items: Item[]): { position: number; length: number; 
 }
 
 describe('Tema 4 específico bank integrity', () => {
-  test('T1: the bank holds the audited 48 items', () => {
-    assert.equal(tema4.length, 48, 'Tema 4 must hold 48 items');
-    assert.equal(batch.length, 48, 'seedItemsTema4 must export 48 items');
+  test('T1: the bank holds the audited 95 items', () => {
+    assert.equal(tema4.length, 95, 'Tema 4 must hold 95 items');
+    assert.equal(batch.length, 95, 'seedItemsTema4 must export 95 items');
   });
 
-  test('T2: unique contiguous id series item-t4-1..48', () => {
+  test('T2: unique contiguous id series item-t4-1..95', () => {
     const ids = tema4.map((item) => item.id);
     assert.equal(new Set(ids).size, ids.length, 'duplicate ids');
     const numbers = ids.map((id) => Number(id.split('-').pop())).sort((a, b) => a - b);
     assert.equal(numbers[0], 1);
-    assert.equal(numbers[numbers.length - 1], 48);
+    assert.equal(numbers[numbers.length - 1], 95);
     numbers.forEach((value, i) => assert.equal(value, i + 1, `gap at ${i + 1}`));
   });
 

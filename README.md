@@ -29,7 +29,7 @@ Tema 4 específico (cotización), Tema 10 específico (jubilación), Tema 4 gene
 Tema 5 general (Poder Legislativo y Defensor del Pueblo, partes 1-2), Tema 17 general (procedimiento
 administrativo común, lotes 1-4), Tema 18 general (impugnación y revisión, lote 1) y Tema 2 general
 (derechos y deberes fundamentales).
-En total, 966 ítems sembrados y 966 ítems elegibles para práctica (incluye retrieval/pretest), más 2 supuestos prácticos integradores.
+En total, 1013 ítems sembrados y 1013 ítems elegibles para práctica (incluye retrieval/pretest), más 2 supuestos prácticos integradores.
 
 Otros comandos:
 
